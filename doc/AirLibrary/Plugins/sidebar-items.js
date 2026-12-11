@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["APIVersion","EventBus","Plugin","PluginCapability","PluginDependency","PluginDiscoveryResult","PluginHooks","PluginInfo","PluginLoader","PluginManager","PluginManifest","PluginMessage","PluginMetadata","PluginPermission","PluginRegistry","PluginSandboxConfig","PluginSandboxManager","PluginState","PluginValidationResult","Test"]};

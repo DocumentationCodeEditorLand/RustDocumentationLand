@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Generator","UUID"],"type":["Type"]};

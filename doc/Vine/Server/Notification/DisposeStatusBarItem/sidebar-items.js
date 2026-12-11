@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["DisposeStatusBarItem"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

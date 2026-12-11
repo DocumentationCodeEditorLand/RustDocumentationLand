@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["OutputChannelHide"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

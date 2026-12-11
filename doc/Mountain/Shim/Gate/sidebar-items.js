@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Enabled","Level","Own","Preempt","Proxy","Replace","Tier"]};

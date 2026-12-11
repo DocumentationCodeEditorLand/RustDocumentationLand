@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["MapLockError","MapLockErrorWithRecovery"],"struct":["ApplicationState","StateOperationResult"]};
+window.SIDEBAR_ITEMS = {"struct":["ApplicationState"],"type":["SharedApplicationState"]};

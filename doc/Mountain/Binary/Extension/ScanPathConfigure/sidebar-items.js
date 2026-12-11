@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ExpandUserPath","ScanPathConfigure"]};
+window.SIDEBAR_ITEMS = {"fn":["ScanPathConfigure"]};

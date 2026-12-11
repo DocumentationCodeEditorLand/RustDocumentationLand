@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["BlockShadowsTarget","ClosureParamShadows","ExprToTokenStream","FindSubstSite","IsTargetIdent","NeedsParen","SubstituteInTokenStream","SubstituteRef"],"struct":["Eliminator","Substitutor"]};
+window.SIDEBAR_ITEMS = {"mod":["Eliminator","Site","Substitute","Substitutor"]};

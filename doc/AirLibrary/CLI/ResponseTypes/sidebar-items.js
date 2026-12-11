@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["ServiceHealth"],"struct":["ConfigResponse","ConnectionInfo","DaemonState","HealthCheckResponse","LogEntry","MetricsResponse","ServiceHealthDetail","ServiceMetrics","ServiceStatus","StatusResponse"]};
+window.SIDEBAR_ITEMS = {"mod":["ConfigResponse","ConnectionInfo","DaemonState","HealthCheckResponse","LogEntry","MetricsResponse","ServiceHealth","ServiceHealthDetail","ServiceMetrics","ServiceStatus","StatusResponse"]};

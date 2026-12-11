@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","NewProgressId"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

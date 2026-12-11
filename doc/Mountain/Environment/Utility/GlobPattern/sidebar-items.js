@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ExtractGlobPattern","ExtractRelativeBase"]};
+window.SIDEBAR_ITEMS = {};

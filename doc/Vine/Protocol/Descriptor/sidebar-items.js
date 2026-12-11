@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Artifact"],"fn":["Files","Messages","Methods","ParseSet"],"struct":["Enumeration","Field","File","Message","Method","Service"]};

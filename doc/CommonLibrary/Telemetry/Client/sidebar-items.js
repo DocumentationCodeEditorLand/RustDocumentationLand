@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"static":["CLIENT","TIER"]};
+window.SIDEBAR_ITEMS = {"mod":["Tier"],"static":["Static"]};

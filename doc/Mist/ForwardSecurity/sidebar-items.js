@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["DefaultForwardAllowlist"]};
+window.SIDEBAR_ITEMS = {};

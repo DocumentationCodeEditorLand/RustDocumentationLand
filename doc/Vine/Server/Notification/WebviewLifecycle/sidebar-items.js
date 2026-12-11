@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["WebviewLifecycle"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

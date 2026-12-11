@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Format::Tree: the files of one tree, each paired with its pass"><title>Maintain::Format::Tree - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Tree</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Tree</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#formattree-the-files-of-one-tree-each-paired-with-its-pass" title="Format::Tree: the files of one tree, each paired with its pass">Format::Tree: the files of one tree, each paired with its pass</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Format</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Format</a></div><h1>Module <span>Tree</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Format/Tree.rs.html#1-261">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="formattree-the-files-of-one-tree-each-paired-with-its-pass"><a class="doc-anchor" href="#formattree-the-files-of-one-tree-each-paired-with-its-pass">§</a>Format::Tree: the files of one tree, each paired with its pass</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The pruned filesystem walk, and the two rules that decide which
+directories it never enters.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>The pass formats what is on disk, not what a repository has recorded: an
+untracked file is still a file a reader will open, and a formatter that
+walked the index would leave the tree half-formatted. So the walk is a
+filesystem walk, and its two fences are the ones a formatter needs -
+<code>.gitignore</code>, which the tree already uses to say what is not source, and
+the generated and installed directories named below, which no ignore
+rule covers because they are written inside a checkout that is theirs.</p>
+<p>The descent is pruned, not filtered. A walk that visited <code>node_modules</code>
+and then discarded the entries would still pay for every one of them;
+measured on this tree that is most of the walk, so the directory itself
+is refused and its children are never seen.</p>
+<p>The engine is <code>prun</code>’s ignore-backed walk, shared with every other pass in
+this crate: one parallel worker pool, the tree’s own ignore files read
+before <code>Keep</code> is asked, and no second walker to drift from this one.</p>
+<p><code>Dependency/</code> is deliberately not pruned by name. The wrapper files at
+<code>Dependency/&lt;Vendor&gt;/</code> - the README, the changelog, the licence - are
+this repository’s own and are formatted. Only the fork below the second
+<code>Dependency</code> segment is vendored, and that shape is positional: the fork
+directories are named after the projects they contain, so no name list
+can express it. <code>Vendored</code> states that rule once, and it is the only
+place in the crate that knows the shape.</p>
+<p><code>Element/</code> is walked like any other source directory. It holds the
+crates and packages this repository owns - the Rust, TypeScript and
+markup a reader opens - and a formatter that stopped at the submodule
+boundary would leave every one of them unformatted.</p>
+<p>A Markdown file is the one path with two targets: the native table
+normaliser and Prettier, in that order. A table is a rule this crate
+states and the prose is Prettier’s, so both passes run on the same file
+and neither one owns the whole extension.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>The policy’s exclude list: <code>Policy::Fallback</code> prunes <code>Dependency</code> and
+<code>Documentation</code> wholesale, which is right for a version pass and wrong for
+this one, because the wrapper manifests and the hand-written prose are
+ours to format.</li>
+<li>A hidden-file rule: the walk reads dotfiles, because <code>.editorconfig</code> and
+<code>.prettierrc</code> are files this pass formats.</li>
+<li>A symlink: the walk does not follow one, so a link that points at an
+ancestor cannot become an endless tree.</li>
+<li>An abort on one unreadable directory: the entry is skipped and the walk
+continues, because a formatter that stops at the first unreadable path
+formats nothing at all.</li>
+</ul>
+<p>Implementation detail: <code>Prune</code>, <code>Suffix</code>, <code>Keep</code>, <code>Suffixed</code> and
+<code>Vendored</code> are the walk’s fences, used only by <code>Fn</code>.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Format::Tree::Fn">Fn</a></dt><dd>Every file of the tree rooted at <code>LandRoot</code>, with its pass, by path.</dd></dl></section></div></main></body></html>

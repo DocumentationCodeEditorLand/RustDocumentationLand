@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ReadOperations","WriteOperations"]};
+window.SIDEBAR_ITEMS = {};

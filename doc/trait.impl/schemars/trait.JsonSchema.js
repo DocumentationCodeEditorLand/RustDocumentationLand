@@ -1,0 +1,9 @@
+(function() {
+    const implementors = Object.fromEntries([["Maintain",[["impl JsonSchema for <a class=\"enum\" href=\"Maintain/Policy/Mode/enum.Enum.html\" title=\"enum Maintain::Policy::Mode::Enum\">Enum</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Cargo/struct.Struct.html\" title=\"struct Maintain::Policy::Cargo::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Dangerous/struct.Struct.html\" title=\"struct Maintain::Policy::Dangerous::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/NPM/struct.Struct.html\" title=\"struct Maintain::Policy::NPM::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Python/struct.Struct.html\" title=\"struct Maintain::Policy::Python::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Registry/struct.Struct.html\" title=\"struct Maintain::Policy::Registry::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Scope/struct.Struct.html\" title=\"struct Maintain::Policy::Scope::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/Verify/struct.Struct.html\" title=\"struct Maintain::Policy::Verify::Struct\">Struct</a>",0],["impl JsonSchema for <a class=\"struct\" href=\"Maintain/Policy/struct.Struct.html\" title=\"struct Maintain::Policy::Struct\">Struct</a>",0]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":59,"fragment_lengths":[1405]}

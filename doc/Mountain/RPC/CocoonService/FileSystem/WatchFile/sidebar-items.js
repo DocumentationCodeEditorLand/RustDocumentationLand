@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"static":["WATCH_SEQ"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

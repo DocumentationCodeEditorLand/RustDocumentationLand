@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/Main/IPCCommands.rs`."><title>IPCCommands.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.98.0-nightly (cced03bfd 2026-05-28)" data-channel="nightly" data-search-js="search-fd9372ac.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-fcd733ba.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/Main/</div>IPCCommands.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # IPCCommands (Binary/Main)
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/Main/IPCCommands.rs`."><title>IPCCommands.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/Main/</div>IPCCommands.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # IPCCommands (Binary/Main)
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## RESPONSIBILITIES
 <a href=#4 id=4 data-nosnippet>4</a>//!
@@ -54,30 +54,31 @@
 <a href=#54 id=54 data-nosnippet>54</a>//! All commands are async with `tokio` runtime support.
 <a href=#55 id=55 data-nosnippet>55</a>//! Minimal allocation overhead by reusing existing data structures.
 <a href=#56 id=56 data-nosnippet>56</a>//!
-<a href=#57 id=57 data-nosnippet>57</a>//! ## TODO
-<a href=#58 id=58 data-nosnippet>58</a>//! - [ ] Add request rate limiting
-<a href=#59 id=59 data-nosnippet>59</a>//! - [ ] Implement command validation middleware
-<a href=#60 id=60 data-nosnippet>60</a>//! - [ ] Add telemetry for command usage analytics
-<a href=#61 id=61 data-nosnippet>61</a>
-<a href=#62 id=62 data-nosnippet>62</a></span><span class="comment">// Note: All Tauri IPC commands are now in the atomic command modules
-<a href=#63 id=63 data-nosnippet>63</a>// in Binary/IPC/*.rs. This module is kept for organizational purposes.
-<a href=#64 id=64 data-nosnippet>64</a>//
-<a href=#65 id=65 data-nosnippet>65</a>// Command modules:
-<a href=#66 id=66 data-nosnippet>66</a>// - WorkbenchConfigurationCommand
-<a href=#67 id=67 data-nosnippet>67</a>// - MessageReceiveCommand
-<a href=#68 id=68 data-nosnippet>68</a>// - StatusGetCommand
-<a href=#69 id=69 data-nosnippet>69</a>// - InvokeCommand
-<a href=#70 id=70 data-nosnippet>70</a>// - WindConfigurationCommand
-<a href=#71 id=71 data-nosnippet>71</a>// - ConfigurationUpdateCommand
-<a href=#72 id=72 data-nosnippet>72</a>// - ConfigurationSyncCommand
-<a href=#73 id=73 data-nosnippet>73</a>// - ConfigurationStatusCommand
-<a href=#74 id=74 data-nosnippet>74</a>// - ConfigurationDataCommand
-<a href=#75 id=75 data-nosnippet>75</a>// - IPCStatusCommand
-<a href=#76 id=76 data-nosnippet>76</a>// - IPCStatusHistoryCommand
-<a href=#77 id=77 data-nosnippet>77</a>// - IPCStatusReportingStartCommand
-<a href=#78 id=78 data-nosnippet>78</a>// - PerformanceStatsCommand
-<a href=#79 id=79 data-nosnippet>79</a>// - CollaborationSessionCommand
-<a href=#80 id=80 data-nosnippet>80</a>// - DocumentSyncCommand
-<a href=#81 id=81 data-nosnippet>81</a>// - UpdateSubscriptionCommand
-<a href=#82 id=82 data-nosnippet>82</a>// - CacheStatsCommand
+<a href=#57 id=57 data-nosnippet>57</a>//! ## Planned Work
+<a href=#58 id=58 data-nosnippet>58</a>//!
+<a href=#59 id=59 data-nosnippet>59</a>//! - Request rate limiting
+<a href=#60 id=60 data-nosnippet>60</a>//! - Command validation middleware
+<a href=#61 id=61 data-nosnippet>61</a>//! - Telemetry for command usage analytics
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a></span><span class="comment">// Note: All Tauri IPC commands are now in the atomic command modules
+<a href=#64 id=64 data-nosnippet>64</a>// in Binary/IPC/*.rs. This module is kept for organizational purposes.
+<a href=#65 id=65 data-nosnippet>65</a>//
+<a href=#66 id=66 data-nosnippet>66</a>// Command modules:
+<a href=#67 id=67 data-nosnippet>67</a>// - WorkbenchConfigurationCommand
+<a href=#68 id=68 data-nosnippet>68</a>// - MessageReceiveCommand
+<a href=#69 id=69 data-nosnippet>69</a>// - StatusGetCommand
+<a href=#70 id=70 data-nosnippet>70</a>// - InvokeCommand
+<a href=#71 id=71 data-nosnippet>71</a>// - WindConfigurationCommand
+<a href=#72 id=72 data-nosnippet>72</a>// - ConfigurationUpdateCommand
+<a href=#73 id=73 data-nosnippet>73</a>// - ConfigurationSyncCommand
+<a href=#74 id=74 data-nosnippet>74</a>// - ConfigurationStatusCommand
+<a href=#75 id=75 data-nosnippet>75</a>// - ConfigurationDataCommand
+<a href=#76 id=76 data-nosnippet>76</a>// - IPCStatusCommand
+<a href=#77 id=77 data-nosnippet>77</a>// - IPCStatusHistoryCommand
+<a href=#78 id=78 data-nosnippet>78</a>// - IPCStatusReportingStartCommand
+<a href=#79 id=79 data-nosnippet>79</a>// - PerformanceStatsCommand
+<a href=#80 id=80 data-nosnippet>80</a>// - CollaborationSessionCommand
+<a href=#81 id=81 data-nosnippet>81</a>// - DocumentSyncCommand
+<a href=#82 id=82 data-nosnippet>82</a>// - UpdateSubscriptionCommand
+<a href=#83 id=83 data-nosnippet>83</a>// - CacheStatsCommand
 </span></code></pre></div></section></main></body></html>

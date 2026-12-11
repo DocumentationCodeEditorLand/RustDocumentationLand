@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["ExitCode","Platform"],"struct":["DaemonManager","DaemonStatus","PlatformInfo"]};
+window.SIDEBAR_ITEMS = {"mod":["DaemonManager","DaemonStatus","ExitCode","Platform","PlatformInfo"]};

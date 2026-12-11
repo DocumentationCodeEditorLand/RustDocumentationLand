@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Server"]};
+window.SIDEBAR_ITEMS = {"mod":["Client","Server"]};

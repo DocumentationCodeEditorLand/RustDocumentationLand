@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["UnregisterByHandle"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

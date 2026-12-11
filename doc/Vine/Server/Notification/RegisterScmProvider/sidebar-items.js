@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["BuildUrlFromComponents","RegisterScmProvider"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

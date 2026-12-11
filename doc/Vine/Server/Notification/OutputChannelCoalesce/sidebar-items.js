@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["COALESCE_WINDOW","MAX_BUFFERED_BYTES"],"fn":["FlushOne","GetOrInitChannel","IsDisabled","TryEnqueue"],"static":["COALESCE_CHANNEL"],"struct":["CoalesceChannel","PendingAppend"]};
+window.SIDEBAR_ITEMS = {"enum":["Outcome"],"fn":["Fn","Submit"],"mod":["Channel","Disabled","Drain","Flush","Item","Limit","State","Window"]};

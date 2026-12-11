@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["GetOrInitChannel","RegisterCommand"],"static":["CMD_CHANNEL"],"struct":["CommandBatchChannel"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Channel","State"]};

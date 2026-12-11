@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Fingerprint","Fn","Satisfied","SatisfiedFor"],"struct":["Receipt"]};

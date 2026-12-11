@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"static":["SHORT_MODE"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"static":["DEDUP"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Record"],"static":["Const"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"static":["RESOLVED"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

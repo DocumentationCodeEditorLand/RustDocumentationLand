@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["IsEnabled","NowNano"]};
+window.SIDEBAR_ITEMS = {"mod":["Enabled","Now"]};

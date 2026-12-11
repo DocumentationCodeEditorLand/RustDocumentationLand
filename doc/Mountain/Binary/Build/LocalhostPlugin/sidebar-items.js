@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["OTLP_HOST"],"fn":["LocalhostPlugin","MimeFromUrl","ProxyToOTLP"]};
+window.SIDEBAR_ITEMS = {"fn":["LocalhostPlugin"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["cocoon_debug_service_health","cocoon_extension_host_health","cocoon_search_service_health","shared_process_service_health"]};
+window.SIDEBAR_ITEMS = {"mod":["Debug","ExtensionHost","Process","Search"]};

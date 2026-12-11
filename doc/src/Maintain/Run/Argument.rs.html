@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Maintain/Source/Run/Argument.rs`."><title>Argument.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Maintain/Run/</div>Argument.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Run::Argument: the environment-driven run switches
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Every switch the standalone `Run::Execute` entry accepts: the working
+<a href=#6 id=6 data-nosnippet>6</a>//! directory, the profile, the hot-reload and watch switches, the
+<a href=#7 id=7 data-nosnippet>7</a>//! live-reload port, the workbench and Node.js overrides, the `KEY=VALUE`
+<a href=#8 id=8 data-nosnippet>8</a>//! environment overrides, and the command itself.
+<a href=#9 id=9 data-nosnippet>9</a>//!
+<a href=#10 id=10 data-nosnippet>10</a>//! ## Why it exists
+<a href=#11 id=11 data-nosnippet>11</a>//!
+<a href=#12 id=12 data-nosnippet>12</a>//! The wrapper scripts describe a run entirely through variables, so each
+<a href=#13 id=13 data-nosnippet>13</a>//! switch is both a flag and a variable. One struct means the flag and the
+<a href=#14 id=14 data-nosnippet>14</a>//! variable cannot disagree about a name, and `Struct::parse()` is the only
+<a href=#15 id=15 data-nosnippet>15</a>//! reader of either.
+<a href=#16 id=16 data-nosnippet>16</a>//!
+<a href=#17 id=17 data-nosnippet>17</a>//! ## What it refuses
+<a href=#18 id=18 data-nosnippet>18</a>//!
+<a href=#19 id=19 data-nosnippet>19</a>//! - A renamed variable: every `env` name is the shipped literal.
+<a href=#20 id=20 data-nosnippet>20</a>//! - A derived flag name: each long name is written out in PascalCase.
+<a href=#21 id=21 data-nosnippet>21</a>//! - A default outside `Fallback`: a value with a second consumer lives there.
+<a href=#22 id=22 data-nosnippet>22</a>//!
+<a href=#23 id=23 data-nosnippet>23</a>//! Implementation detail: `DirEnvironmentVariable`,
+<a href=#24 id=24 data-nosnippet>24</a>//! `ProfileEnvironmentVariable`, `LiveReloadPortEnvironmentVariable`,
+<a href=#25 id=25 data-nosnippet>25</a>//! `WorkbenchEnvironmentVariable`, `LevelEnvironmentVariable`,
+<a href=#26 id=26 data-nosnippet>26</a>//! `NodeEnvironmentVariable`, `NodeVersionEnvironmentVariable` and
+<a href=#27 id=27 data-nosnippet>27</a>//! `DependencyEnvironmentVariable` are the variable names this struct's own
+<a href=#28 id=28 data-nosnippet>28</a>//! attributes read, and no other definition reads them.
+<a href=#29 id=29 data-nosnippet>29</a>
+<a href=#30 id=30 data-nosnippet>30</a></span><span class="kw">use </span>std::path::PathBuf;
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">use </span>clap::Parser;
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">use crate</span>::{
+<a href=#35 id=35 data-nosnippet>35</a>	Configuration::Parse::KeyValue,
+<a href=#36 id=36 data-nosnippet>36</a>	Run::Fallback::{
+<a href=#37 id=37 data-nosnippet>37</a>		Const <span class="kw">as </span>DirectoryDefault,
+<a href=#38 id=38 data-nosnippet>38</a>		DebugEnvironmentVariable::Const <span class="kw">as </span>DebugEnvironmentVariable,
+<a href=#39 id=39 data-nosnippet>39</a>		HotReloadEnvironmentVariable::Const <span class="kw">as </span>HotReloadEnvironmentVariable,
+<a href=#40 id=40 data-nosnippet>40</a>		ProfileDefault::Const <span class="kw">as </span>ProfileDefault,
+<a href=#41 id=41 data-nosnippet>41</a>		WatchEnvironmentVariable::Const <span class="kw">as </span>WatchEnvironmentVariable,
+<a href=#42 id=42 data-nosnippet>42</a>	},
+<a href=#43 id=43 data-nosnippet>43</a>};
+<a href=#44 id=44 data-nosnippet>44</a>
+<a href=#45 id=45 data-nosnippet>45</a><span class="doccomment">/// The variable naming the working directory.
+<a href=#46 id=46 data-nosnippet>46</a></span><span class="kw">const </span>DirEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"RUN_DIR"</span>;
+<a href=#47 id=47 data-nosnippet>47</a>
+<a href=#48 id=48 data-nosnippet>48</a><span class="doccomment">/// The variable naming the profile.
+<a href=#49 id=49 data-nosnippet>49</a></span><span class="kw">const </span>ProfileEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"RUN_PROFILE"</span>;
+<a href=#50 id=50 data-nosnippet>50</a>
+<a href=#51 id=51 data-nosnippet>51</a><span class="doccomment">/// The variable naming the live-reload port.
+<a href=#52 id=52 data-nosnippet>52</a></span><span class="kw">const </span>LiveReloadPortEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"LIVE_RELOAD_PORT"</span>;
+<a href=#53 id=53 data-nosnippet>53</a>
+<a href=#54 id=54 data-nosnippet>54</a><span class="doccomment">/// The variable overriding the workbench.
+<a href=#55 id=55 data-nosnippet>55</a></span><span class="kw">const </span>WorkbenchEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"Workbench"</span>;
+<a href=#56 id=56 data-nosnippet>56</a>
+<a href=#57 id=57 data-nosnippet>57</a><span class="doccomment">/// The variable setting the log level.
+<a href=#58 id=58 data-nosnippet>58</a></span><span class="kw">const </span>LevelEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"Level"</span>;
+<a href=#59 id=59 data-nosnippet>59</a>
+<a href=#60 id=60 data-nosnippet>60</a><span class="doccomment">/// The variable naming the Node.js environment.
+<a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">const </span>NodeEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"NODE_ENV"</span>;
+<a href=#62 id=62 data-nosnippet>62</a>
+<a href=#63 id=63 data-nosnippet>63</a><span class="doccomment">/// The variable naming the Node.js version.
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="kw">const </span>NodeVersionEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"NODE_VERSION"</span>;
+<a href=#65 id=65 data-nosnippet>65</a>
+<a href=#66 id=66 data-nosnippet>66</a><span class="doccomment">/// The variable naming the dependency source.
+<a href=#67 id=67 data-nosnippet>67</a></span><span class="kw">const </span>DependencyEnvironmentVariable:<span class="kw-2">&amp;</span>str = <span class="string">"Dependency"</span>;
+<a href=#68 id=68 data-nosnippet>68</a>
+<a href=#69 id=69 data-nosnippet>69</a><span class="doccomment">/// The environment-driven switch set of one standalone run.
+<a href=#70 id=70 data-nosnippet>70</a></span><span class="attr">#[derive(Parser, Debug, Clone)]
+<a href=#71 id=71 data-nosnippet>71</a>#[command(
+<a href=#72 id=72 data-nosnippet>72</a>	author,
+<a href=#73 id=73 data-nosnippet>73</a>	version,
+<a href=#74 id=74 data-nosnippet>74</a>	about = <span class="string">"Development run orchestrator with hot-reload support."
+<a href=#75 id=75 data-nosnippet>75</a></span>)]
+<a href=#76 id=76 data-nosnippet>76</a></span><span class="kw">pub struct </span>Struct {
+<a href=#77 id=77 data-nosnippet>77</a>	<span class="doccomment">/// The working directory the development server starts in.
+<a href=#78 id=78 data-nosnippet>78</a>	</span><span class="attr">#[arg(long = <span class="string">"Directory"</span>, env = DirEnvironmentVariable, default_value = DirectoryDefault)]
+<a href=#79 id=79 data-nosnippet>79</a>	</span><span class="kw">pub </span>Directory:PathBuf,
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a>	<span class="doccomment">/// The build profile the run resolves.
+<a href=#82 id=82 data-nosnippet>82</a>	</span><span class="attr">#[arg(long = <span class="string">"Profile"</span>, short = <span class="string">'p'</span>, env = ProfileEnvironmentVariable,
+<a href=#83 id=83 data-nosnippet>83</a>		default_value = ProfileDefault)]
+<a href=#84 id=84 data-nosnippet>84</a>	</span><span class="kw">pub </span>Profile:String,
+<a href=#85 id=85 data-nosnippet>85</a>
+<a href=#86 id=86 data-nosnippet>86</a>	<span class="doccomment">/// Rebuild and restart the development server on a change.
+<a href=#87 id=87 data-nosnippet>87</a>	</span><span class="attr">#[arg(long = <span class="string">"HotReload"</span>, env = HotReloadEnvironmentVariable, default_value = <span class="string">"true"</span>)]
+<a href=#88 id=88 data-nosnippet>88</a>	</span><span class="kw">pub </span>HotReload:bool,
+<a href=#89 id=89 data-nosnippet>89</a>
+<a href=#90 id=90 data-nosnippet>90</a>	<span class="doccomment">/// Watch the tree while the development server runs.
+<a href=#91 id=91 data-nosnippet>91</a>	</span><span class="attr">#[arg(long = <span class="string">"Watch"</span>, env = WatchEnvironmentVariable, default_value = <span class="string">"true"</span>)]
+<a href=#92 id=92 data-nosnippet>92</a>	</span><span class="kw">pub </span>Watch:bool,
+<a href=#93 id=93 data-nosnippet>93</a>
+<a href=#94 id=94 data-nosnippet>94</a>	<span class="doccomment">/// The port the live-reload client connects to.
+<a href=#95 id=95 data-nosnippet>95</a>	</span><span class="attr">#[arg(long = <span class="string">"LiveReloadPort"</span>, env = LiveReloadPortEnvironmentVariable,
+<a href=#96 id=96 data-nosnippet>96</a>		default_value = <span class="string">"3001"</span>)]
+<a href=#97 id=97 data-nosnippet>97</a>	</span><span class="kw">pub </span>LiveReloadPort:u16,
+<a href=#98 id=98 data-nosnippet>98</a>
+<a href=#99 id=99 data-nosnippet>99</a>	<span class="doccomment">/// Override the workbench type.
+<a href=#100 id=100 data-nosnippet>100</a>	</span><span class="attr">#[arg(long = <span class="string">"Workbench"</span>, short = <span class="string">'w'</span>, env = WorkbenchEnvironmentVariable)]
+<a href=#101 id=101 data-nosnippet>101</a>	</span><span class="kw">pub </span>Workbench:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#102 id=102 data-nosnippet>102</a>
+<a href=#103 id=103 data-nosnippet>103</a>	<span class="doccomment">/// Run in debug mode with the additional logging it implies.
+<a href=#104 id=104 data-nosnippet>104</a>	</span><span class="attr">#[arg(long = <span class="string">"Debug"</span>, env = DebugEnvironmentVariable)]
+<a href=#105 id=105 data-nosnippet>105</a>	</span><span class="kw">pub </span>Debug:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#106 id=106 data-nosnippet>106</a>
+<a href=#107 id=107 data-nosnippet>107</a>	<span class="doccomment">/// The log level of the run.
+<a href=#108 id=108 data-nosnippet>108</a>	</span><span class="attr">#[arg(long = <span class="string">"Level"</span>, short = <span class="string">'l'</span>, env = LevelEnvironmentVariable)]
+<a href=#109 id=109 data-nosnippet>109</a>	</span><span class="kw">pub </span>Level:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#110 id=110 data-nosnippet>110</a>
+<a href=#111 id=111 data-nosnippet>111</a>	<span class="doccomment">/// The Node.js environment, development or production.
+<a href=#112 id=112 data-nosnippet>112</a>	</span><span class="attr">#[arg(long = <span class="string">"NodeEnvironment"</span>, env = NodeEnvironmentVariable)]
+<a href=#113 id=113 data-nosnippet>113</a>	</span><span class="kw">pub </span>NodeEnvironment:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#114 id=114 data-nosnippet>114</a>
+<a href=#115 id=115 data-nosnippet>115</a>	<span class="doccomment">/// The Node.js version to use.
+<a href=#116 id=116 data-nosnippet>116</a>	</span><span class="attr">#[arg(long = <span class="string">"NodeVersion"</span>, env = NodeVersionEnvironmentVariable)]
+<a href=#117 id=117 data-nosnippet>117</a>	</span><span class="kw">pub </span>NodeVersion:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#118 id=118 data-nosnippet>118</a>
+<a href=#119 id=119 data-nosnippet>119</a>	<span class="doccomment">/// The dependency source.
+<a href=#120 id=120 data-nosnippet>120</a>	</span><span class="attr">#[arg(long = <span class="string">"Dependency"</span>, env = DependencyEnvironmentVariable)]
+<a href=#121 id=121 data-nosnippet>121</a>	</span><span class="kw">pub </span>Dependency:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#122 id=122 data-nosnippet>122</a>
+<a href=#123 id=123 data-nosnippet>123</a>	<span class="doccomment">/// Override environment variables as `KEY=VALUE`; repeatable.
+<a href=#124 id=124 data-nosnippet>124</a>	</span><span class="attr">#[arg(
+<a href=#125 id=125 data-nosnippet>125</a>		long = <span class="string">"Env"</span>,
+<a href=#126 id=126 data-nosnippet>126</a>		value_parser = KeyValue::Fn::&lt;String, String&gt;,
+<a href=#127 id=127 data-nosnippet>127</a>		action = clap::ArgAction::Append
+<a href=#128 id=128 data-nosnippet>128</a>	)]
+<a href=#129 id=129 data-nosnippet>129</a>	</span><span class="kw">pub </span>Environment:Vec&lt;(String, String)&gt;,
+<a href=#130 id=130 data-nosnippet>130</a>
+<a href=#131 id=131 data-nosnippet>131</a>	<span class="doccomment">/// Print every resolved value.
+<a href=#132 id=132 data-nosnippet>132</a>	</span><span class="attr">#[arg(long = <span class="string">"Verbose"</span>, short = <span class="string">'v'</span>)]
+<a href=#133 id=133 data-nosnippet>133</a>	</span><span class="kw">pub </span>Verbose:bool,
+<a href=#134 id=134 data-nosnippet>134</a>
+<a href=#135 id=135 data-nosnippet>135</a>	<span class="doccomment">/// Print the resolved configuration and run nothing.
+<a href=#136 id=136 data-nosnippet>136</a>	</span><span class="attr">#[arg(long = <span class="string">"DryRun"</span>)]
+<a href=#137 id=137 data-nosnippet>137</a>	</span><span class="kw">pub </span>DryRun:bool,
+<a href=#138 id=138 data-nosnippet>138</a>
+<a href=#139 id=139 data-nosnippet>139</a>	<span class="doccomment">/// The run command and its arguments.
+<a href=#140 id=140 data-nosnippet>140</a>	</span><span class="attr">#[arg(last = <span class="bool-val">true</span>)]
+<a href=#141 id=141 data-nosnippet>141</a>	</span><span class="kw">pub </span>Command:Vec&lt;String&gt;,
+<a href=#142 id=142 data-nosnippet>142</a>}
+</code></pre></div></section></main></body></html>

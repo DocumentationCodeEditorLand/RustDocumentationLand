@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Body","Marker"],"enum":["Outcome","Subject"],"fn":["Fn","Witness"],"struct":["Selection"]};

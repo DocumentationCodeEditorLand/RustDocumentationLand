@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ApplyPatches","LineColToByte","SpanBytes","StmtLineRange","StmtSpan"],"struct":["Patch","SpanCollector"]};
+window.SIDEBAR_ITEMS = {"mod":["Apply","Range","Span"],"struct":["Struct"]};

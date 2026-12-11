@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MacTitlebarOffsetMarker","WorkbenchModule"],"enum":["Outcome"],"fn":["Fn","IsWorkbench","Markers"]};

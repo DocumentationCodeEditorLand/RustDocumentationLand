@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["CreateEffect","ExtractSecretKey"]};
+window.SIDEBAR_ITEMS = {"fn":["CreateEffect","Matches"]};

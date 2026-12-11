@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"static":["MOUNTAIN_APP_STATE"],"struct":["MountainApplicationStateAccess","MountainIPCProvider","TauriRendererEmitter"]};
+window.SIDEBAR_ITEMS = {"fn":["UpdateScmGroupMarkers"],"struct":["TauriRendererEmitter"]};

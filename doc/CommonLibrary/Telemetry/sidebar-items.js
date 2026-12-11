@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CaptureError","CaptureEvent","CaptureSession","Client","Configuration","DistinctId","EmitOTLPSpan","Initialize","IsAllowed","Tier","Traceparent"]};
+window.SIDEBAR_ITEMS = {"mod":["Allowed","Capture","Client","Configuration","DistinctID","EmitOTLPSpan","Initialize","Tier","Traceparent"]};

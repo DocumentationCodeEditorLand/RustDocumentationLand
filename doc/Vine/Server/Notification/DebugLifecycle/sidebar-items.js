@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["DebugLifecycle"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/IPC/TauriIPCServer/DecryptMessage.rs`."><title>DecryptMessage.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/IPC/TauriIPCServer/</div>DecryptMessage.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Verifies the HMAC and decrypts an AES-256-GCM encrypted IPC
+<a href=#2 id=2 data-nosnippet>2</a>//! Message. Body of `SecureMessageChannel::decrypt_message`.
+<a href=#3 id=3 data-nosnippet>3</a>
+<a href=#4 id=4 data-nosnippet>4</a></span><span class="kw">use </span>ring::{
+<a href=#5 id=5 data-nosnippet>5</a>	aead::{<span class="self">self</span>, AES_256_GCM},
+<a href=#6 id=6 data-nosnippet>6</a>	hmac,
+<a href=#7 id=7 data-nosnippet>7</a>};
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a><span class="kw">use super</span>::{EncryptedMessage, SecureMessageChannel, TauriIPCMessage};
+<a href=#10 id=10 data-nosnippet>10</a>
+<a href=#11 id=11 data-nosnippet>11</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>Fn(
+<a href=#12 id=12 data-nosnippet>12</a>	Channel:<span class="kw-2">&amp;</span>SecureMessageChannel,
+<a href=#13 id=13 data-nosnippet>13</a>
+<a href=#14 id=14 data-nosnippet>14</a>	encrypted:<span class="kw-2">&amp;</span>EncryptedMessage,
+<a href=#15 id=15 data-nosnippet>15</a>) -&gt; <span class="prelude-ty">Result</span>&lt;TauriIPCMessage, String&gt; {
+<a href=#16 id=16 data-nosnippet>16</a>	<span class="comment">// Verify HMAC
+<a href=#17 id=17 data-nosnippet>17</a>	</span><span class="kw">let </span>hmac_key = hmac::Key::new(hmac::HMAC_SHA256, <span class="kw-2">&amp;</span>Channel.hmac_key);
+<a href=#18 id=18 data-nosnippet>18</a>
+<a href=#19 id=19 data-nosnippet>19</a>	hmac::verify(<span class="kw-2">&amp;</span>hmac_key, <span class="kw-2">&amp;</span>encrypted.ciphertext, <span class="kw-2">&amp;</span>encrypted.hmac_tag)
+<a href=#20 id=20 data-nosnippet>20</a>		.map_err(|<span class="kw">_</span>| <span class="string">"HMAC verification failed"</span>.to_string())<span class="question-mark">?</span>;
+<a href=#21 id=21 data-nosnippet>21</a>
+<a href=#22 id=22 data-nosnippet>22</a>	<span class="comment">// Decrypt Message
+<a href=#23 id=23 data-nosnippet>23</a>	</span><span class="kw">let </span><span class="kw-2">mut </span>in_out = encrypted.ciphertext.clone();
+<a href=#24 id=24 data-nosnippet>24</a>
+<a href=#25 id=25 data-nosnippet>25</a>	<span class="kw">let </span>nonce_slice:<span class="kw-2">&amp;</span>[u8] = <span class="kw-2">&amp;</span>encrypted.nonce;
+<a href=#26 id=26 data-nosnippet>26</a>
+<a href=#27 id=27 data-nosnippet>27</a>	<span class="kw">let </span>nonce_array:[u8; <span class="number">12</span>] = nonce_slice
+<a href=#28 id=28 data-nosnippet>28</a>		.try_into()
+<a href=#29 id=29 data-nosnippet>29</a>		.map_err(|<span class="kw">_</span>| <span class="string">"Invalid nonce length"</span>.to_string())<span class="question-mark">?</span>;
+<a href=#30 id=30 data-nosnippet>30</a>
+<a href=#31 id=31 data-nosnippet>31</a>	<span class="kw">let </span>nonce = aead::Nonce::assume_unique_for_key(nonce_array);
+<a href=#32 id=32 data-nosnippet>32</a>
+<a href=#33 id=33 data-nosnippet>33</a>	Channel
+<a href=#34 id=34 data-nosnippet>34</a>		.encryption_key
+<a href=#35 id=35 data-nosnippet>35</a>		.open_in_place(nonce, aead::Aad::empty(), <span class="kw-2">&amp;mut </span>in_out)
+<a href=#36 id=36 data-nosnippet>36</a>		.map_err(|e| <span class="macro">format!</span>(<span class="string">"Decryption failed: {}"</span>, e))<span class="question-mark">?</span>;
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a>	<span class="comment">// Remove authentication tag
+<a href=#39 id=39 data-nosnippet>39</a>	</span><span class="kw">let </span>plaintext_len = in_out.len() - AES_256_GCM.tag_len();
+<a href=#40 id=40 data-nosnippet>40</a>
+<a href=#41 id=41 data-nosnippet>41</a>	in_out.truncate(plaintext_len);
+<a href=#42 id=42 data-nosnippet>42</a>
+<a href=#43 id=43 data-nosnippet>43</a>	<span class="comment">// Deserialize Message
+<a href=#44 id=44 data-nosnippet>44</a>	</span>serde_json::from_slice(<span class="kw-2">&amp;</span>in_out)
+<a href=#45 id=45 data-nosnippet>45</a>		.map_err(|e| <span class="macro">format!</span>(<span class="string">"Failed to deserialize Message: {}"</span>, e))
+<a href=#46 id=46 data-nosnippet>46</a>}
+</code></pre></div></section></main></body></html>

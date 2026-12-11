@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["HasWorkspaceArgument","Parse","ParseWorkspaceFolders","ResolveRecentlyOpenedTopFolder","WalkUpToProjectRoot"]};
+window.SIDEBAR_ITEMS = {"fn":["HasWorkspaceArgument","Parse","ParseWorkspaceFolders"]};

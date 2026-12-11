@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Compute","ScriptPath","ShellName"],"struct":["Injection"]};
+window.SIDEBAR_ITEMS = {"fn":["Compute"],"struct":["Injection"]};

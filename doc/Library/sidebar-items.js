@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["Fn","Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Apply","Artifact","Build","Bundle","CLI","Compiler","Configuration","Configure","Coordinate","Disable","Exclude","Helper","Hoist","Identity","Inject","Insert","NLS","Patch","Plan","Policy","Prerequisite","PrivateField","Realize","Receipt","Replace","Rewrite","Sequential","StaticBlock","Strip","Style","Substitute","Worker"]};

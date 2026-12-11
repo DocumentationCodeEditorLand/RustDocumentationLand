@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["SINK_CAPACITY"],"fn":["ReadPump"],"struct":["MULTIPLEXERS","Multiplexer"]};
+window.SIDEBAR_ITEMS = {"mod":["Pending"],"struct":["Multiplexer"],"type":["RequestHandlerFn"]};

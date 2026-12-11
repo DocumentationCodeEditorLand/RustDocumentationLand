@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Declining","Delegate","Finding","Order","Predicate","Provider","Realization"]};

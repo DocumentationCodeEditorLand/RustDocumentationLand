@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ApplyEdit","CreateStatusBarItem","CreateWebviewPanel","OpenDocument","OpenExternal","SaveAll","SetStatusBarText","SetWebviewHtml","ShowInputBox","ShowMessage","ShowOpenDialog","ShowSaveDialog","ShowTextDocument"]};
+window.SIDEBAR_ITEMS = {"mod":["ApplyEdit","CreateStatusBarItem","CreateWebviewPanel","OpenDocument","OpenExternal","SaveAll","SetStatusBarText","SetWebviewHTML","ShowInputBox","ShowMessage","ShowOpenDialog","ShowSaveDialog","ShowTextDocument"]};

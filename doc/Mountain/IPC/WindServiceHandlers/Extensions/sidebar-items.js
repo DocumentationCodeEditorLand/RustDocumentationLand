@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ExtensionsGet","ExtensionsGetAll","ExtensionsGetInstalled","ExtensionsIsActive"]};
+window.SIDEBAR_ITEMS = {"mod":["ExtensionsGet","ExtensionsGetAll","ExtensionsGetInstalled","ExtensionsIsActive","ExtensionsRouter"]};

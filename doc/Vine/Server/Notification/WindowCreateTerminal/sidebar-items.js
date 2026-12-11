@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["WindowCreateTerminal"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["main"],"mod":["Architecture","Build","Eliminate","Run"]};
+window.SIDEBAR_ITEMS = {"mod":["Build","CLI","Codegen","Configuration","Debug","Derive","Documentation","Eliminate","Format","Identity","Integration","Inventory","Knowledge","Manifest","Oracle","Policy","Release","Repository","Run","Runtime","Script","Test","Transfer","Update"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["CommandHandler"],"fn":["LookupCommandContributingExtension"]};
+window.SIDEBAR_ITEMS = {"enum":["CommandHandler"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["UpdateScmGroup"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Identity::Inventory::Directive: the inventory, said the way Cargo reads it"><title>Maintain::Identity::Inventory::Directive - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Directive</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Directive</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#identityinventorydirective-the-inventory-said-the-way-cargo-reads-it" title="Identity::Inventory::Directive: the inventory, said the way Cargo reads it">Identity::Inventory::Directive: the inventory, said the way Cargo reads it</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Identity::<wbr>Inventory</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">Maintain</a>::<wbr><a href="../../index.html">Identity</a>::<wbr><a href="../index.html">Inventory</a></div><h1>Module <span>Directive</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/Maintain/Identity/Inventory/Directive.rs.html#1-70">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="identityinventorydirective-the-inventory-said-the-way-cargo-reads-it"><a class="doc-anchor" href="#identityinventorydirective-the-inventory-said-the-way-cargo-reads-it">§</a>Identity::Inventory::Directive: the inventory, said the way Cargo reads it</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>One function from an inventory to the <code>cargo:</code> lines that make a build
+script rerun when any of it moves: a <code>rerun-if-changed</code> line for every
+declared file, directory and repository reference, and a
+<code>rerun-if-env-changed</code> line for every environment name the caller sets.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>This is the only place the mapping exists. A watched path and a hashed path
+are the same path stated once, so the failure the spike measured - a binary
+reporting an identity for bytes it no longer contains - cannot be
+reintroduced by editing one list and forgetting the other.</p>
+<p>The environment lines are filtered by class rather than emitted for every
+name, because Cargo sets <code>TARGET</code>, <code>HOST</code>, <code>PROFILE</code>, <code>OPT_LEVEL</code>, <code>DEBUG</code>
+and <code>CARGO_CFG_*</code> for the script on every build: a directive for one of them
+claims a dependency that does not exist. Those values still enter the record
+through the reader - the identity moves when the target does - and only the
+external class is watched.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A directive of its own: every line is one inventory entry, in inventory
+order, so a missing line means a missing entry and a test can say which.</li>
+<li>A glob: Cargo states paths, and a pattern would hide what is watched.</li>
+<li>A deduplicated line: a duplicate is visible evidence of a duplicate entry,
+and hiding it would hide the defect.</li>
+<li>A watched Cargo value: an entry whose class is <code>Cargo</code> emits nothing,
+because Cargo already reruns the script for its own values.</li>
+<li>A watched absence: a recorded absent path emits nothing, because Cargo
+treats a declared path that does not exist as stale on every build - a
+probe with one missing <code>rerun-if-changed</code> path reran the script twice in a
+row - and the nearest directory containing one is the package root or
+above, where watching it would loop on <code>Target/</code>. The absence is still
+declared, so it is in the identity and creating it moves the key; it is
+simply not itself a trigger.</li>
+</ul>
+<p>Implementation detail: the four path lists and the environment list are read
+by <code>Fn</code> alone.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Identity::Inventory::Directive::Fn">Fn</a></dt><dd>The Cargo directives one inventory produces.</dd></dl></section></div></main></body></html>

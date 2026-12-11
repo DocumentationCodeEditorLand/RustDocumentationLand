@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["EnhanceShellEnvironment","ErrorMapping","GlobPattern","LanguageDetection","PathSecurity","TextEdit","UriParsing"]};
+window.SIDEBAR_ITEMS = {"mod":["EnhanceShellEnvironment","ErrorMapping","GlobPattern","LanguageDetection","PathSecurity","TextEdit","URIParsing","WhenClause"]};

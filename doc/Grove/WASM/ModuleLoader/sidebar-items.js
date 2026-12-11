@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["ImportKind","ModuleSourceType"],"struct":["CompiledModule","ImportDeclaration","ModuleLoadOptions","ModuleLoaderImpl","WASMInstance","WASMModule"]};

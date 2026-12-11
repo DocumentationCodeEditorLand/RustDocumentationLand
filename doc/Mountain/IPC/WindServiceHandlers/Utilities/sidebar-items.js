@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ApplicationRoot","ChannelPriority","FiddeeRoot","JsonValueHelpers","LocalhostUrl","MetadataEncoding","PathExtraction","RecentlyOpened","UserdataDir"]};
+window.SIDEBAR_ITEMS = {"mod":["ApplicationRoot","ChannelPriority","FiddeeRoot","JSONValueHelpers","LocalhostURL","MetadataEncoding","PathExtraction","RecentlyOpened","UserdataDir"]};

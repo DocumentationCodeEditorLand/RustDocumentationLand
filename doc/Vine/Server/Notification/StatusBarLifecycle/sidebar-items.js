@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["StatusBarLifecycle"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

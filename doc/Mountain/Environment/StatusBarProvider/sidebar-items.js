@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["EntryManagement","MessageManagement","Tooltip"]};
+window.SIDEBAR_ITEMS = {};

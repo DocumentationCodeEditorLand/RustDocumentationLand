@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["initialize"],"mod":["Get","Initialize","Instance"],"struct":["TraceGenerator"]};

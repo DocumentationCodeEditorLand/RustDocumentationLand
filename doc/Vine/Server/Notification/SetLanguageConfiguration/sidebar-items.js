@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["SetLanguageConfiguration"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

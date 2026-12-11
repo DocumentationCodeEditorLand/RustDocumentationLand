@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Target"],"fn":["Admit","BindCurrent","Consume","IsCancelled","Scoped","Settle"],"static":["CurrentRequest"],"struct":["Admission","InFlight"],"type":["Registry"]};

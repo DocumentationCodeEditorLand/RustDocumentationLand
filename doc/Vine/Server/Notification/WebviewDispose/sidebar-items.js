@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["WebviewDispose"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

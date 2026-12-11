@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","IsPortableEnvName","IsTty"]};
+window.SIDEBAR_ITEMS = {"fn":["Begin","Fn"],"struct":["Probe"]};

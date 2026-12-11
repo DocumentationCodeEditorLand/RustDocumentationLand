@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Channel","ChannelPriority"],"macro":[["DefineChannels",1]]};
+window.SIDEBAR_ITEMS = {"enum":["Enum"],"mod":["Priority"]};

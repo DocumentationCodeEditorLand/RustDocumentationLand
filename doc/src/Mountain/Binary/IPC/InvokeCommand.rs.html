@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/IPC/InvokeCommand.rs`."><title>InvokeCommand.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.98.0-nightly (cced03bfd 2026-05-28)" data-channel="nightly" data-search-js="search-fd9372ac.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-fcd733ba.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/IPC/</div>InvokeCommand.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # InvokeCommand
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/IPC/InvokeCommand.rs`."><title>InvokeCommand.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/IPC/</div>InvokeCommand.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # InvokeCommand
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! Invokes IPC methods for Wind service communication.
 <a href=#4 id=4 data-nosnippet>4</a>//!
@@ -39,7 +39,7 @@
 <a href=#39 id=39 data-nosnippet>39</a>//! - Consider async for long-running operations
 <a href=#40 id=40 data-nosnippet>40</a>//! - Rate limiting may be needed for expensive operations
 <a href=#41 id=41 data-nosnippet>41</a>
-<a href=#42 id=42 data-nosnippet>42</a></span><span class="kw">use </span><a href="https://docs.rs/serde_json/1.0.150/serde_json/value/enum.Value.html">serde_json::Value</a>;
+<a href=#42 id=42 data-nosnippet>42</a></span><span class="kw">use </span>serde_json::Value;
 <a href=#43 id=43 data-nosnippet>43</a><span class="kw">use </span>tauri::AppHandle;
 <a href=#44 id=44 data-nosnippet>44</a>
 <a href=#45 id=45 data-nosnippet>45</a><span class="doccomment">/// Invoke IPC methods.
@@ -63,16 +63,33 @@
 <a href=#63 id=63 data-nosnippet>63</a>/// - Method does not exist
 <a href=#64 id=64 data-nosnippet>64</a>/// - Method execution fails
 <a href=#65 id=65 data-nosnippet>65</a>/// - Parameters are invalid
-<a href=#66 id=66 data-nosnippet>66</a></span><span class="attr">#[tauri::command]
-<a href=#67 id=67 data-nosnippet>67</a></span><span class="kw">pub async fn </span><a href="#66">MountainIPCInvoke</a>(app_handle:AppHandle, method:<a href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html">String</a>, params:<a href="https://docs.rs/serde_json/1.0.150/serde_json/value/enum.Value.html">Value</a>) -&gt; <span class="prelude-ty">Result</span>&lt;Value, String&gt; {
-<a href=#68 id=68 data-nosnippet>68</a>	<span class="comment">// Convert params to Vec&lt;Value&gt; - if params is an array use it, otherwise wrap
-<a href=#69 id=69 data-nosnippet>69</a>	// in array
-<a href=#70 id=70 data-nosnippet>70</a>	</span><span class="kw">let </span>args = <span class="kw">if </span>params.is_array() {
-<a href=#71 id=71 data-nosnippet>71</a>		serde_json::from_value(params).map_err(|e| <span class="macro">format!</span>(<span class="string">"Invalid params array: {}"</span>, e))<span class="question-mark">?
-<a href=#72 id=72 data-nosnippet>72</a>	</span>} <span class="kw">else </span>{
-<a href=#73 id=73 data-nosnippet>73</a>		<span class="macro">vec!</span>[params]
-<a href=#74 id=74 data-nosnippet>74</a>	};
-<a href=#75 id=75 data-nosnippet>75</a>
-<a href=#76 id=76 data-nosnippet>76</a>	<span class="kw">crate</span>::IPC::WindServiceHandlers::mountain_ipc_invoke(app_handle, method, args).<span class="kw">await
-<a href=#77 id=77 data-nosnippet>77</a></span>}
+<a href=#66 id=66 data-nosnippet>66</a></span><span class="attr">#[tauri::command(rename_all = <span class="string">"camelCase"</span>)]
+<a href=#67 id=67 data-nosnippet>67</a></span><span class="kw">pub async fn </span>MountainIPCInvoke(
+<a href=#68 id=68 data-nosnippet>68</a>	app_handle:AppHandle,
+<a href=#69 id=69 data-nosnippet>69</a>
+<a href=#70 id=70 data-nosnippet>70</a>	method:String,
+<a href=#71 id=71 data-nosnippet>71</a>
+<a href=#72 id=72 data-nosnippet>72</a>	params:Value,
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a>	correlation_id:<span class="prelude-ty">Option</span>&lt;String&gt;,
+<a href=#75 id=75 data-nosnippet>75</a>) -&gt; <span class="prelude-ty">Result</span>&lt;Value, String&gt; {
+<a href=#76 id=76 data-nosnippet>76</a>	<span class="comment">// Convert params to Vec&lt;Value&gt; - if params is an array use it, otherwise
+<a href=#77 id=77 data-nosnippet>77</a>	// wrap in array
+<a href=#78 id=78 data-nosnippet>78</a>	</span><span class="kw">let </span>args = <span class="kw">if </span>params.is_array() {
+<a href=#79 id=79 data-nosnippet>79</a>		serde_json::from_value(params)
+<a href=#80 id=80 data-nosnippet>80</a>			.map_err(|e| <span class="macro">format!</span>(<span class="string">"Invalid params array: {}"</span>, e))<span class="question-mark">?
+<a href=#81 id=81 data-nosnippet>81</a>	</span>} <span class="kw">else </span>{
+<a href=#82 id=82 data-nosnippet>82</a>		<span class="macro">vec!</span>[params]
+<a href=#83 id=83 data-nosnippet>83</a>	};
+<a href=#84 id=84 data-nosnippet>84</a>
+<a href=#85 id=85 data-nosnippet>85</a>	<span class="comment">// `correlationID` is a sibling of `method`/`params` on the wire, never an
+<a href=#86 id=86 data-nosnippet>86</a>	// element of `params` - it must not reach the handler's positional array.
+<a href=#87 id=87 data-nosnippet>87</a>	</span><span class="kw">crate</span>::IPC::WindServiceHandlers::mountain_ipc_invoke_correlated(
+<a href=#88 id=88 data-nosnippet>88</a>		app_handle,
+<a href=#89 id=89 data-nosnippet>89</a>		method,
+<a href=#90 id=90 data-nosnippet>90</a>		args,
+<a href=#91 id=91 data-nosnippet>91</a>		correlation_id,
+<a href=#92 id=92 data-nosnippet>92</a>	)
+<a href=#93 id=93 data-nosnippet>93</a>	.<span class="kw">await
+<a href=#94 id=94 data-nosnippet>94</a></span>}
 </code></pre></div></section></main></body></html>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["AdvancedFeatures","Common","ConfigurationBridge","DevLog","SkyEmit","StatusReporter","TauriIPCServer_Old","UriComponents","WindAdvancedSync","WindServiceAdapters","WindServiceHandlers"]};
+window.SIDEBAR_ITEMS = {"mod":["AdvancedFeatures","Cancellation","Common","ConfigurationBridge","DevLog","SkyEmit","StatusReporter","TauriIPCServer","URIComponents","WindAdvancedSync","WindServiceAdapters","WindServiceHandlers"]};

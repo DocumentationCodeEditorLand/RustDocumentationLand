@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["DeleteSecret","GetSecret","SecretProvider","StoreSecret"]};
+window.SIDEBAR_ITEMS = {"mod":["Delete","Get","Provider","Store"]};

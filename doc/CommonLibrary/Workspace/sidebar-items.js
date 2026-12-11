@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ApplyWorkspaceEdit","FindFilesInWorkspace","GetWorkspaceConfigurationPath","GetWorkspaceFolderInfo","GetWorkspaceFoldersInfo","GetWorkspaceName","IsWorkspaceTrusted","OpenFile","RequestWorkspaceTrust","WorkspaceEditApplier","WorkspaceProvider"]};
+window.SIDEBAR_ITEMS = {"mod":["ApplyEdit","ConfigurationPath","EditApplier","FindFiles","FolderInfo","FoldersInfo","Name","OpenFile","Provider","RequestTrust","Trusted"]};

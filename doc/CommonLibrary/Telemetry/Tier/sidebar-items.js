@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Tier"]};
+window.SIDEBAR_ITEMS = {"enum":["Enum"]};

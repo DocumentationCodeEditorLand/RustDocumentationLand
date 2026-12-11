@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["RegisterLanguageProvider"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

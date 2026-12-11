@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["OpenExternal"]};
+window.SIDEBAR_ITEMS = {"constant":["AllowedSchemes","MaxUriBytes"],"fn":["Fn","Policy"]};

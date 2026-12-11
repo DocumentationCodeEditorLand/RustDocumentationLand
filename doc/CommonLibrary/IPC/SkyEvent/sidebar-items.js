@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["SkyEvent"],"macro":[["DefineSkyEvents",1]]};
+window.SIDEBAR_ITEMS = {"enum":["Enum"]};

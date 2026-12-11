@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["IconSheetMarker","IconThemeMarker","Marker","Module","OutputFolderMarker","WorkerMarker"],"enum":["Outcome"],"fn":["Fn","IconChain","IconChainFor","IconsUrls","OutputFolder","Replacement","ReplacementFor","Witness","WorkerUrls"],"struct":["Placement"]};

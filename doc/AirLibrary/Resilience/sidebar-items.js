@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["CircuitState"],"mod":["Retry","Timeout"],"struct":["BulkheadConfig","BulkheadExecutor","BulkheadStatistics","CircuitBreaker","CircuitBreakerConfig","CircuitEvent","CircuitStatistics","ResilienceOrchestrator"]};
+window.SIDEBAR_ITEMS = {"mod":["BulkheadConfig","BulkheadExecutor","BulkheadStatistics","CircuitBreaker","CircuitBreakerConfig","CircuitEvent","CircuitState","CircuitStatistics","ResilienceOrchestrator","Retry","Timeout"]};

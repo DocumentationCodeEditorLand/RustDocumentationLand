@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["HandleConnection","ServeLocal"],"struct":["Client","HandlerRegistry","SharedSecret"],"type":["HandlerFn","PendingMap"]};
+window.SIDEBAR_ITEMS = {"mod":["Authorize","Client","Connection","Credential","Error","Fallback","Handler","Pending","Registry","Secret","Serve","Timeout"]};

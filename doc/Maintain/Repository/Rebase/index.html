@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Repository::Rebase: every `Integration` replayed onto its `Current`"><title>Maintain::Repository::Rebase - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Rebase</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Rebase</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#repositoryrebase-every-integration-replayed-onto-its-current" title="Repository::Rebase: every `Integration` replayed onto its `Current`">Repository::Rebase: every <code>Integration</code> replayed onto its <code>Current</code></a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Repository</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Repository</a></div><h1>Module <span>Rebase</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Repository/Rebase.rs.html#1-401">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="repositoryrebase-every-integration-replayed-onto-its-current"><a class="doc-anchor" href="#repositoryrebase-every-integration-replayed-onto-its-current">§</a>Repository::Rebase: every <code>Integration</code> replayed onto its <code>Current</code></h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The <code>Rebase</code> operation: for every repository that carries an <code>Integration</code>
+branch, that branch rebuilt to sit on <code>Current</code> - moved forward when it has
+nothing of ours, replayed commit by commit when it has patches, left alone
+when it already contains the mirror.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>The tree’s contract is two names: <code>Current</code> mirrors a fork’s parent, and
+<code>Integration</code> carries our patches on top of it. <code>Merge</code> brings a fork’s
+upstream in from <code>Parent</code>, but nothing brought our own <code>Integration</code>
+forward once <code>Current</code> moved, so a branch that is meant to be a patch set
+on the newest <code>Current</code> quietly becomes a patch set on an older one - and a
+fork’s working tree, which stands on <code>Integration</code>, keeps building the old
+bytes. One verb answers “does <code>Integration</code> have everything <code>Current</code> has”
+for the whole tree, and does the repair.</p>
+<p>The replay is a tree operation and not a checkout: each of our commits is
+applied to the growing base with a three-way merge of trees into an index
+that exists only in memory, so no branch is switched, no <code>git</code> process runs,
+and a repository standing on some third branch keeps its work tree
+untouched. Only the reference moves, and only after the whole replay has
+succeeded.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A write to <code>Current</code>: the mirror is somebody else’s bytes and is only ever
+read here, so the branch that receives work is <code>Integration</code>.</li>
+<li>A process: the replay is libgit2’s own tree merge, so nothing depends on a
+work tree being in a state a command line would accept.</li>
+<li>A conflict: a merge that conflicts stops the replay before any reference
+moves, so the branch is never left half-rebased.</li>
+<li>A moved ref over a modified work tree: a repository standing on
+<code>Integration</code> is only moved when its tracked files are clean, because its
+files have to follow the branch; untracked paths do not block a replay.</li>
+<li>A write on <code>--DryRun</code>: the plan is printed and no reference moves.</li>
+<li>A repository with no <code>Integration</code>: counted as skipped, because a mirror
+with no patch branch has nothing to bring forward.</li>
+</ul>
+<p>Implementation detail: <code>Distance</code>, <code>Measure</code>, <code>Tip</code>, <code>Here</code>, <code>Move</code>,
+<code>Replay</code>, <code>Walk</code>, <code>Empty</code>, <code>Dirty</code> and <code>Conflicts</code> are used by <code>Fn</code> alone.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Repository::Rebase::Fn">Fn</a></dt><dd>Bring every <code>Integration</code> up to its <code>Current</code>, and never touch <code>Current</code>.</dd></dl></section></div></main></body></html>

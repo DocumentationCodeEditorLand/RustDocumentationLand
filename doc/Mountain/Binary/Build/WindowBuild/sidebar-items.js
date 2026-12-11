@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["BuildInitialUrl","WindowBuild"]};
+window.SIDEBAR_ITEMS = {"fn":["WindowBuild"]};

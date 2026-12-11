@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["TerminalLifecycle"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

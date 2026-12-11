@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"]};
+window.SIDEBAR_ITEMS = {"enum":["BindScope"],"fn":["Fn","FnScoped"]};

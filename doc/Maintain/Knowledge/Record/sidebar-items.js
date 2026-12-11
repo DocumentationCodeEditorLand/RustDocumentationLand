@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["RECEIPT_SCHEMA","SCHEMA"],"mod":["Metadata","Receipt","Reconciliation"]};

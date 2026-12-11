@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DIRECTORY","FILE","KNOWN","SYMBOLIC_LINK","UNKNOWN"],"struct":["Struct"]};

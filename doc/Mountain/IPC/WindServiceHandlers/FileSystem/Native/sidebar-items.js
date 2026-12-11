@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["FileCloneNative","FileCloseFd","FileDeleteNative","FileExistsNative","FileMkdirNative","FileOpenFd","FileReadNative","FileReaddirNative","FileRealpath","FileRenameNative","FileStatNative","FileUnwatch","FileWatch","FileWriteNative"]};
+window.SIDEBAR_ITEMS = {"mod":["FileCloneNative","FileCloseFd","FileDeleteNative","FileExistsNative","FileMkdirNative","FileOpenFd","FileReadFd","FileReadNative","FileReaddirNative","FileRealpath","FileRenameNative","FileStatNative","FileUnwatch","FileWatch","FileWriteFd","FileWriteNative"]};

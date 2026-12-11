@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["OutputReplace"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

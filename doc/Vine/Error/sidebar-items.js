@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["VineError"],"type":["Result"]};
+window.SIDEBAR_ITEMS = {"enum":["Delivery","VineError"],"mod":["Classification"],"type":["Result"]};

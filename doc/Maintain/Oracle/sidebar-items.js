@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Observed","Schema"],"enum":["Coverage","Kind","MemberKind"],"fn":["Fn","Tree"],"struct":["Corpus","Declaration","Evidence","Git","Import","Member","Parameter","Proxy","Report","Skip","Working"],"trait":["Source"]};

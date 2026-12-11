@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["HandleCancel","HandleCheckout","HandleClone","HandleExec","HandleFetch","HandleIsAvailable","HandlePull","HandleRevListCount","HandleRevParse","Shared"]};
+window.SIDEBAR_ITEMS = {"mod":["HandleCancel","HandleCheckout","HandleClone","HandleExec","HandleFetch","HandleIsAvailable","HandlePull","HandleRevListCount","HandleRevParse","Router"]};

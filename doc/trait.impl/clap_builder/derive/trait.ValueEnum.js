@@ -1,9 +1,9 @@
 (function() {
-    const implementors = Object.fromEntries([["Maintain",[["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Build/CLI/enum.OutputFormat.html\" title=\"enum Maintain::Build::CLI::OutputFormat\">OutputFormat</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Run/CLI/enum.OutputFormat.html\" title=\"enum Maintain::Run::CLI::OutputFormat\">OutputFormat</a>",0]]]]);
+    const implementors = Object.fromEntries([["Maintain",[["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Codegen/Verb/enum.Enum.html\" title=\"enum Maintain::Codegen::Verb::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Configuration/Output/Format/enum.Enum.html\" title=\"enum Maintain::Configuration::Output::Format::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Documentation/Verb/enum.Enum.html\" title=\"enum Maintain::Documentation::Verb::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Format/Kind/enum.Enum.html\" title=\"enum Maintain::Format::Kind::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Manifest/Kind/enum.Enum.html\" title=\"enum Maintain::Manifest::Kind::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Policy/Mode/enum.Enum.html\" title=\"enum Maintain::Policy::Mode::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Policy/Verb/enum.Enum.html\" title=\"enum Maintain::Policy::Verb::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Repository/Verb/enum.Enum.html\" title=\"enum Maintain::Repository::Verb::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Script/Action/enum.Enum.html\" title=\"enum Maintain::Script::Action::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Script/Verb/enum.Enum.html\" title=\"enum Maintain::Script::Verb::Enum\">Enum</a>",0],["impl ValueEnum for <a class=\"enum\" href=\"Maintain/Update/Verb/enum.Enum.html\" title=\"enum Maintain::Update::Verb::Enum\">Enum</a>",0]]]]);
     if (window.register_implementors) {
         window.register_implementors(implementors);
     } else {
         window.pending_implementors = implementors;
     }
 })()
-//{"start":59,"fragment_lengths":[332]}
+//{"start":59,"fragment_lengths":[1630]}

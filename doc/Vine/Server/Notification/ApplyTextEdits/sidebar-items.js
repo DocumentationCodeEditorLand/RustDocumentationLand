@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ApplyTextEdits"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

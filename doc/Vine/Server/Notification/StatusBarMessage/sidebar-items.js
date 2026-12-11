@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["StatusBarMessage"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

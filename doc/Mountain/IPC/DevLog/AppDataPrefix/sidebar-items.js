@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["BinarySignature","DetectAppDataPrefix","Fn","SplitPascalCaseIntoWords"],"static":["RESOLVED","RETRY"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

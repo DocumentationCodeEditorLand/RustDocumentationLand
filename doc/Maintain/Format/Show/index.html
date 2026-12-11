@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Format::Show: render a run as the lines the verb prints"><title>Maintain::Format::Show - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Show</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Show</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#formatshow-render-a-run-as-the-lines-the-verb-prints" title="Format::Show: render a run as the lines the verb prints">Format::Show: render a run as the lines the verb prints</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Format</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Format</a></div><h1>Module <span>Show</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Format/Show.rs.html#1-108">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="formatshow-render-a-run-as-the-lines-the-verb-prints"><a class="doc-anchor" href="#formatshow-render-a-run-as-the-lines-the-verb-prints">§</a>Format::Show: render a run as the lines the verb prints</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The renderer: the target count of each pass, the two totals, and - only
+when asked for - the file every native pass rewrote.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p><code>--DryRun</code> exists so the list can be read without being worked through,
+and that only holds if the printed list is the list the run would use.
+The renderer therefore derives every line from the report: the target
+count of each pass, the file every native pass rewrote, then the totals.
+A reader can run the same command without the flag and see the same set
+of files under the same six names.</p>
+<p>A real run over a formatted tree rewrites hundreds of files with their
+own bytes, so naming each one on a clean run is a log nobody reads: the
+totals answer the only question it has. The rows therefore print when
+the caller asks for them - a dry run, or a run that failed part way and
+needs the set it had reached.</p>
+<p>The count is printed for every pass, including the ones a run does not
+touch, because a zero is an answer: it says the tree holds no file of
+that kind, which is a different fact from a pass that was not asked to
+run.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A summary instead of the rows when the rows were asked for: every
+rewritten file is named, so a total can never hide one.</li>
+<li>A second name table: the word a line prints for a pass is the word
+<code>--Only</code> accepts, so the two cannot drift apart.</li>
+<li>A judgement: the rendering reports the run, it never re-decides it.</li>
+</ul>
+<p>Implementation detail: <code>Order</code>, <code>Tally</code> and <code>Name</code> are the renderer’s
+own, used only by <code>Fn</code>.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Format::Show::Fn">Fn</a></dt><dd>Render one run as the lines the verb prints.</dd></dl></section></div></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Allowlist","DNSHealthStatus","DNSResolutionResult","DNSServerInfo","ForwardAllowList","Health","Resolve","Server","StartupTime","Status","Test","Zone","ZoneInfo","ZoneRecord"]};

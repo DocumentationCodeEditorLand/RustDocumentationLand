@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["DebugServiceClose","DebugServiceReload","StarterCreate","StarterGetExitInfo","StarterKill","StarterStart","StarterWaitForExit"]};
+window.SIDEBAR_ITEMS = {"mod":["DebugServiceClose","DebugServiceReload","ExtensionHostRouter","StarterCreate","StarterGetExitInfo","StarterKill","StarterStart","StarterWaitForExit"]};

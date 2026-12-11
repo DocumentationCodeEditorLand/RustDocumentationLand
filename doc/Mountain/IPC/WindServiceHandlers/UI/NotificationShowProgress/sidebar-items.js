@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","NewId"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["EnvironmentGet","Get","Update","Workbench"]};
+window.SIDEBAR_ITEMS = {"mod":["EnvironmentGet","Get","Router","Update","Workbench"]};

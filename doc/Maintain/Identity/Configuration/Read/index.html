@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Identity::Configuration::Read: read the configuration the caller states"><title>Maintain::Identity::Configuration::Read - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Read</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Read</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#identityconfigurationread-read-the-configuration-the-caller-states" title="Identity::Configuration::Read: read the configuration the caller states">Identity::Configuration::Read: read the configuration the caller states</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Identity::<wbr>Configuration</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">Maintain</a>::<wbr><a href="../../index.html">Identity</a>::<wbr><a href="../index.html">Configuration</a></div><h1>Module <span>Read</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/Maintain/Identity/Configuration/Read.rs.html#1-212">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="identityconfigurationread-read-the-configuration-the-caller-states"><a class="doc-anchor" href="#identityconfigurationread-read-the-configuration-the-caller-states">§</a>Identity::Configuration::Read: read the configuration the caller states</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The reader: the variables the inventory declares, read through the caller’s
+lookup, folded with the target features Cargo resolved, the compiler’s own
+version and commit, and the fixed list of inputs this reader cannot see -
+into one value, returned with its digest and coverage.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>Cargo knows the configuration and the build script does not, so the only
+honest way to state it is to read what Cargo says and to name what it does
+not. The coverage is derived from that list rather than declared: an empty
+<code>Unresolved</code> is <code>Complete</code>, and anything else is <code>Partial</code>, so the claim can
+never be wider than the capture.</p>
+<p>The readable value is returned beside the digest. It used to be discarded
+after hashing, so a reader that wanted to know which target triple or which
+rustflags produced a build had to re-run the capture; the value is now the
+evidence a later card can store.</p>
+<p>The environment is an argument rather than a global read, because the same
+reader has to run inside a build script - where Cargo sets the variables -
+and inside a test, where it does not. A reader that can only be tested by
+being a build script is a reader nobody tests.</p>
+<p>The names are not stated here. The reader asks the lookup for the
+inventory’s list and for nothing else, and then reads its fields out of what
+came back, so a name it needs and the inventory omits is a refusal rather
+than a second read. The compiler’s own program name is one of those names:
+<code>RUSTC</code> is declared, looked up through the same seam, and never read from
+the process.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A default for a missing variable: <code>TARGET</code>, <code>HOST</code> and <code>PROFILE</code> are
+stated by the caller or the reader refuses, instead of inventing <code>debug</code>.</li>
+<li>A name the inventory does not declare: the reader cannot ask for one, so a
+required name the inventory omits is a refusal that says so.</li>
+<li>A <code>rustc</code> that cannot be run: the compiler’s identity is not optional, so
+the failure is a <code>Command</code> refusal.</li>
+<li>An unlisted gap: the five inputs below are named in the value, so the seal
+covers the admission.</li>
+<li>The environment at large: only named variables are asked for, never the
+whole environment, so a stray <code>PATH</code> or <code>HOME</code> cannot move a key.</li>
+<li>A digest without its value: the two are returned together, so a caller
+cannot keep the key and lose what it names.</li>
+</ul>
+<p>Implementation detail: <code>Declared</code>, <code>Variable</code>, <code>Optional</code> and <code>Compiler</code> are
+used by <code>Fn</code> alone.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Identity::Configuration::Read::Fn">Fn</a></dt><dd>Read one compilation’s configuration, as a value and its domain.</dd></dl></section></div></main></body></html>

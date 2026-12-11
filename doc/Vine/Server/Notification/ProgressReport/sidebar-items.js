@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["GetOrInitChannel","ProgressReport"],"static":["PROGRESS_CH"],"struct":["ProgressChannel","ProgressItem"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Channel","Item","State"]};

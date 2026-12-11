@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Command","ConfigCommand","DebugCommand","DiagnosticLevel","PermissionLevel","ValidationResult"]};
+window.SIDEBAR_ITEMS = {"mod":["Command","ConfigCommand","DebugCommand","DiagnosticLevel","PermissionLevel","ValidationResult"]};

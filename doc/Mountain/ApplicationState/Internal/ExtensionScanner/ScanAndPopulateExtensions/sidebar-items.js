@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","ScanExtensionsWithRecovery"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

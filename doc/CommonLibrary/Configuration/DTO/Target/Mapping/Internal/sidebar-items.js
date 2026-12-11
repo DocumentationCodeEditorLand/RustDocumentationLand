@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Application","Default","Memory","User","UserLocal","UserRemote","Workspace","WorkspaceFolder"]};

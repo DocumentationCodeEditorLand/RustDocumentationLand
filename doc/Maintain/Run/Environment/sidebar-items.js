@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ApplyTemplateDefaults","MergeShellEnv","Resolve","Validate","filter_run_vars","format_for_display","get_workbench","is_debug","is_hot_reload_enabled","is_watch_enabled"]};
+window.SIDEBAR_ITEMS = {"mod":["Debug","Filter","Format","HotReload","Resolve","Validate","Watch","Workbench"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ErrResponse","OkResponse"],"mod":["CreateDir","Delete","ReadFile","ReadFileUri","Readdir","ReaddirUri","Rename","Stat","StatUri","WriteFile","WriteFileUri"]};
+window.SIDEBAR_ITEMS = {"mod":["CreateDir","Delete","Err","Ok","ReadFile","ReadFileURI","Readdir","ReaddirURI","Rename","Stat","StatURI","WriteFile","WriteFileURI"]};

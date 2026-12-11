@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["OutputChannelAppend"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

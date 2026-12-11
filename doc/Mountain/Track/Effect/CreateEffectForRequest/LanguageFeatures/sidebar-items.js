@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["CreateEffect","CreateProviderEffect"]};
+window.SIDEBAR_ITEMS = {"constant":["REGISTRATION"],"fn":["CreateEffect","Matches"]};

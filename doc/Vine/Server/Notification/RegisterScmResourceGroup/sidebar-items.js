@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["RegisterScmResourceGroup"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

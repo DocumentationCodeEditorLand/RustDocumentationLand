@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["DOTFILE_NAME"],"fn":["Fn"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Name"]};

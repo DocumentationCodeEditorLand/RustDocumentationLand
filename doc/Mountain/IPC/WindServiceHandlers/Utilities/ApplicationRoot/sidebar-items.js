@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Get","Set"],"static":["ROOT"]};
+window.SIDEBAR_ITEMS = {"mod":["Get","Set"]};

@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="An abstract service contract for an environment component that can manage Webview panels."><title>Trait in CommonLibrary::Webview::Provider - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="CommonLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Trait</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../CommonLibrary/index.html">Common<wbr>Library</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Trait</a></h2><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.CreateWebviewPanel" title="CreateWebviewPanel">CreateWebviewPanel</a></li><li><a href="#tymethod.DisposeWebviewPanel" title="DisposeWebviewPanel">DisposeWebviewPanel</a></li><li><a href="#tymethod.PostMessageToWebview" title="PostMessageToWebview">PostMessageToWebview</a></li><li><a href="#tymethod.RevealWebviewPanel" title="RevealWebviewPanel">RevealWebviewPanel</a></li><li><a href="#tymethod.SetWebviewHTML" title="SetWebviewHTML">SetWebviewHTML</a></li><li><a href="#tymethod.SetWebviewOptions" title="SetWebviewOptions">SetWebviewOptions</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2><a href="index.html">In Common<wbr>Library::<wbr>Webview::<wbr>Provider</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">CommonLibrary</a>::<wbr><a href="../index.html">Webview</a>::<wbr><a href="index.html">Provider</a></div><h1>Trait <span class="trait">Trait</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/CommonLibrary/Webview/Provider.rs.html#35-141">Source</a> </span></div><pre class="rust item-decl"><code>pub trait Trait:
+    <a class="trait" href="../../Environment/trait.Trait.html" title="trait CommonLibrary::Environment::Trait">Trait</a>
+    + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a>
+    + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Sync.html" title="trait core::marker::Sync">Sync</a> {
+    // Required methods
+    fn <a href="#tymethod.CreateWebviewPanel" class="fn">CreateWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        ExtensionDataValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+        ViewType: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        Title: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        ShowOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+        PanelOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+        ContentOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.DisposeWebviewPanel" class="fn">DisposeWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.RevealWebviewPanel" class="fn">RevealWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        ShowOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.SetWebviewOptions" class="fn">SetWebviewOptions</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        OptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.SetWebviewHTML" class="fn">SetWebviewHTML</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        HTML: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.PostMessageToWebview" class="fn">PostMessageToWebview</a>&lt;'life0, 'async_trait&gt;(
+        &amp;'life0 self,
+        Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+        Message: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;
+       <span class="where">where Self: 'async_trait,
+             'life0: 'async_trait</span>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>An abstract service contract for an environment component that can manage
+Webview panels.</p>
+<p>Defines all the operations necessary for creating Webview-based UI, setting
+their content, and managing their lifecycle, abstracting away the specific
+UI framework (e.g., Tauri, Electron) being used by the host.</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.CreateWebviewPanel" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#53-71">Source</a><h4 class="code-header">fn <a href="#tymethod.CreateWebviewPanel" class="fn">CreateWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    ExtensionDataValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ViewType: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    Title: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    ShowOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    PanelOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+    ContentOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Creates a new Webview panel.</p>
+<h5 id="parameters"><a class="doc-anchor" href="#parameters">§</a>Parameters</h5>
+<ul>
+<li><code>ExtensionDataValue</code>: DTO containing information about the extension
+creating the panel.</li>
+<li><code>ViewType</code>: A unique string identifying the type of the Webview.</li>
+<li><code>Title</code>: The initial title for the Webview panel.</li>
+<li><code>ShowOptionsValue</code>: DTO specifying the view column to show the panel
+in.</li>
+<li><code>PanelOptionsValue</code>: DTO specifying behavior options for the panel
+(e.g., enable scripts).</li>
+<li><code>ContentOptionsValue</code>: DTO specifying content options (e.g., local
+resource roots).</li>
+</ul>
+<h5 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h5>
+<p>A <code>Result</code> containing a unique handle (string) for the new Webview, or
+a <code>Error::Common::Enum</code> on failure.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.DisposeWebviewPanel" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#77-81">Source</a><h4 class="code-header">fn <a href="#tymethod.DisposeWebviewPanel" class="fn">DisposeWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Disposes of a Webview panel, removing it from the UI.</p>
+<h5 id="parameters-1"><a class="doc-anchor" href="#parameters-1">§</a>Parameters</h5>
+<ul>
+<li><code>Handle</code>: The unique handle of the Webview panel to dispose.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.RevealWebviewPanel" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#89-96">Source</a><h4 class="code-header">fn <a href="#tymethod.RevealWebviewPanel" class="fn">RevealWebviewPanel</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    ShowOptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Reveals an existing Webview panel, bringing it to the front.</p>
+<h5 id="parameters-2"><a class="doc-anchor" href="#parameters-2">§</a>Parameters</h5>
+<ul>
+<li><code>Handle</code>: The unique handle of the Webview panel to reveal.</li>
+<li><code>ShowOptionsValue</code>: DTO specifying the view column to show the panel
+in.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.SetWebviewOptions" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#105-111">Source</a><h4 class="code-header">fn <a href="#tymethod.SetWebviewOptions" class="fn">SetWebviewOptions</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    OptionsValue: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Sets various options for a Webview panel, such as its title and icon
+path.</p>
+<h5 id="parameters-3"><a class="doc-anchor" href="#parameters-3">§</a>Parameters</h5>
+<ul>
+<li><code>Handle</code>: The unique handle of the Webview panel to update.</li>
+<li><code>OptionsValue</code>: A DTO (<code>WebviewPanelOptionsUpdateDTO</code>) containing the
+options to set.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.SetWebviewHTML" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#118-124">Source</a><h4 class="code-header">fn <a href="#tymethod.SetWebviewHTML" class="fn">SetWebviewHTML</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    HTML: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Sets the HTML content of a Webview panel.</p>
+<h5 id="parameters-4"><a class="doc-anchor" href="#parameters-4">§</a>Parameters</h5>
+<ul>
+<li><code>Handle</code>: The unique handle of the Webview panel.</li>
+<li><code>HTML</code>: The HTML string to set as the content.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.PostMessageToWebview" class="method"><a class="src rightside" href="../../../src/CommonLibrary/Webview/Provider.rs.html#134-140">Source</a><h4 class="code-header">fn <a href="#tymethod.PostMessageToWebview" class="fn">PostMessageToWebview</a>&lt;'life0, 'async_trait&gt;(
+    &amp;'life0 self,
+    Handle: <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>,
+    Message: <a class="enum" href="https://docs.rs/serde_json/1.0.157/serde_json/value/enum.Value.html" title="enum serde_json::value::Value">Value</a>,
+) -&gt; <a class="struct" href="https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html" title="struct core::pin::Pin">Pin</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/nightly/core/future/future/trait.Future.html" title="trait core::future::future::Future">Future</a>&lt;Output = <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.bool.html">bool</a>, <a class="enum" href="../../Error/Common/enum.Enum.html" title="enum CommonLibrary::Error::Common::Enum">Enum</a>&gt;&gt; + <a class="trait" href="https://doc.rust-lang.org/nightly/core/marker/trait.Send.html" title="trait core::marker::Send">Send</a> + 'async_trait&gt;&gt;<div class="where">where
+    Self: 'async_trait,
+    'life0: 'async_trait,</div></h4></section></summary><div class="docblock"><p>Posts a message from the extension host to the Webview content script.</p>
+<h5 id="parameters-5"><a class="doc-anchor" href="#parameters-5">§</a>Parameters</h5>
+<ul>
+<li><code>Handle</code>: The unique handle of the target Webview panel.</li>
+<li><code>Message</code>: The JSON-serializable message to post.</li>
+</ul>
+<h5 id="returns-1"><a class="doc-anchor" href="#returns-1">§</a>Returns</h5>
+<p><code>Ok(true)</code> if the message was posted successfully.</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait <b>is</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../../../trait.impl/CommonLibrary/Webview/Provider/trait.Trait.js" async></script></section></div></main></body></html>

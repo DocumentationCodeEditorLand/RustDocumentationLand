@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["GetLogger","InitializeLogger","InitializeLoggerWithRotation"],"struct":["ContextLogger"]};

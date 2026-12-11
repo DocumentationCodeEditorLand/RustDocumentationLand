@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Repository::Pin: record each moved submodule’s gitlink in the index"><title>Maintain::Repository::Pin - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Pin</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Pin</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#repositorypin-record-each-moved-submodules-gitlink-in-the-index" title="Repository::Pin: record each moved submodule’s gitlink in the index">Repository::Pin: record each moved submodule’s gitlink in the index</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Repository</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Repository</a></div><h1>Module <span>Pin</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Repository/Pin.rs.html#1-270">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="repositorypin-record-each-moved-submodules-gitlink-in-the-index"><a class="doc-anchor" href="#repositorypin-record-each-moved-submodules-gitlink-in-the-index">§</a>Repository::Pin: record each moved submodule’s gitlink in the index</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The <code>Pin</code> operation: for the repository that owns the root, every
+initialised submodule whose <code>HEAD</code> differs from the gitlink that repository
+records gets that gitlink rewritten to the submodule’s own commit - but only
+when the submodule’s remote can serve that commit.</p>
+<p>One repository, not the tree below it. An index belongs to the repository
+that owns it, and a pass that walked the tree would write Element’s index
+while a commit was being made in Land - so the pins appeared in the wrong
+repository, and a parent’s commit staged a child’s work. Each hook pins its
+own children; the chain advances one repository at a time.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p><code>.gitmodules</code> here carries <code>ignore = all</code>, which is what keeps a vendored
+fork’s constant gitlink churn out of <code>git status</code>. The cost is that a
+pointer only ever moves when something moves it explicitly, so a commit can
+record a stale gitlink and the parent then builds the wrong bytes.</p>
+<p>The <code>pre-commit</code> hook used to do this in shell, and its parser matched
+<code>path = ...</code> at column zero - while <code>Repository Modules</code> writes the
+canonical form with a tab in front of every key. The hook therefore matched
+no section at all and silently pinned nothing, which is worse than no hook:
+the commit succeeded and the drift stayed. Reading <code>.gitmodules</code> through
+libgit2’s own parser is what makes the pass indifferent to indentation.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A phantom pin: a commit the remote does not serve is reported and the
+gitlink is left alone, because GitHub aborts the parent push on a
+submodule path whose commit it cannot serve.</li>
+<li>A guessed pin: a commit is never replaced by an older remote tip - the
+parent would record code the submodule is not on.</li>
+<li>A process: <code>.gitmodules</code> is read with <code>git2::Config</code>, the remote is asked
+over libgit2’s own transport, and the gitlink is written into the index
+directly - no <code>git ls-remote</code>, no <code>git update-index</code>.</li>
+<li>A write on <code>--DryRun</code>: the plan is printed and no index is touched.</li>
+<li>A repository with no submodules: counted and skipped.</li>
+<li>A tree: the pass touches the index of the repository that owns <code>Root</code>,
+never the index of a repository below it.</li>
+</ul>
+<p>Schema index: <code>Pin</code> declares the operation and its three relations.</p>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="Served/index.html" title="mod Maintain::Repository::Pin::Served">Served</a></dt><dd>Repository::Pin::Served: whether a remote can serve one commit</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Repository::Pin::Fn">Fn</a></dt><dd>Rewrite the moved submodule gitlinks this repository’s index records.</dd></dl></section></div></main></body></html>

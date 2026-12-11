@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["SecurityIncident"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

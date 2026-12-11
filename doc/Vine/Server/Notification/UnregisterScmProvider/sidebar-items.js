@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["UnregisterScmProvider"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

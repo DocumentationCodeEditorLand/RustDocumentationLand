@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["CreateEffect","UpdateConfigurationValueAndNotify"]};
+window.SIDEBAR_ITEMS = {"fn":["CreateEffect","Matches"]};

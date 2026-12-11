@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["DecorationTypeLifecycle","GetOrInitChannel"],"static":["DECO_CH"],"struct":["DecorationChannel","DecorationItem"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Channel","Item","State"]};

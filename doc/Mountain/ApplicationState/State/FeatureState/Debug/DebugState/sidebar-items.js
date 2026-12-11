@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["DebugAdapterDescriptorFactoryRegistration","DebugConfigurationProviderRegistration","DebugSessionEntry","DebugState"]};
+window.SIDEBAR_ITEMS = {"struct":["BreakpointEntry","DebugAdapterDescriptorFactoryRegistration","DebugConfigurationProviderRegistration","DebugSessionEntry","DebugState"]};

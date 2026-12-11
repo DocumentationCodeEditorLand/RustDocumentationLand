@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["FindFiles","FindInFiles"]};
+window.SIDEBAR_ITEMS = {"mod":["FindFiles","FindInFiles","SearchRouter"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Origin"],"fn":["Fn","Resolve"],"struct":["Declared","Effective"]};

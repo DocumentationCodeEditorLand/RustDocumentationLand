@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Bump","Member","Notes","Plan"],"struct":["Struct"]};

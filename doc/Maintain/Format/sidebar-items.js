@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Blank","Dispatch","Kind","LineEnding","Markdown","Outcome","Python","Report","Run","Rust","Shell","Show","Target","Tree","TypeScript"]};

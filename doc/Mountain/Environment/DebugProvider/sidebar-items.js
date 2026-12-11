@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {};
+window.SIDEBAR_ITEMS = {"mod":["ConnectPipeServerAdapter","ConnectServerAdapter","RegisterDebugAdapterDescriptorFactory","RegisterDebugConfigurationProvider","SendCommand","SpawnExecutableAdapter","StartDebugging","StopDebugging"]};

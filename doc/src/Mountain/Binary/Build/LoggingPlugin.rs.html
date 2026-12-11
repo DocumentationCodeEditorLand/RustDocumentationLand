@@ -1,90 +1,90 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/Build/LoggingPlugin.rs`."><title>LoggingPlugin.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.98.0-nightly (cced03bfd 2026-05-28)" data-channel="nightly" data-search-js="search-fd9372ac.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-fcd733ba.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/Build/</div>LoggingPlugin.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Logging Plugin Module
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/Build/LoggingPlugin.rs`."><title>LoggingPlugin.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/Build/</div>LoggingPlugin.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Logging Plugin Module
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! Configures and creates the Tauri logging plugin with appropriate targets and
 <a href=#4 id=4 data-nosnippet>4</a>//! filters.
 <a href=#5 id=5 data-nosnippet>5</a>
-<a href=#6 id=6 data-nosnippet>6</a></span><span class="kw">use </span><a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html">log::LevelFilter</a>;
+<a href=#6 id=6 data-nosnippet>6</a></span><span class="kw">use </span>log::LevelFilter;
 <a href=#7 id=7 data-nosnippet>7</a><span class="kw">use </span>tauri::plugin::TauriPlugin;
-<a href=#8 id=8 data-nosnippet>8</a><span class="kw">use </span>tauri_plugin_log::{RotationStrategy, Target, TargetKind, TimezoneStrategy};
-<a href=#9 id=9 data-nosnippet>9</a>
-<a href=#10 id=10 data-nosnippet>10</a><span class="kw">use </span><a href="../../IPC/mod.rs.html#21"><span class="kw">crate</span>::IPC::DevLog</a>;
-<a href=#11 id=11 data-nosnippet>11</a>
-<a href=#12 id=12 data-nosnippet>12</a><span class="doccomment">/// Compress a Rust module target path to its final segment.
-<a href=#13 id=13 data-nosnippet>13</a>///
-<a href=#14 id=14 data-nosnippet>14</a>/// `D::Binary::Main::Entry` → `Entry`
-<a href=#15 id=15 data-nosnippet>15</a>/// `D::Environment::StorageProvider` → `StorageProvider`
-<a href=#16 id=16 data-nosnippet>16</a></span><span class="kw">fn </span><a href="../../../../Mountain/Binary/Build/LoggingPlugin/fn.CompressTarget.html">CompressTarget</a>(Target:<span class="kw-2">&amp;</span><a href="https://doc.rust-lang.org/nightly/std/primitive.str.html">str</a>) -&gt; <span class="kw-2">&amp;</span><a href="https://doc.rust-lang.org/nightly/std/primitive.str.html">str</a> { <a href="#16">Target</a>.<a href="https://doc.rust-lang.org/nightly/core/primitive.str.html#method.rsplit">rsplit</a>(<span class="string">"::"</span>).<a href="https://doc.rust-lang.org/nightly/core/iter/traits/iterator/trait.Iterator.html#tymethod.next">next</a>().<a href="https://doc.rust-lang.org/nightly/core/option/enum.Option.html#method.unwrap_or">unwrap_or</a>(<a href="#16">Target</a>) }
-<a href=#17 id=17 data-nosnippet>17</a>
-<a href=#18 id=18 data-nosnippet>18</a><span class="doccomment">/// Creates and configures the logging plugin with multi-target output and level
-<a href=#19 id=19 data-nosnippet>19</a>/// filtering.
-<a href=#20 id=20 data-nosnippet>20</a>///
-<a href=#21 id=21 data-nosnippet>21</a>/// # Arguments
-<a href=#22 id=22 data-nosnippet>22</a>///
-<a href=#23 id=23 data-nosnippet>23</a>/// * `LogLevel` - The desired log level (Trace, Debug, Info, Warn, Error)
-<a href=#24 id=24 data-nosnippet>24</a>///
-<a href=#25 id=25 data-nosnippet>25</a>/// # Returns
-<a href=#26 id=26 data-nosnippet>26</a>///
-<a href=#27 id=27 data-nosnippet>27</a>/// A configured `tauri_plugin_log::TauriPlugin` instance.
-<a href=#28 id=28 data-nosnippet>28</a>///
-<a href=#29 id=29 data-nosnippet>29</a>/// # Logging Strategy
-<a href=#30 id=30 data-nosnippet>30</a>///
-<a href=#31 id=31 data-nosnippet>31</a>/// - Release default: Info (low noise) unless RUST_LOG overrides
-<a href=#32 id=32 data-nosnippet>32</a>/// - Debug default: Debug (high fidelity) unless RUST_LOG overrides
-<a href=#33 id=33 data-nosnippet>33</a>/// - Very noisy dependencies are capped using level_for(...) and filter(...)
-<a href=#34 id=34 data-nosnippet>34</a>///
-<a href=#35 id=35 data-nosnippet>35</a>/// # Short Mode
-<a href=#36 id=36 data-nosnippet>36</a>///
-<a href=#37 id=37 data-nosnippet>37</a>/// When `Trace=short`:
-<a href=#38 id=38 data-nosnippet>38</a>/// - Module targets compressed to last segment
-<a href=#39 id=39 data-nosnippet>39</a>/// - Long app-data paths aliased to `$APP`
-<a href=#40 id=40 data-nosnippet>40</a>/// - Storage key-by-key logs suppressed (batch count only)
+<a href=#8 id=8 data-nosnippet>8</a><span class="kw">use </span>tauri_plugin_log::{
+<a href=#9 id=9 data-nosnippet>9</a>	RotationStrategy,
+<a href=#10 id=10 data-nosnippet>10</a>	Target,
+<a href=#11 id=11 data-nosnippet>11</a>	TargetKind,
+<a href=#12 id=12 data-nosnippet>12</a>	TimezoneStrategy,
+<a href=#13 id=13 data-nosnippet>13</a>};
+<a href=#14 id=14 data-nosnippet>14</a>
+<a href=#15 id=15 data-nosnippet>15</a><span class="kw">use </span><span class="kw">crate</span>::IPC::DevLog;
+<a href=#16 id=16 data-nosnippet>16</a>
+<a href=#17 id=17 data-nosnippet>17</a><span class="doccomment">/// Compress a Rust module target path to its final segment.
+<a href=#18 id=18 data-nosnippet>18</a>///
+<a href=#19 id=19 data-nosnippet>19</a>/// `D::Binary::Main::Entry` → `Entry`
+<a href=#20 id=20 data-nosnippet>20</a>/// `D::Environment::StorageProvider` → `StorageProvider`
+<a href=#21 id=21 data-nosnippet>21</a></span><span class="kw">fn </span>CompressTarget(Target:<span class="kw-2">&amp;</span>str) -&gt; <span class="kw-2">&amp;</span>str {
+<a href=#22 id=22 data-nosnippet>22</a>	Target.rsplit(<span class="string">"::"</span>).next().unwrap_or(Target)
+<a href=#23 id=23 data-nosnippet>23</a>}
+<a href=#24 id=24 data-nosnippet>24</a>
+<a href=#25 id=25 data-nosnippet>25</a><span class="doccomment">/// Creates and configures the logging plugin with multi-target output and level
+<a href=#26 id=26 data-nosnippet>26</a>/// filtering.
+<a href=#27 id=27 data-nosnippet>27</a>///
+<a href=#28 id=28 data-nosnippet>28</a>/// # Arguments
+<a href=#29 id=29 data-nosnippet>29</a>///
+<a href=#30 id=30 data-nosnippet>30</a>/// * `LogLevel` - The desired log level (Trace, Debug, Info, Warn, Error)
+<a href=#31 id=31 data-nosnippet>31</a>///
+<a href=#32 id=32 data-nosnippet>32</a>/// # Returns
+<a href=#33 id=33 data-nosnippet>33</a>///
+<a href=#34 id=34 data-nosnippet>34</a>/// A configured `tauri_plugin_log::TauriPlugin` instance.
+<a href=#35 id=35 data-nosnippet>35</a>///
+<a href=#36 id=36 data-nosnippet>36</a>/// # Logging Strategy
+<a href=#37 id=37 data-nosnippet>37</a>///
+<a href=#38 id=38 data-nosnippet>38</a>/// - Release default: Info (low noise) unless RUST_LOG overrides
+<a href=#39 id=39 data-nosnippet>39</a>/// - Debug default: Debug (high fidelity) unless RUST_LOG overrides
+<a href=#40 id=40 data-nosnippet>40</a>/// - Very noisy dependencies are capped using level_for(...) and filter(...)
 <a href=#41 id=41 data-nosnippet>41</a>///
-<a href=#42 id=42 data-nosnippet>42</a>/// # Targets
+<a href=#42 id=42 data-nosnippet>42</a>/// # Short Mode
 <a href=#43 id=43 data-nosnippet>43</a>///
-<a href=#44 id=44 data-nosnippet>44</a>/// - Stdout: Console output for development/terminal viewing
-<a href=#45 id=45 data-nosnippet>45</a>/// - LogDir: Persistent log file (Mountain.log) in the app's log directory
-<a href=#46 id=46 data-nosnippet>46</a>/// - Webview: Logs sent to the webview console for frontend debugging
-<a href=#47 id=47 data-nosnippet>47</a>///
-<a href=#48 id=48 data-nosnippet>48</a>/// # Noise Filtering
-<a href=#49 id=49 data-nosnippet>49</a>///
-<a href=#50 id=50 data-nosnippet>50</a>/// The following noisy dependencies are capped at Info level regardless of
-<a href=#51 id=51 data-nosnippet>51</a>/// RUST_LOG:
-<a href=#52 id=52 data-nosnippet>52</a>/// - hyper: HTTP library verbose logs
-<a href=#53 id=53 data-nosnippet>53</a>/// - mio: Async I/O polling logs
-<a href=#54 id=54 data-nosnippet>54</a>/// - tao: Windowing system logs
-<a href=#55 id=55 data-nosnippet>55</a>/// - tracing: Structured logging internal logs
+<a href=#44 id=44 data-nosnippet>44</a>/// When `Trace=short`:
+<a href=#45 id=45 data-nosnippet>45</a>/// - Module targets compressed to last segment
+<a href=#46 id=46 data-nosnippet>46</a>/// - Long app-data paths aliased to `$APP`
+<a href=#47 id=47 data-nosnippet>47</a>/// - Storage key-by-key logs suppressed (batch count only)
+<a href=#48 id=48 data-nosnippet>48</a>///
+<a href=#49 id=49 data-nosnippet>49</a>/// # Targets
+<a href=#50 id=50 data-nosnippet>50</a>///
+<a href=#51 id=51 data-nosnippet>51</a>/// - Stdout: Console output for development/terminal viewing
+<a href=#52 id=52 data-nosnippet>52</a>/// - LogDir: Persistent log file (Mountain.log) in the app's log directory
+<a href=#53 id=53 data-nosnippet>53</a>/// - Webview: Logs sent to the webview console for frontend debugging
+<a href=#54 id=54 data-nosnippet>54</a>///
+<a href=#55 id=55 data-nosnippet>55</a>/// # Noise Filtering
 <a href=#56 id=56 data-nosnippet>56</a>///
-<a href=#57 id=57 data-nosnippet>57</a>/// Additionally, the following targets are filtered out entirely:
-<a href=#58 id=58 data-nosnippet>58</a>/// - polling: File watcher events (very noisy)
-<a href=#59 id=59 data-nosnippet>59</a>/// - tokio_reactor: Async reactor events
-<a href=#60 id=60 data-nosnippet>60</a>/// - want: Connection readiness logs
-<a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">pub fn </span><a href="../../../../Mountain/Binary/Build/LoggingPlugin/fn.LoggingPlugin.html">LoggingPlugin</a>&lt;R:tauri::Runtime&gt;(LogLevel:<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html">LevelFilter</a>) -&gt; TauriPlugin&lt;R&gt; {
-<a href=#62 id=62 data-nosnippet>62</a>	tauri_plugin_log::Builder::new()
-<a href=#63 id=63 data-nosnippet>63</a>
-<a href=#64 id=64 data-nosnippet>64</a>		<span class="comment">// Configure output targets
-<a href=#65 id=65 data-nosnippet>65</a>		</span>.targets([
-<a href=#66 id=66 data-nosnippet>66</a>			Target::new(TargetKind::Stdout),
-<a href=#67 id=67 data-nosnippet>67</a>
-<a href=#68 id=68 data-nosnippet>68</a>			Target::new(TargetKind::LogDir {
-<a href=#69 id=69 data-nosnippet>69</a>				file_name: <a class="prelude-val" href="https://doc.rust-lang.org/nightly/core/option/enum.Option.html#variant.Some">Some</a>(<span class="string">"Mountain.log"</span>.<a href="https://doc.rust-lang.org/nightly/core/convert/trait.Into.html#tymethod.into">into</a>()),
-<a href=#70 id=70 data-nosnippet>70</a>			}),
-<a href=#71 id=71 data-nosnippet>71</a>
-<a href=#72 id=72 data-nosnippet>72</a>			Target::new(TargetKind::Webview),
-<a href=#73 id=73 data-nosnippet>73</a>		])
-<a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a>		<span class="comment">// Configure file rotation and timezone
-<a href=#76 id=76 data-nosnippet>76</a>		</span>.timezone_strategy(TimezoneStrategy::UseLocal)
-<a href=#77 id=77 data-nosnippet>77</a>		.rotation_strategy(RotationStrategy::KeepAll)
-<a href=#78 id=78 data-nosnippet>78</a>
-<a href=#79 id=79 data-nosnippet>79</a>		<span class="comment">// Set base log level
-<a href=#80 id=80 data-nosnippet>80</a>		</span>.level(<a href="#61">LogLevel</a>)
-<a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a>		<span class="comment">// Cap very noisy dependencies at Info level
-<a href=#83 id=83 data-nosnippet>83</a>		</span>.level_for(<span class="string">"hyper"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#84 id=84 data-nosnippet>84</a>		.level_for(<span class="string">"mio"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#85 id=85 data-nosnippet>85</a>		.level_for(<span class="string">"tao"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#86 id=86 data-nosnippet>86</a>		.level_for(<span class="string">"tracing"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#87 id=87 data-nosnippet>87</a>
+<a href=#57 id=57 data-nosnippet>57</a>/// The following noisy dependencies are capped at Info level regardless of
+<a href=#58 id=58 data-nosnippet>58</a>/// RUST_LOG:
+<a href=#59 id=59 data-nosnippet>59</a>/// - hyper: HTTP library verbose logs
+<a href=#60 id=60 data-nosnippet>60</a>/// - mio: Async I/O polling logs
+<a href=#61 id=61 data-nosnippet>61</a>/// - tao: Windowing system logs
+<a href=#62 id=62 data-nosnippet>62</a>/// - tracing: Structured logging internal logs
+<a href=#63 id=63 data-nosnippet>63</a>///
+<a href=#64 id=64 data-nosnippet>64</a>/// Additionally, the following targets are filtered out entirely:
+<a href=#65 id=65 data-nosnippet>65</a>/// - polling: File watcher events (very noisy)
+<a href=#66 id=66 data-nosnippet>66</a>/// - tokio_reactor: Async reactor events
+<a href=#67 id=67 data-nosnippet>67</a>/// - want: Connection readiness logs
+<a href=#68 id=68 data-nosnippet>68</a></span><span class="kw">pub fn </span>LoggingPlugin&lt;R:tauri::Runtime&gt;(LogLevel:LevelFilter) -&gt; TauriPlugin&lt;R&gt; {
+<a href=#69 id=69 data-nosnippet>69</a>	tauri_plugin_log::Builder::new()
+<a href=#70 id=70 data-nosnippet>70</a>		<span class="comment">// Configure output targets
+<a href=#71 id=71 data-nosnippet>71</a>		</span>.targets([
+<a href=#72 id=72 data-nosnippet>72</a>			Target::new(TargetKind::Stdout),
+<a href=#73 id=73 data-nosnippet>73</a>			Target::new(TargetKind::LogDir {
+<a href=#74 id=74 data-nosnippet>74</a>				file_name:<span class="prelude-val">Some</span>(<span class="string">"Mountain.log"</span>.into()),
+<a href=#75 id=75 data-nosnippet>75</a>			}),
+<a href=#76 id=76 data-nosnippet>76</a>			Target::new(TargetKind::Webview),
+<a href=#77 id=77 data-nosnippet>77</a>		])
+<a href=#78 id=78 data-nosnippet>78</a>		<span class="comment">// Configure file rotation and timezone
+<a href=#79 id=79 data-nosnippet>79</a>		</span>.timezone_strategy(TimezoneStrategy::UseLocal)
+<a href=#80 id=80 data-nosnippet>80</a>		.rotation_strategy(RotationStrategy::KeepAll)
+<a href=#81 id=81 data-nosnippet>81</a>		<span class="comment">// Set base log level
+<a href=#82 id=82 data-nosnippet>82</a>		</span>.level(LogLevel)
+<a href=#83 id=83 data-nosnippet>83</a>		<span class="comment">// Cap very noisy dependencies at Info level
+<a href=#84 id=84 data-nosnippet>84</a>		</span>.level_for(<span class="string">"hyper"</span>, LevelFilter::Info)
+<a href=#85 id=85 data-nosnippet>85</a>		.level_for(<span class="string">"mio"</span>, LevelFilter::Info)
+<a href=#86 id=86 data-nosnippet>86</a>		.level_for(<span class="string">"tao"</span>, LevelFilter::Info)
+<a href=#87 id=87 data-nosnippet>87</a>		.level_for(<span class="string">"tracing"</span>, LevelFilter::Info)
 <a href=#88 id=88 data-nosnippet>88</a>		<span class="comment">// `ignore` and `globset` (used by Mountain's extension scanner +
 <a href=#89 id=89 data-nosnippet>89</a>		// `WorkspaceProvider::FindFiles` walk) emit a DEBUG line per
 <a href=#90 id=90 data-nosnippet>90</a>		// `.gitignore` opened, per glob compiled, and per file
@@ -93,73 +93,61 @@
 <a href=#93 id=93 data-nosnippet>93</a>		// extension activation / SCM register / GIT-MARK / IPC trace
 <a href=#94 id=94 data-nosnippet>94</a>		// the rest of Mountain emits at the same level. Cap to Warn so
 <a href=#95 id=95 data-nosnippet>95</a>		// the extension-activation signal is readable.
-<a href=#96 id=96 data-nosnippet>96</a>		</span>.level_for(<span class="string">"ignore"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#97 id=97 data-nosnippet>97</a>		.level_for(<span class="string">"ignore::walk"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#98 id=98 data-nosnippet>98</a>		.level_for(<span class="string">"ignore::gitignore"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#99 id=99 data-nosnippet>99</a>		.level_for(<span class="string">"globset"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#100 id=100 data-nosnippet>100</a>
-<a href=#101 id=101 data-nosnippet>101</a>		<span class="comment">// `keyring` (used by Mountain's secret-storage path on the
-<a href=#102 id=102 data-nosnippet>102</a>		// `dev1phpTools.license.data` lookup chain) emits a 3-line
-<a href=#103 id=103 data-nosnippet>103</a>		// DEBUG block per `get_password` call - "creating entry",
-<a href=#104 id=104 data-nosnippet>104</a>		// "created entry", "get password from entry" - per refresh
-<a href=#105 id=105 data-nosnippet>105</a>		// tick. After the workbench paints these fire indefinitely.
-<a href=#106 id=106 data-nosnippet>106</a>		// Cap to Warn alongside the other dependency mutes.
-<a href=#107 id=107 data-nosnippet>107</a>		</span>.level_for(<span class="string">"keyring"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#108 id=108 data-nosnippet>108</a>
-<a href=#109 id=109 data-nosnippet>109</a>		<span class="comment">// Tauri's asset manager logs every fallback probe (`asset.html`,
-<a href=#110 id=110 data-nosnippet>110</a>		// `asset/index.html`, etc.) at DEBUG and then a single ERROR
-<a href=#111 id=111 data-nosnippet>111</a>		// when the asset is not in the bundled resources. Land serves
-<a href=#112 id=112 data-nosnippet>112</a>		// every workbench asset from the Astro dev server at
-<a href=#113 id=113 data-nosnippet>113</a>		// `localhost:21100`; the requests reaching `tauri::manager`
-<a href=#114 id=114 data-nosnippet>114</a>		// are sourcemap (`.js.map`, `.wasm.map`) and module URLs that
-<a href=#115 id=115 data-nosnippet>115</a>		// WebKit auto-fetches with the wrong base because the worker /
-<a href=#116 id=116 data-nosnippet>116</a>		// importmap is rooted at `tauri://localhost`. The 404 is
-<a href=#117 id=117 data-nosnippet>117</a>		// expected and harmless. Cap the chatter to Warn so the
-<a href=#118 id=118 data-nosnippet>118</a>		// extension-activation signal stays readable.
-<a href=#119 id=119 data-nosnippet>119</a>		</span>.level_for(<span class="string">"tauri::manager"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#120 id=120 data-nosnippet>120</a>		.level_for(<span class="string">"tauri::manager::asset"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Warn">Warn</a>)
-<a href=#121 id=121 data-nosnippet>121</a>		.level_for(<span class="string">"tauri::webview"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#122 id=122 data-nosnippet>122</a>		.level_for(<span class="string">"wry"</span>, LevelFilter::<a href="https://docs.rs/log/0.4.30/log/enum.LevelFilter.html#variant.Info">Info</a>)
-<a href=#123 id=123 data-nosnippet>123</a>
-<a href=#124 id=124 data-nosnippet>124</a>		<span class="comment">// Filter out extremely noisy targets
-<a href=#125 id=125 data-nosnippet>125</a>		</span>.filter(|Metadata| {
-<a href=#126 id=126 data-nosnippet>126</a>			!<a href="#125">Metadata</a>.<a href="https://docs.rs/log/0.4.30/log/struct.Metadata.html#method.target">target</a>().<a href="https://doc.rust-lang.org/nightly/core/primitive.str.html#method.starts_with">starts_with</a>(<span class="string">"polling"</span>)
-<a href=#127 id=127 data-nosnippet>127</a>
-<a href=#128 id=128 data-nosnippet>128</a>				&amp;&amp; !<a href="#125">Metadata</a>.<a href="https://docs.rs/log/0.4.30/log/struct.Metadata.html#method.target">target</a>().<a href="https://doc.rust-lang.org/nightly/core/primitive.str.html#method.starts_with">starts_with</a>(<span class="string">"tokio_reactor"</span>)
-<a href=#129 id=129 data-nosnippet>129</a>
-<a href=#130 id=130 data-nosnippet>130</a>				&amp;&amp; !<a href="#125">Metadata</a>.<a href="https://docs.rs/log/0.4.30/log/struct.Metadata.html#method.target">target</a>().<a href="https://doc.rust-lang.org/nightly/core/primitive.str.html#method.starts_with">starts_with</a>(<span class="string">"want"</span>)
-<a href=#131 id=131 data-nosnippet>131</a>		})
-<a href=#132 id=132 data-nosnippet>132</a>
-<a href=#133 id=133 data-nosnippet>133</a>		<span class="comment">// Format logs with category-like structure: [LEVEL] [TARGET] message
-<a href=#134 id=134 data-nosnippet>134</a>		</span>.format(|out, message, record| {
-<a href=#135 id=135 data-nosnippet>135</a>			<span class="kw">if </span>DevLog::IsShort::<a href="../../IPC/DevLog/IsShort.rs.html#10">Fn</a>() {
-<a href=#136 id=136 data-nosnippet>136</a>				<span class="kw">let </span>ShortTarget = <a href="#16">CompressTarget</a>(<a href="#134">record</a>.<a href="https://docs.rs/log/0.4.30/log/struct.Record.html#method.target">target</a>());
-<a href=#137 id=137 data-nosnippet>137</a>
-<a href=#138 id=138 data-nosnippet>138</a>				<span class="kw">let </span>RawMessage = <a href="https://doc.rust-lang.org/nightly/alloc/macro.format.html">format!</a>(<span class="string">"{}"</span>, message);
-<a href=#139 id=139 data-nosnippet>139</a>
-<a href=#140 id=140 data-nosnippet>140</a>				<span class="kw">let </span>Aliased = DevLog::AliasPath::<a href="../../IPC/DevLog/AliasPath.rs.html#6-12">Fn</a>(<span class="kw-2">&amp;</span><a href="#138">RawMessage</a>);
-<a href=#141 id=141 data-nosnippet>141</a>
-<a href=#142 id=142 data-nosnippet>142</a>				<a href="#134">out</a>.<a href="https://docs.rs/fern/0.7.1/fern/log_impl/struct.FormatCallback.html#method.finish">finish</a>(<a href="https://doc.rust-lang.org/nightly/core/macro.format_args.html">format_args!</a>(
-<a href=#143 id=143 data-nosnippet>143</a>					<span class="string">"[{:&lt;5}] [{}] {}"</span>,
-<a href=#144 id=144 data-nosnippet>144</a>
+<a href=#96 id=96 data-nosnippet>96</a>		</span>.level_for(<span class="string">"ignore"</span>, LevelFilter::Warn)
+<a href=#97 id=97 data-nosnippet>97</a>		.level_for(<span class="string">"ignore::walk"</span>, LevelFilter::Warn)
+<a href=#98 id=98 data-nosnippet>98</a>		.level_for(<span class="string">"ignore::gitignore"</span>, LevelFilter::Warn)
+<a href=#99 id=99 data-nosnippet>99</a>		.level_for(<span class="string">"globset"</span>, LevelFilter::Warn)
+<a href=#100 id=100 data-nosnippet>100</a>		<span class="comment">// `keyring` (used by Mountain's secret-storage path on the
+<a href=#101 id=101 data-nosnippet>101</a>		// `dev1phpTools.license.data` lookup chain) emits a 3-line
+<a href=#102 id=102 data-nosnippet>102</a>		// DEBUG block per `get_password` call - "creating entry",
+<a href=#103 id=103 data-nosnippet>103</a>		// "created entry", "get password from entry" - per refresh
+<a href=#104 id=104 data-nosnippet>104</a>		// tick. After the workbench paints these fire indefinitely.
+<a href=#105 id=105 data-nosnippet>105</a>		// Cap to Warn alongside the other dependency mutes.
+<a href=#106 id=106 data-nosnippet>106</a>		</span>.level_for(<span class="string">"keyring"</span>, LevelFilter::Warn)
+<a href=#107 id=107 data-nosnippet>107</a>		<span class="comment">// Tauri's asset manager logs every fallback probe (`asset.html`,
+<a href=#108 id=108 data-nosnippet>108</a>		// `asset/index.html`, etc.) at DEBUG and then a single ERROR
+<a href=#109 id=109 data-nosnippet>109</a>		// when the asset is not in the bundled resources. Land serves
+<a href=#110 id=110 data-nosnippet>110</a>		// every workbench asset from the Astro dev server at
+<a href=#111 id=111 data-nosnippet>111</a>		// `localhost:21100`; the requests reaching `tauri::manager`
+<a href=#112 id=112 data-nosnippet>112</a>		// are sourcemap (`.js.map`, `.wasm.map`) and module URLs that
+<a href=#113 id=113 data-nosnippet>113</a>		// WebKit auto-fetches with the wrong base because the worker /
+<a href=#114 id=114 data-nosnippet>114</a>		// importmap is rooted at `tauri://localhost`. The 404 is
+<a href=#115 id=115 data-nosnippet>115</a>		// expected and harmless. Cap the chatter to Warn so the
+<a href=#116 id=116 data-nosnippet>116</a>		// extension-activation signal stays readable.
+<a href=#117 id=117 data-nosnippet>117</a>		</span>.level_for(<span class="string">"tauri::manager"</span>, LevelFilter::Warn)
+<a href=#118 id=118 data-nosnippet>118</a>		.level_for(<span class="string">"tauri::manager::asset"</span>, LevelFilter::Warn)
+<a href=#119 id=119 data-nosnippet>119</a>		.level_for(<span class="string">"tauri::webview"</span>, LevelFilter::Info)
+<a href=#120 id=120 data-nosnippet>120</a>		.level_for(<span class="string">"wry"</span>, LevelFilter::Info)
+<a href=#121 id=121 data-nosnippet>121</a>		<span class="comment">// Filter out extremely noisy targets
+<a href=#122 id=122 data-nosnippet>122</a>		</span>.filter(|Metadata| {
+<a href=#123 id=123 data-nosnippet>123</a>			!Metadata.target().starts_with(<span class="string">"polling"</span>)
+<a href=#124 id=124 data-nosnippet>124</a>				&amp;&amp; !Metadata.target().starts_with(<span class="string">"tokio_reactor"</span>)
+<a href=#125 id=125 data-nosnippet>125</a>				&amp;&amp; !Metadata.target().starts_with(<span class="string">"want"</span>)
+<a href=#126 id=126 data-nosnippet>126</a>		})
+<a href=#127 id=127 data-nosnippet>127</a>		<span class="comment">// Format logs with category-like structure: [LEVEL] [TARGET] message
+<a href=#128 id=128 data-nosnippet>128</a>		</span>.format(|out, message, record| {
+<a href=#129 id=129 data-nosnippet>129</a>			<span class="kw">if </span>DevLog::IsShort::Fn() {
+<a href=#130 id=130 data-nosnippet>130</a>				<span class="kw">let </span>ShortTarget = CompressTarget(record.target());
+<a href=#131 id=131 data-nosnippet>131</a>
+<a href=#132 id=132 data-nosnippet>132</a>				<span class="kw">let </span>RawMessage = <span class="macro">format!</span>(<span class="string">"{}"</span>, message);
+<a href=#133 id=133 data-nosnippet>133</a>
+<a href=#134 id=134 data-nosnippet>134</a>				<span class="kw">let </span>Aliased = DevLog::AliasPath::Fn(<span class="kw-2">&amp;</span>RawMessage);
+<a href=#135 id=135 data-nosnippet>135</a>
+<a href=#136 id=136 data-nosnippet>136</a>				out.finish(<span class="macro">format_args!</span>(
+<a href=#137 id=137 data-nosnippet>137</a>					<span class="string">"[{:&lt;5}] [{}] {}"</span>,
+<a href=#138 id=138 data-nosnippet>138</a>					record.level(),
+<a href=#139 id=139 data-nosnippet>139</a>					ShortTarget,
+<a href=#140 id=140 data-nosnippet>140</a>					Aliased
+<a href=#141 id=141 data-nosnippet>141</a>				))
+<a href=#142 id=142 data-nosnippet>142</a>			} <span class="kw">else </span>{
+<a href=#143 id=143 data-nosnippet>143</a>				out.finish(<span class="macro">format_args!</span>(
+<a href=#144 id=144 data-nosnippet>144</a>					<span class="string">"[{:&lt;5}] [{}] {}"</span>,
 <a href=#145 id=145 data-nosnippet>145</a>					record.level(),
-<a href=#146 id=146 data-nosnippet>146</a>
-<a href=#147 id=147 data-nosnippet>147</a>					ShortTarget,
-<a href=#148 id=148 data-nosnippet>148</a>
-<a href=#149 id=149 data-nosnippet>149</a>					Aliased
-<a href=#150 id=150 data-nosnippet>150</a>				))
-<a href=#151 id=151 data-nosnippet>151</a>			} <span class="kw">else </span>{
-<a href=#152 id=152 data-nosnippet>152</a>				<a href="#134">out</a>.<a href="https://docs.rs/fern/0.7.1/fern/log_impl/struct.FormatCallback.html#method.finish">finish</a>(<a href="https://doc.rust-lang.org/nightly/core/macro.format_args.html">format_args!</a>(
-<a href=#153 id=153 data-nosnippet>153</a>					<span class="string">"[{:&lt;5}] [{}] {}"</span>,
-<a href=#154 id=154 data-nosnippet>154</a>
-<a href=#155 id=155 data-nosnippet>155</a>					record.level(),
-<a href=#156 id=156 data-nosnippet>156</a>
-<a href=#157 id=157 data-nosnippet>157</a>					record.target(),
-<a href=#158 id=158 data-nosnippet>158</a>
-<a href=#159 id=159 data-nosnippet>159</a>					message
-<a href=#160 id=160 data-nosnippet>160</a>				))
-<a href=#161 id=161 data-nosnippet>161</a>			}
-<a href=#162 id=162 data-nosnippet>162</a>		})
-<a href=#163 id=163 data-nosnippet>163</a>		.build()
-<a href=#164 id=164 data-nosnippet>164</a>}
+<a href=#146 id=146 data-nosnippet>146</a>					record.target(),
+<a href=#147 id=147 data-nosnippet>147</a>					message
+<a href=#148 id=148 data-nosnippet>148</a>				))
+<a href=#149 id=149 data-nosnippet>149</a>			}
+<a href=#150 id=150 data-nosnippet>150</a>		})
+<a href=#151 id=151 data-nosnippet>151</a>		.build()
+<a href=#152 id=152 data-nosnippet>152</a>}
 </code></pre></div></section></main></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/IPC/UpdateSubscriptionCommand.rs`."><title>UpdateSubscriptionCommand.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.98.0-nightly (cced03bfd 2026-05-28)" data-channel="nightly" data-search-js="search-fd9372ac.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-fcd733ba.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/IPC/</div>UpdateSubscriptionCommand.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # UpdateSubscriptionCommand
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/Binary/IPC/UpdateSubscriptionCommand.rs`."><title>UpdateSubscriptionCommand.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/Binary/IPC/</div>UpdateSubscriptionCommand.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # UpdateSubscriptionCommand
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! Manages update subscriptions for document synchronization.
 <a href=#4 id=4 data-nosnippet>4</a>//!
@@ -38,10 +38,10 @@
 <a href=#38 id=38 data-nosnippet>38</a>//! - Subscription operations should be fast
 <a href=#39 id=39 data-nosnippet>39</a>//! - Consider batching for bulk subscriptions
 <a href=#40 id=40 data-nosnippet>40</a>
-<a href=#41 id=41 data-nosnippet>41</a></span><span class="kw">use </span><a href="https://docs.rs/serde_json/1.0.150/serde_json/value/enum.Value.html">serde_json::Value</a>;
+<a href=#41 id=41 data-nosnippet>41</a></span><span class="kw">use </span>serde_json::Value;
 <a href=#42 id=42 data-nosnippet>42</a><span class="kw">use </span>tauri::AppHandle;
 <a href=#43 id=43 data-nosnippet>43</a>
-<a href=#44 id=44 data-nosnippet>44</a><span class="kw">use </span><a href="../../IPC/DevLog/mod.rs.html#50-120"><span class="kw">crate</span>::dev_log</a>;
+<a href=#44 id=44 data-nosnippet>44</a><span class="kw">use </span><span class="kw">crate</span>::dev_log;
 <a href=#45 id=45 data-nosnippet>45</a>
 <a href=#46 id=46 data-nosnippet>46</a><span class="doccomment">/// Subscribe to updates.
 <a href=#47 id=47 data-nosnippet>47</a>///
@@ -62,32 +62,48 @@
 <a href=#62 id=62 data-nosnippet>62</a>/// - Required fields missing
 <a href=#63 id=63 data-nosnippet>63</a>/// - Subscription fails
 <a href=#64 id=64 data-nosnippet>64</a></span><span class="attr">#[tauri::command]
-<a href=#65 id=65 data-nosnippet>65</a></span><span class="kw">pub async fn </span><a href="#64">MountainSubscribeToUpdates</a>(app_handle:AppHandle, subscription_data:<a href="https://docs.rs/serde_json/1.0.150/serde_json/value/enum.Value.html">Value</a>) -&gt; <span class="prelude-ty">Result</span>&lt;Value, String&gt; {
-<a href=#66 id=66 data-nosnippet>66</a>	<span class="kw">let </span>Target = subscription_data[<span class="string">"target"</span>]
-<a href=#67 id=67 data-nosnippet>67</a>		.as_str()
-<a href=#68 id=68 data-nosnippet>68</a>		.ok_or_else(|| {
-<a href=#69 id=69 data-nosnippet>69</a>			<span class="macro">dev_log!</span>(<span class="string">"ipc"</span>, <span class="string">"error: [IPC] [Sync] Missing target in subscription_data"</span>);
-<a href=#70 id=70 data-nosnippet>70</a>
-<a href=#71 id=71 data-nosnippet>71</a>			<span class="string">"Missing target"
-<a href=#72 id=72 data-nosnippet>72</a>		</span>})<span class="question-mark">?
-<a href=#73 id=73 data-nosnippet>73</a>		</span>.to_string();
-<a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a>	<span class="kw">let </span>Subscriber = subscription_data[<span class="string">"subscriber"</span>]
-<a href=#76 id=76 data-nosnippet>76</a>		.as_str()
-<a href=#77 id=77 data-nosnippet>77</a>		.ok_or_else(|| {
-<a href=#78 id=78 data-nosnippet>78</a>			<span class="macro">dev_log!</span>(<span class="string">"ipc"</span>, <span class="string">"error: [IPC] [Sync] Missing subscriber in subscription_data"</span>);
-<a href=#79 id=79 data-nosnippet>79</a>
-<a href=#80 id=80 data-nosnippet>80</a>			<span class="string">"Missing subscriber"
-<a href=#81 id=81 data-nosnippet>81</a>		</span>})<span class="question-mark">?
-<a href=#82 id=82 data-nosnippet>82</a>		</span>.to_string();
-<a href=#83 id=83 data-nosnippet>83</a>
-<a href=#84 id=84 data-nosnippet>84</a>	<span class="kw">crate</span>::IPC::WindAdvancedSync::mountain_subscribe_to_updates(app_handle, Target, Subscriber)
-<a href=#85 id=85 data-nosnippet>85</a>		.<span class="kw">await
-<a href=#86 id=86 data-nosnippet>86</a>		</span>.map_err(|Error| {
-<a href=#87 id=87 data-nosnippet>87</a>			<span class="macro">dev_log!</span>(<span class="string">"ipc"</span>, <span class="string">"error: [IPC] [Sync] Failed to subscribe to updates: {}"</span>, Error);
-<a href=#88 id=88 data-nosnippet>88</a>
-<a href=#89 id=89 data-nosnippet>89</a>			Error.to_string()
-<a href=#90 id=90 data-nosnippet>90</a>		})
-<a href=#91 id=91 data-nosnippet>91</a>		.map(|<span class="kw">_</span>| Value::Null)
-<a href=#92 id=92 data-nosnippet>92</a>}
+<a href=#65 id=65 data-nosnippet>65</a></span><span class="kw">pub async fn </span>MountainSubscribeToUpdates(
+<a href=#66 id=66 data-nosnippet>66</a>	app_handle:AppHandle,
+<a href=#67 id=67 data-nosnippet>67</a>
+<a href=#68 id=68 data-nosnippet>68</a>	subscription_data:Value,
+<a href=#69 id=69 data-nosnippet>69</a>) -&gt; <span class="prelude-ty">Result</span>&lt;Value, String&gt; {
+<a href=#70 id=70 data-nosnippet>70</a>	<span class="kw">let </span>Target = subscription_data[<span class="string">"target"</span>]
+<a href=#71 id=71 data-nosnippet>71</a>		.as_str()
+<a href=#72 id=72 data-nosnippet>72</a>		.ok_or_else(|| {
+<a href=#73 id=73 data-nosnippet>73</a>			<span class="macro">dev_log!</span>(
+<a href=#74 id=74 data-nosnippet>74</a>				<span class="string">"ipc"</span>,
+<a href=#75 id=75 data-nosnippet>75</a>				<span class="string">"error: [IPC] [Sync] Missing target in subscription_data"
+<a href=#76 id=76 data-nosnippet>76</a>			</span>);
+<a href=#77 id=77 data-nosnippet>77</a>
+<a href=#78 id=78 data-nosnippet>78</a>			<span class="string">"Missing target"
+<a href=#79 id=79 data-nosnippet>79</a>		</span>})<span class="question-mark">?
+<a href=#80 id=80 data-nosnippet>80</a>		</span>.to_string();
+<a href=#81 id=81 data-nosnippet>81</a>
+<a href=#82 id=82 data-nosnippet>82</a>	<span class="kw">let </span>Subscriber = subscription_data[<span class="string">"subscriber"</span>]
+<a href=#83 id=83 data-nosnippet>83</a>		.as_str()
+<a href=#84 id=84 data-nosnippet>84</a>		.ok_or_else(|| {
+<a href=#85 id=85 data-nosnippet>85</a>			<span class="macro">dev_log!</span>(
+<a href=#86 id=86 data-nosnippet>86</a>				<span class="string">"ipc"</span>,
+<a href=#87 id=87 data-nosnippet>87</a>				<span class="string">"error: [IPC] [Sync] Missing subscriber in subscription_data"
+<a href=#88 id=88 data-nosnippet>88</a>			</span>);
+<a href=#89 id=89 data-nosnippet>89</a>
+<a href=#90 id=90 data-nosnippet>90</a>			<span class="string">"Missing subscriber"
+<a href=#91 id=91 data-nosnippet>91</a>		</span>})<span class="question-mark">?
+<a href=#92 id=92 data-nosnippet>92</a>		</span>.to_string();
+<a href=#93 id=93 data-nosnippet>93</a>
+<a href=#94 id=94 data-nosnippet>94</a>	<span class="kw">crate</span>::IPC::WindAdvancedSync::mountain_subscribe_to_updates(
+<a href=#95 id=95 data-nosnippet>95</a>		app_handle, Target, Subscriber,
+<a href=#96 id=96 data-nosnippet>96</a>	)
+<a href=#97 id=97 data-nosnippet>97</a>	.<span class="kw">await
+<a href=#98 id=98 data-nosnippet>98</a>	</span>.map_err(|Error| {
+<a href=#99 id=99 data-nosnippet>99</a>		<span class="macro">dev_log!</span>(
+<a href=#100 id=100 data-nosnippet>100</a>			<span class="string">"ipc"</span>,
+<a href=#101 id=101 data-nosnippet>101</a>			<span class="string">"error: [IPC] [Sync] Failed to subscribe to updates: {}"</span>,
+<a href=#102 id=102 data-nosnippet>102</a>			Error
+<a href=#103 id=103 data-nosnippet>103</a>		);
+<a href=#104 id=104 data-nosnippet>104</a>
+<a href=#105 id=105 data-nosnippet>105</a>		Error.to_string()
+<a href=#106 id=106 data-nosnippet>106</a>	})
+<a href=#107 id=107 data-nosnippet>107</a>	.map(|<span class="kw">_</span>| Value::Null)
+<a href=#108 id=108 data-nosnippet>108</a>}
 </code></pre></div></section></main></body></html>

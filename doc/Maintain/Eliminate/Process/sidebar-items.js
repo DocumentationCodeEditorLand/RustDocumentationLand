@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["BuildGlobSet","CollectFiles","Process","ProcessFile"]};
+window.SIDEBAR_ITEMS = {"mod":["Collect","File","Glob","Run"]};

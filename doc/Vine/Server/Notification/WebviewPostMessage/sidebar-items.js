@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["WebviewPostMessage"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

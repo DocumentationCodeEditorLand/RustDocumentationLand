@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="The canonical artifact, compiled into the binary."><title>POLICY in Maintain::Policy::Schema - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc constant"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">POLICY</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In Maintain::<wbr>Policy::<wbr>Schema</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Policy</a>::<wbr><a href="index.html">Schema</a></div><h1>Constant <span class="constant">POLICY</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Policy/Schema.rs.html#67">Source</a> </span></div><pre class="rust item-decl"><code>pub const POLICY: &amp;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.str.html">str</a> = {
+	&quot;$defs&quot;: {
+		&quot;Cargo&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;How Cargo versions are written and which are refused.&quot;,
+			&quot;properties&quot;: {
+				&quot;allow&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Crates the pass may move even when another rule refuses them.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;expandVersions&quot;: {
+					&quot;default&quot;: false,
+					&quot;description&quot;: &quot;Whether a requirement is widened before it is rewritten.&quot;,
+					&quot;type&quot;: &quot;boolean&quot;
+				},
+				&quot;ignoreRustVersion&quot;: {
+					&quot;default&quot;: false,
+					&quot;description&quot;: &quot;Whether a pass may move past the manifest&#39;s `rust-version`.&quot;,
+					&quot;type&quot;: &quot;boolean&quot;
+				},
+				&quot;incompatible&quot;: {
+					&quot;default&quot;: false,
+					&quot;description&quot;: &quot;Whether a pass may move across an incompatible version bound.&quot;,
+					&quot;type&quot;: &quot;boolean&quot;
+				},
+				&quot;pinStyle&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;The requirement spelling a write uses, such as `exact`.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				&quot;reject&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Crates the pass must leave at their current version.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Dangerous&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;Which writes Land refuses unless the policy allows them.&quot;,
+			&quot;properties&quot;: {
+				&quot;allow&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Protected directories a write may still enter.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;comment&quot;: {
+					&quot;default&quot;: null,
+					&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+					&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+				},
+				&quot;dependents&quot;: {
+					&quot;default&quot;: false,
+					&quot;description&quot;: &quot;Whether a write may touch a dependent of a protected root.&quot;,
+					&quot;type&quot;: &quot;boolean&quot;
+				},
+				&quot;repos&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Vendored fork roots a write may enter when `Dependents` is true.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Mode&quot;: {
+			&quot;description&quot;: &quot;Which authority wins when the manifests and the policy disagree.&quot;,
+			&quot;oneOf&quot;: [
+				{
+					&quot;const&quot;: &quot;defined&quot;,
+					&quot;description&quot;: &quot;The manifests win; the pass only refreshes what they already allow.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				{
+					&quot;const&quot;: &quot;outdated&quot;,
+					&quot;description&quot;: &quot;The policy wins where it names a version, the manifests elsewhere.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				{
+					&quot;const&quot;: &quot;latest&quot;,
+					&quot;description&quot;: &quot;The registry wins; every dependency moves to its latest version.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				}
+			]
+		},
+		&quot;NPM&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;How npm versions are written and which are refused.&quot;,
+			&quot;properties&quot;: {
+				&quot;allow&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Packages the pass may move even when another rule refuses them.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;concurrency&quot;: {
+					&quot;default&quot;: 0,
+					&quot;description&quot;: &quot;How many registry lookups may run at the same time.&quot;,
+					&quot;format&quot;: &quot;uint32&quot;,
+					&quot;minimum&quot;: 0,
+					&quot;type&quot;: &quot;integer&quot;
+				},
+				&quot;depGroups&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;The dependency blocks of a `package.json` the pass visits.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;reject&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Packages the pass must leave at their current version.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;target&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;What a lookup asks for, such as `latest`.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Python&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;How Python requirements are treated.&quot;,
+			&quot;properties&quot;: {
+				&quot;allow&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Packages the pass may move even when another rule refuses them.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;comment&quot;: {
+					&quot;default&quot;: null,
+					&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+					&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+				},
+				&quot;manager&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;The manager that owns the requirements, or `none` for report-only.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				&quot;reject&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Packages the pass must leave at their current version.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Registry&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;Where each chained dependency&#39;s version comes from.&quot;,
+			&quot;properties&quot;: {
+				&quot;chain&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;The dependencies Land does not take from the public registry.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;comment&quot;: {
+					&quot;default&quot;: null,
+					&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+					&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+				},
+				&quot;effectiveLatest&quot;: {
+					&quot;additionalProperties&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;default&quot;: {},
+					&quot;description&quot;: &quot;Land&#39;s own decision for each chained dependency&#39;s version.&quot;,
+					&quot;type&quot;: &quot;object&quot;
+				},
+				&quot;fallback&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;The lookup used for everything outside the chain.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				&quot;protoOrdinate&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;The workspace package that names the protocol Land targets.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				&quot;providers&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;The organisations that own the forks in the chain.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Scope&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;Where Land looks for manifests and what it walks past.&quot;,
+			&quot;properties&quot;: {
+				&quot;comment&quot;: {
+					&quot;default&quot;: null,
+					&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+					&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+				},
+				&quot;exclude&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Directory names the walk never enters.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;extra&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Directories to add to the roots without editing them.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				},
+				&quot;roots&quot;: {
+					&quot;default&quot;: [],
+					&quot;description&quot;: &quot;Directories to start from, relative to the Land root.&quot;,
+					&quot;items&quot;: {
+						&quot;type&quot;: &quot;string&quot;
+					},
+					&quot;type&quot;: &quot;array&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		},
+		&quot;Verify&quot;: {
+			&quot;additionalProperties&quot;: false,
+			&quot;description&quot;: &quot;What runs after a write and how long it may take.&quot;,
+			&quot;properties&quot;: {
+				&quot;command&quot;: {
+					&quot;default&quot;: &quot;&quot;,
+					&quot;description&quot;: &quot;The command a writing verb runs, or empty to disable verification.&quot;,
+					&quot;type&quot;: &quot;string&quot;
+				},
+				&quot;comment&quot;: {
+					&quot;default&quot;: null,
+					&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+					&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+				},
+				&quot;timeout&quot;: {
+					&quot;default&quot;: 0,
+					&quot;description&quot;: &quot;How many seconds the command may run before it is abandoned.&quot;,
+					&quot;format&quot;: &quot;uint64&quot;,
+					&quot;minimum&quot;: 0,
+					&quot;type&quot;: &quot;integer&quot;
+				}
+			},
+			&quot;type&quot;: &quot;object&quot;
+		}
+	},
+	&quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+	&quot;additionalProperties&quot;: false,
+	&quot;description&quot;: &quot;Schema for Land/Policy.json, generated from the `Policy` structs by `Maintain Policy Schema`. Every object is closed to unknown keys, and no property is required because the file may be partial and is merged over the defaults before a verb sees it.&quot;,
+	&quot;properties&quot;: {
+		&quot;$schema&quot;: {
+			&quot;default&quot;: null,
+			&quot;description&quot;: &quot;The schema the file declares for an editor.&quot;,
+			&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+		},
+		&quot;cargo&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Cargo&quot;,
+			&quot;description&quot;: &quot;How Cargo versions are written.&quot;
+		},
+		&quot;comment&quot;: {
+			&quot;default&quot;: null,
+			&quot;description&quot;: &quot;The prose the file carries for a human reader.&quot;,
+			&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]
+		},
+		&quot;dangerous&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Dangerous&quot;,
+			&quot;description&quot;: &quot;Which writes Land refuses unless the policy allows them.&quot;
+		},
+		&quot;mode&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Mode&quot;,
+			&quot;description&quot;: &quot;Which authority wins when the manifests and the policy disagree.&quot;
+		},
+		&quot;npm&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/NPM&quot;,
+			&quot;description&quot;: &quot;How npm versions are written.&quot;
+		},
+		&quot;python&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Python&quot;,
+			&quot;description&quot;: &quot;How Python requirements are treated.&quot;
+		},
+		&quot;registry&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Registry&quot;,
+			&quot;description&quot;: &quot;Where each chained dependency&#39;s version comes from.&quot;
+		},
+		&quot;scope&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Scope&quot;,
+			&quot;description&quot;: &quot;Where Land looks for manifests.&quot;
+		},
+		&quot;verify&quot;: {
+			&quot;$ref&quot;: &quot;#/$defs/Verify&quot;,
+			&quot;description&quot;: &quot;What runs after a write.&quot;
+		},
+		&quot;version&quot;: {
+			&quot;const&quot;: 1,
+			&quot;type&quot;: &quot;integer&quot;
+		}
+	},
+	&quot;title&quot;: &quot;Land Update Policy&quot;,
+	&quot;type&quot;: &quot;object&quot;
+}
+;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>The canonical artifact, compiled into the binary.</p>
+</div></details></section></div></main></body></html>

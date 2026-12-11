@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["EditContext","Marker","TerminalMarker","TerminalProperty"],"fn":["Default","Flip","Fn","Selected","Witness"],"struct":["Selection"]};

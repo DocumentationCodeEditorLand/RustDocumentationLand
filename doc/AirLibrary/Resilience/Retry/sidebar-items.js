@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["ErrorClass"],"struct":["RetryBudget","RetryEvent","RetryManager","RetryPolicy"]};
+window.SIDEBAR_ITEMS = {"enum":["ErrorClass"],"struct":["RetryEvent","RetryManager","RetryPolicy"]};

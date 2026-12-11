@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Debug","Decorations","Diagnostics","Documents","Keybindings","LifecyclePhase","Markers","NavigationHistory","OutputChannels","State","Terminals","TreeViews","Webviews","WorkingCopy"]};
+window.SIDEBAR_ITEMS = {"mod":["Debug","Decorations","Diagnostics","Documents","Keybindings","LifecyclePhase","Markers","NavigationHistory","OutputChannels","State","Tasks","Terminals","TreeViews","Webviews","WorkingCopy"]};

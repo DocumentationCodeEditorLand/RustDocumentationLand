@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["ContainsLandEditorSegment","ContainsPathSegments","Fn","IsTrustedSystemPath"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

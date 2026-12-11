@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["OutputChannelCoalesce","Support","TerminalEnvCollection"]};
+window.SIDEBAR_ITEMS = {"mod":["OutputChannelCoalesce","Support","TerminalEnvironmentCollection"]};

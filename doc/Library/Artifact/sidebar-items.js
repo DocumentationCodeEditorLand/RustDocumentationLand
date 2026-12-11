@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DataPrefix"],"enum":["Outcome"],"fn":["Fn","NeedsCopy"],"struct":["Candidate"]};

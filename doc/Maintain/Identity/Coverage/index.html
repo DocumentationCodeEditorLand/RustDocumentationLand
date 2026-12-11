@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Identity::Coverage: how much of a domain the capture established, and its"><title>Maintain::Identity::Coverage - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Coverage</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Coverage</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#identitycoverage-how-much-of-a-domain-the-capture-established-and-its" title="Identity::Coverage: how much of a domain the capture established, and its">Identity::Coverage: how much of a domain the capture established, and its</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#enums">Module Items</a></h3><ul class="block"><li><a href="#enums" title="Enums">Enums</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Identity</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Identity</a></div><h1>Module <span>Coverage</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Identity/Coverage.rs.html#1-180">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="identitycoverage-how-much-of-a-domain-the-capture-established-and-its"><a class="doc-anchor" href="#identitycoverage-how-much-of-a-domain-the-capture-established-and-its">§</a>Identity::Coverage: how much of a domain the capture established, and its</h2>
+<p>digest</p>
+<h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Four answers a domain can give about its own completeness - every input was
+observed, some were, none were, or the domain does not apply - and the
+digest of what was captured, carried by the two variants that have one.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>A fingerprint is only as authoritative as the inputs it actually represents,
+and a build script cannot observe every transitive input - a native linker
+invocation, a generated source, a compiler argument Cargo never states. The
+alternative to this type is silence, and silence reads as completeness. A
+later evaluation policy can then accept <code>Partial</code> for a local build and
+refuse it for a release without the derivation changing at all.</p>
+<p>The digest used to sit beside the coverage as a <code>String</code>, so <code>Unresolved</code>
+with <code>""</code> and <code>Complete</code> with <code>""</code> were both constructible. Here the digest
+is an argument of the two variants that have one, so <code>Complete</code> cannot be
+built without a valid <code>Digest</code>, and <code>Unresolved</code> cannot carry one at all.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A percentage: a count of inputs nobody enumerated is a guess with a
+decimal point, so the claim stays one of four words.</li>
+<li>A default: a domain states its own coverage, and a domain that states
+nothing is a missing field rather than a <code>Complete</code>.</li>
+<li>A fifth word: <code>Complete</code> and <code>Partial</code> describe observation, <code>Unresolved</code>
+describes its absence, and <code>NotApplicable</code> describes the domain - adding a
+synonym would let two spellings mean one thing.</li>
+<li>A digest under <code>Unresolved</code> or <code>NotApplicable</code>: a domain that established
+nothing has nothing to digest, and the decoder refuses one that claims
+otherwise.</li>
+<li>A missing or malformed digest under <code>Complete</code> or <code>Partial</code>: the decoder
+parses the text through <code>Digest::Parse</code>, so the empty string and
+<code>not-a-digest</code> are refused at the boundary rather than carried.</li>
+</ul>
+<p>Implementation detail: <code>Wire</code>, <code>Held</code> and <code>Nothing</code> are used by the serde
+implementations alone. The wire shape is the published v1 domain object -
+<code>{"Digest": ..., "Coverage": ...}</code> - which is why the coverage serialises as
+its domain rather than as a bare word.</p>
+</div></details><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.Enum.html" title="enum Maintain::Identity::Coverage::Enum">Enum</a></dt><dd>How much of one domain the capture established, with its digest.</dd></dl></section></div></main></body></html>

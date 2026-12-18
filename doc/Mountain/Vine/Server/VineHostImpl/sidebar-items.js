@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["UpdateScmGroupMarkers"],"struct":["TauriRendererEmitter"]};
+window.SIDEBAR_ITEMS = {"fn":["UpdateSCMGroupMarkers"],"struct":["TauriRendererEmitter"]};

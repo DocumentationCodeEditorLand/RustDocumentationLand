@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CliArgs","Entry","MainResult"]};
+window.SIDEBAR_ITEMS = {"mod":["CLIArgs","Entry","MainResult"]};

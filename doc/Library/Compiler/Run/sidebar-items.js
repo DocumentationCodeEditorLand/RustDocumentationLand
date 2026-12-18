@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Attempt","Fn"],"mod":["Diagnostic","Failure"]};
+window.SIDEBAR_ITEMS = {"fn":["Attempt","Fn"],"mod":["Diagnostic","Driver","Failure","One","Summary","Walk"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["SCHEMA"],"fn":["Consistent","Defaults","Derive","Descriptor","Digest_For","Eval","For_Variant","JSON_Rows","Read","Set_Digest","Validate","Write"],"struct":["Type"]};

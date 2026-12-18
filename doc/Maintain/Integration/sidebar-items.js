@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Plan"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

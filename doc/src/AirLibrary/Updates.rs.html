@@ -1,106 +1,49 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Air/Source/Updates.rs`."><title>Updates.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">AirLibrary/</div>Updates.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Update Management Service
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Air/Configuration/Source/Updates.rs`."><title>Updates.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">AirLibrary/</div>Updates.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Air::Updates: update management service
 <a href=#2 id=2 data-nosnippet>2</a>//!
-<a href=#3 id=3 data-nosnippet>3</a>//! Comprehensive update management for the Land ecosystem with full lifecycle
-<a href=#4 id=4 data-nosnippet>4</a>//! support:
-<a href=#5 id=5 data-nosnippet>5</a>//! - Version availability checking against update servers
-<a href=#6 id=6 data-nosnippet>6</a>//! - Secure download with cryptographic signature verification
-<a href=#7 id=7 data-nosnippet>7</a>//! - Multi-checksum integrity validation (SHA256, MD5, CRC32)
-<a href=#8 id=8 data-nosnippet>8</a>//! - Staged installation with atomic application
-<a href=#9 id=9 data-nosnippet>9</a>//! - Automatic rollback on installation failure
-<a href=#10 id=10 data-nosnippet>10</a>//! - Platform-specific update packages (macOS dmg, Windows exe, Linux AppImage)
-<a href=#11 id=11 data-nosnippet>11</a>//! - Update channel management (stable, insiders, preview)
-<a href=#12 id=12 data-nosnippet>12</a>//! - Delta updates for reduced download size
-<a href=#13 id=13 data-nosnippet>13</a>//! - Network interruption recovery with resume capability
-<a href=#14 id=14 data-nosnippet>14</a>//! - Disk space validation before download
-<a href=#15 id=15 data-nosnippet>15</a>//! - Backup creation before applying updates
-<a href=#16 id=16 data-nosnippet>16</a>//!
-<a href=#17 id=17 data-nosnippet>17</a>//! # VSCode Update System References
-<a href=#18 id=18 data-nosnippet>18</a>//! This implementation draws inspiration from VSCode's update architecture:
-<a href=#19 id=19 data-nosnippet>19</a>//! - Background update checking without interrupting user workflow
-<a href=#20 id=20 data-nosnippet>20</a>//! - Deferred installation at application restart
-<a href=#21 id=21 data-nosnippet>21</a>//! - Update verification with multiple checksums
-<a href=#22 id=22 data-nosnippet>22</a>//! - Telemetry for update success/failure tracking
-<a href=#23 id=23 data-nosnippet>23</a>//! - Circuit breakers for update server resilience
-<a href=#24 id=24 data-nosnippet>24</a>//!
-<a href=#25 id=25 data-nosnippet>25</a>//! # Architecture
-<a href=#26 id=26 data-nosnippet>26</a>//! The update manager coordinates with:
-<a href=#27 id=27 data-nosnippet>27</a>//! - Mountain: Provides frontend notification of available updates
-<a href=#28 id=28 data-nosnippet>28</a>//! - The entire Land ecosystem: Updates can apply to multiple components
-<a href=#29 id=29 data-nosnippet>29</a>//! - Update servers: REST API endpoints for version checks and downloads
-<a href=#30 id=30 data-nosnippet>30</a>//!
-<a href=#31 id=31 data-nosnippet>31</a>//! # Connection to VSCode's Update Download Service Architecture
-<a href=#32 id=32 data-nosnippet>32</a>//!
-<a href=#33 id=33 data-nosnippet>33</a>//! The Air update manager draws inspiration from VSCode's update system:
-<a href=#34 id=34 data-nosnippet>34</a>//! 1. **Separate Update Process**: Like VSCode, Air runs updates in the
-<a href=#35 id=35 data-nosnippet>35</a>//!    background
-<a href=#36 id=36 data-nosnippet>36</a>//! 2. **Deferred Installation**: Updates are downloaded and staged, then
-<a href=#37 id=37 data-nosnippet>37</a>//!    applied on restart
-<a href=#38 id=38 data-nosnippet>38</a>//! 3. **Progress Reporting**: Updates report progress to the frontend
-<a href=#39 id=39 data-nosnippet>39</a>//!    (Mountain)
-<a href=#40 id=40 data-nosnippet>40</a>//! 4. **Resilient Downloads**: Support for resume after interruption
-<a href=#41 id=41 data-nosnippet>41</a>//! 5. **Multiple Integrity Checks**: SHA256, MD5, and cryptographic signatures
-<a href=#42 id=42 data-nosnippet>42</a>//! 6. **Automatic Rollback**: Like VSCode's safe mode, Air can roll back on
-<a href=#43 id=43 data-nosnippet>43</a>//!    failure
-<a href=#44 id=44 data-nosnippet>44</a>//!
-<a href=#45 id=45 data-nosnippet>45</a>//! Air handles updates for the entire Land ecosystem:
-<a href=#46 id=46 data-nosnippet>46</a>//! - **Air daemon**: The background service itself
-<a href=#47 id=47 data-nosnippet>47</a>//! - **Mountain**: The frontend Electron application
-<a href=#48 id=48 data-nosnippet>48</a>//! - **Other elements**: Can update other Land components if needed
-<a href=#49 id=49 data-nosnippet>49</a>//!
-<a href=#50 id=50 data-nosnippet>50</a>//! Update coordination with Mountain:
-<a href=#51 id=51 data-nosnippet>51</a>//! - When an update is available, Air notifies Mountain via event bus
-<a href=#52 id=52 data-nosnippet>52</a>//! - Mountain displays update notification to the user
-<a href=#53 id=53 data-nosnippet>53</a>//! - User selects whether to download/install/update
-<a href=#54 id=54 data-nosnippet>54</a>//! - Mountain can request status, cancel downloads, or initiate installation
-<a href=#55 id=55 data-nosnippet>55</a>//!
-<a href=#56 id=56 data-nosnippet>56</a>//! ## VSCode Update System Reference
-<a href=#57 id=57 data-nosnippet>57</a>//!
-<a href=#58 id=58 data-nosnippet>58</a>//! VSCode's update system (similar to Atom's) uses:
-<a href=#59 id=59 data-nosnippet>59</a>//! - Electron's auto-updater module for Windows/macOS AppImages
-<a href=#60 id=60 data-nosnippet>60</a>//! - Native Linux package managers for deb/rpm
-<a href=#61 id=61 data-nosnippet>61</a>//! - Background update checking without interrupting user
-<a href=#62 id=62 data-nosnippet>62</a>//! - Deferred installation on application restart
-<a href=#63 id=63 data-nosnippet>63</a>//! - Multi-channel support (stable, insiders, exploration)
-<a href=#64 id=64 data-nosnippet>64</a>//!
-<a href=#65 id=65 data-nosnippet>65</a>//! # FUTURE Enhancements
-<a href=#66 id=66 data-nosnippet>66</a>//! - Delta update support: Download only changed files between versions
-<a href=#67 id=67 data-nosnippet>67</a>//! - Rollback system: Automatic and manual rollback to previous versions
-<a href=#68 id=68 data-nosnippet>68</a>//! - Staged installations: Pre-verify updates before user prompt
-<a href=#69 id=69 data-nosnippet>69</a>//! - Update signatures: Ed25519 or PGP signature verification
-<a href=#70 id=70 data-nosnippet>70</a>//! - Update package format: Custom package format for cross-platform support
-<a href=#71 id=71 data-nosnippet>71</a>//!
-<a href=#72 id=72 data-nosnippet>72</a>//! Schema index: this file declares its children and holds no definition of its
-<a href=#73 id=73 data-nosnippet>73</a>//! own.
-<a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a></span><span class="kw">pub mod </span>ChecksumUtil;
-<a href=#76 id=76 data-nosnippet>76</a>
-<a href=#77 id=77 data-nosnippet>77</a><span class="kw">pub mod </span>DownloadSession;
-<a href=#78 id=78 data-nosnippet>78</a>
-<a href=#79 id=79 data-nosnippet>79</a><span class="kw">pub mod </span>InstallationStatus;
-<a href=#80 id=80 data-nosnippet>80</a>
-<a href=#81 id=81 data-nosnippet>81</a><span class="kw">pub mod </span>PackageFormat;
-<a href=#82 id=82 data-nosnippet>82</a>
-<a href=#83 id=83 data-nosnippet>83</a><span class="kw">pub mod </span>PlatformConfig;
-<a href=#84 id=84 data-nosnippet>84</a>
-<a href=#85 id=85 data-nosnippet>85</a><span class="kw">pub mod </span>PlatformDetect;
-<a href=#86 id=86 data-nosnippet>86</a>
-<a href=#87 id=87 data-nosnippet>87</a><span class="kw">pub mod </span>PlatformMetadata;
-<a href=#88 id=88 data-nosnippet>88</a>
-<a href=#89 id=89 data-nosnippet>89</a><span class="kw">pub mod </span>RollbackHistory;
-<a href=#90 id=90 data-nosnippet>90</a>
-<a href=#91 id=91 data-nosnippet>91</a><span class="kw">pub mod </span>RollbackState;
-<a href=#92 id=92 data-nosnippet>92</a>
-<a href=#93 id=93 data-nosnippet>93</a><span class="kw">pub mod </span>Types;
-<a href=#94 id=94 data-nosnippet>94</a>
-<a href=#95 id=95 data-nosnippet>95</a><span class="kw">pub mod </span>UpdateChannel;
-<a href=#96 id=96 data-nosnippet>96</a>
-<a href=#97 id=97 data-nosnippet>97</a><span class="kw">pub mod </span>UpdateInfo;
-<a href=#98 id=98 data-nosnippet>98</a>
-<a href=#99 id=99 data-nosnippet>99</a><span class="kw">pub mod </span>UpdateManager;
-<a href=#100 id=100 data-nosnippet>100</a>
-<a href=#101 id=101 data-nosnippet>101</a><span class="kw">pub mod </span>UpdateStatus;
-<a href=#102 id=102 data-nosnippet>102</a>
-<a href=#103 id=103 data-nosnippet>103</a><span class="kw">pub mod </span>UpdateTelemetry;
-<a href=#104 id=104 data-nosnippet>104</a>
-<a href=#105 id=105 data-nosnippet>105</a><span class="kw">pub mod </span>VersionCompare;
+<a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Air's update lifecycle: version checks, secure downloads with checksum and
+<a href=#6 id=6 data-nosnippet>6</a>//! signature verification, staged atomic installation, rollback, platform
+<a href=#7 id=7 data-nosnippet>7</a>//! packages (dmg/exe/AppImage/deb/rpm), channels (stable/insiders/preview),
+<a href=#8 id=8 data-nosnippet>8</a>//! delta updates, resume and backup; it declares `UpdateManager` and its
+<a href=#9 id=9 data-nosnippet>9</a>//! supporting records, history, telemetry and helpers.
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! ## What it refuses
+<a href=#12 id=12 data-nosnippet>12</a>//!
+<a href=#13 id=13 data-nosnippet>13</a>//! - Unverified or failed installs: checksum/signature mismatches and
+<a href=#14 id=14 data-nosnippet>14</a>//!   installation failures roll back to the previous version.
+<a href=#15 id=15 data-nosnippet>15</a>//! Schema index: this file declares its children and holds no definition of its
+<a href=#16 id=16 data-nosnippet>16</a>//! own.
+<a href=#17 id=17 data-nosnippet>17</a>
+<a href=#18 id=18 data-nosnippet>18</a></span><span class="kw">pub mod </span>ChecksumUtil;
+<a href=#19 id=19 data-nosnippet>19</a>
+<a href=#20 id=20 data-nosnippet>20</a><span class="kw">pub mod </span>DownloadSession;
+<a href=#21 id=21 data-nosnippet>21</a>
+<a href=#22 id=22 data-nosnippet>22</a><span class="kw">pub mod </span>InstallationStatus;
+<a href=#23 id=23 data-nosnippet>23</a>
+<a href=#24 id=24 data-nosnippet>24</a><span class="kw">pub mod </span>PackageFormat;
+<a href=#25 id=25 data-nosnippet>25</a>
+<a href=#26 id=26 data-nosnippet>26</a><span class="kw">pub mod </span>PlatformConfig;
+<a href=#27 id=27 data-nosnippet>27</a>
+<a href=#28 id=28 data-nosnippet>28</a><span class="kw">pub mod </span>PlatformDetect;
+<a href=#29 id=29 data-nosnippet>29</a>
+<a href=#30 id=30 data-nosnippet>30</a><span class="kw">pub mod </span>PlatformMetadata;
+<a href=#31 id=31 data-nosnippet>31</a>
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">pub mod </span>RollbackHistory;
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">pub mod </span>RollbackState;
+<a href=#35 id=35 data-nosnippet>35</a>
+<a href=#36 id=36 data-nosnippet>36</a><span class="kw">pub mod </span>Type;
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a><span class="kw">pub mod </span>UpdateChannel;
+<a href=#39 id=39 data-nosnippet>39</a>
+<a href=#40 id=40 data-nosnippet>40</a><span class="kw">pub mod </span>UpdateInfo;
+<a href=#41 id=41 data-nosnippet>41</a>
+<a href=#42 id=42 data-nosnippet>42</a><span class="kw">pub mod </span>UpdateManager;
+<a href=#43 id=43 data-nosnippet>43</a>
+<a href=#44 id=44 data-nosnippet>44</a><span class="kw">pub mod </span>UpdateStatus;
+<a href=#45 id=45 data-nosnippet>45</a>
+<a href=#46 id=46 data-nosnippet>46</a><span class="kw">pub mod </span>UpdateTelemetry;
+<a href=#47 id=47 data-nosnippet>47</a>
+<a href=#48 id=48 data-nosnippet>48</a><span class="kw">pub mod </span>VersionCompare;
 </code></pre></div></section></main></body></html>

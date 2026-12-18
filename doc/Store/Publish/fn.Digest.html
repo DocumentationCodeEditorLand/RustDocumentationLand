@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="The digest of everything at one address: a file, or a tree."><title>Digest in Store::Publish - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="Store" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc fn"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Digest</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../Store/index.html">Store</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Digest</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#the-definition-exactly" title="The definition, exactly">The definition, exactly</a></li><li><a href="#breaking-change-recorded-deliberately" title="Breaking change, recorded deliberately">Breaking change, recorded deliberately</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="index.html">In Store::<wbr>Publish</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">Store</a>::<wbr><a href="index.html">Publish</a></div><h1>Function <span class="fn">Digest</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/Store/Publish.rs.html#189-233">Source</a> </span></div><pre class="rust item-decl"><code>pub fn Digest(At: &amp;<a class="struct" href="https://doc.rust-lang.org/nightly/std/path/struct.Path.html" title="struct std::path::Path">Path</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/nightly/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>, <a class="struct" href="https://doc.rust-lang.org/nightly/alloc/string/struct.String.html" title="struct alloc::string::String">String</a>&gt;</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>The digest of everything at one address: a file, or a tree.</p>
+<h3 id="the-definition-exactly"><a class="doc-anchor" href="#the-definition-exactly">§</a>The definition, exactly</h3>
+<ul>
+<li><strong>A file</strong> is <code>SHA-256(contents)</code>.</li>
+<li><strong>A tree</strong> is <code>SHA-256</code> over its entries in sorted relative-path order,
+each entry contributing <code>path || 0x00 || hex(SHA-256(contents)) || 0x00</code>.</li>
+</ul>
+<p>That is a Merkle fold: per-file digests composed in path order. Two
+properties follow and both are required - the same tree hashes the same
+<strong>wherever it sits</strong> (paths are relative), and the fold is order-independent
+of any parallelism (the sort happens before the fold).</p>
+<h3 id="breaking-change-recorded-deliberately"><a class="doc-anchor" href="#breaking-change-recorded-deliberately">§</a>Breaking change, recorded deliberately</h3>
+<p>The first implementation folded the file <strong>bytes</strong> directly instead of their
+digests. Same tree, different digest (<code>0a7a1cd7...</code> vs <code>1fb1b9c8...</code>). The
+Merkle form was adopted because it is parallelisable and composable - a
+subtree can be hashed once and reused</p>
+<ul>
+<li>but a record written by the byte-fold is <strong>not comparable</strong> with one
+written here.
+Two implementations of “the tree’s identity” is precisely the defect this
+crate exists to remove, so the definition lives in this comment and nowhere
+else.</li>
+</ul>
+<p>The tree walk is <strong>parallel</strong> because it is I/O bound: measured 2026-12-15,
+hashing ~9,000 files serially took 2:11 at 2 % CPU - the work was waiting on
+reads. Each file is hashed on its own thread and the results are folded <strong>in
+sorted order</strong>, so the digest stays a function of the bytes rather than of
+the schedule.</p>
+</div></details></section></div></main></body></html>

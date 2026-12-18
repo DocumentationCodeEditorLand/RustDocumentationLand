@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["AliasPath","AppDataPrefix","EmitOTLPSpan","FlushDedup","IsEnabled","IsShort","NowNano"],"static":["DEDUP"],"struct":["DedupState"]};
+window.SIDEBAR_ITEMS = {"fn":["AliasPath","AppDataPrefix","EmitOTLPSpan","FlushDedup","IsEnabled","IsShort","NowNano"],"static":["Dedup"],"struct":["DedupState"]};

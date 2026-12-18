@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["create_propagation_context","create_trace_context_header","get_propagation_context","set_propagation_context"],"struct":["PropagationContext"]};
+window.SIDEBAR_ITEMS = {"fn":["CreatePropagationContext","CreateTraceContextHeader","GetPropagationContext","SetPropagationContext"],"struct":["PropagationContext"]};

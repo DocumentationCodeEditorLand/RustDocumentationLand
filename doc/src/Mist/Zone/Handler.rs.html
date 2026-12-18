@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mist/Source/Zone/Handler.rs`."><title>Handler.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mist" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mist/Zone/</div>Handler.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Zone::Handler: load records into a zone handler
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mist/Configuration/Source/Zone/Handler.rs`."><title>Handler.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mist" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mist/Zone/</div>Handler.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Zone::Handler: load records into a zone handler
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
 <a href=#4 id=4 data-nosnippet>4</a>//!
@@ -30,7 +30,7 @@
 <a href=#30 id=30 data-nosnippet>30</a>
 <a href=#31 id=31 data-nosnippet>31</a>	Records:Vec&lt;Record&gt;,
 <a href=#32 id=32 data-nosnippet>32</a>) -&gt; <span class="prelude-ty">Result</span>&lt;InMemoryZoneHandler&lt;TokioRuntimeProvider&gt;&gt; {
-<a href=#33 id=33 data-nosnippet>33</a>	<span class="kw">let </span>SOASerial = Records
+<a href=#33 id=33 data-nosnippet>33</a>	<span class="kw">let </span>SOASerial = <span class="macro">M!</span>(Records
 <a href=#34 id=34 data-nosnippet>34</a>		.iter()
 <a href=#35 id=35 data-nosnippet>35</a>		.find_map(|Record| {
 <a href=#36 id=36 data-nosnippet>36</a>			<span class="kw">match </span><span class="kw-2">&amp;</span>Record.data {
@@ -39,7 +39,7 @@
 <a href=#39 id=39 data-nosnippet>39</a>				<span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
 <a href=#40 id=40 data-nosnippet>40</a>			}
 <a href=#41 id=41 data-nosnippet>41</a>		})
-<a href=#42 id=42 data-nosnippet>42</a>		.ok_or_else(|| <span class="macro">anyhow!</span>(<span class="string">"zone {Origin} must carry an SOA record"</span>))<span class="question-mark">?</span>;
+<a href=#42 id=42 data-nosnippet>42</a>		|&gt; Require_Anyhow(<span class="string">"zone {Origin} must carry an SOA record"</span>))<span class="question-mark">?</span>;
 <a href=#43 id=43 data-nosnippet>43</a>
 <a href=#44 id=44 data-nosnippet>44</a>	<span class="kw">let </span><span class="kw-2">mut </span>Authority = InMemoryZoneHandler::&lt;TokioRuntimeProvider&gt;::empty(
 <a href=#45 id=45 data-nosnippet>45</a>		Origin.clone(),
@@ -53,13 +53,14 @@
 <a href=#53 id=53 data-nosnippet>53</a>
 <a href=#54 id=54 data-nosnippet>54</a>		<span class="kw">let </span>RecordType = Record.record_type();
 <a href=#55 id=55 data-nosnippet>55</a>
-<a href=#56 id=56 data-nosnippet>56</a>		<span class="kw">if </span>!Authority.upsert_mut(Record, SOASerial) {
-<a href=#57 id=57 data-nosnippet>57</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">anyhow!</span>(
-<a href=#58 id=58 data-nosnippet>58</a>				<span class="string">"failed to insert {RecordName} {RecordType} into zone {Origin}"
-<a href=#59 id=59 data-nosnippet>59</a>			</span>));
-<a href=#60 id=60 data-nosnippet>60</a>		}
-<a href=#61 id=61 data-nosnippet>61</a>	}
-<a href=#62 id=62 data-nosnippet>62</a>
-<a href=#63 id=63 data-nosnippet>63</a>	<span class="prelude-val">Ok</span>(Authority)
-<a href=#64 id=64 data-nosnippet>64</a>}
+<a href=#56 id=56 data-nosnippet>56</a>		<span class="macro">M!</span>(Guard(
+<a href=#57 id=57 data-nosnippet>57</a>			Authority.upsert_mut(Record, SOASerial),
+<a href=#58 id=58 data-nosnippet>58</a>			<span class="macro">anyhow!</span>(
+<a href=#59 id=59 data-nosnippet>59</a>				<span class="string">"failed to insert {RecordName} {RecordType} into zone {Origin}"
+<a href=#60 id=60 data-nosnippet>60</a>			</span>)
+<a href=#61 id=61 data-nosnippet>61</a>		));
+<a href=#62 id=62 data-nosnippet>62</a>	}
+<a href=#63 id=63 data-nosnippet>63</a>
+<a href=#64 id=64 data-nosnippet>64</a>	<span class="prelude-val">Ok</span>(Authority)
+<a href=#65 id=65 data-nosnippet>65</a>}
 </code></pre></div></section></main></body></html>

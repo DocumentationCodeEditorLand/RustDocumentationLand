@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["NAMES"],"fn":["Emitted","Inline"]};

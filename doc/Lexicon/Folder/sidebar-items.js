@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["Argument","Composition","Hole","Strip_Paren","Substitute"],"struct":["Folder"]};

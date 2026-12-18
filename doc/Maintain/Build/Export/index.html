@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Build::Export: the export runner’s functional driver"><title>Maintain::Build::Export - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Export</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Export</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#buildexport-the-export-runners-functional-driver" title="Build::Export: the export runner’s functional driver">Build::Export: the export runner’s functional driver</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#functions" title="Functions">Functions</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Build</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Build</a></div><h1>Module <span>Export</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Build/Export.rs.html#1-475">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="buildexport-the-export-runners-functional-driver"><a class="doc-anchor" href="#buildexport-the-export-runners-functional-driver">§</a>Build::Export: the export runner’s functional driver</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p><code>Context</code>, <code>Outcome</code>, <code>Handler</code>, <code>Handler_For</code> and <code>Run</code>: the handler table
+mapping each export hook to <code>fn(&amp;Context) -&gt; Result&lt;Outcome, String&gt;</code> and
+the fold that walks the export plan through <code>Store::Procedure::Advance</code>.
+<code>Context</code> carries the profile, the knowledge store, the two pure rows, the
+Land root, the Rest program, the profile environment, the loaded
+configuration and the build arguments. <code>compile</code> runs <code>Rest server</code> and
+resolves the <code>Rest/Tree</code> junction; <code>stage</code> resolves the same junction;
+<code>build</code> runs the legacy build through <code>Build::CLI::Execute</code> for a
+desktop profile and resolves the <code>Rest/Tree</code> junction for the web
+dispersion (<code>web-browser</code>), whose product is the server tree;
+<code>package</code> digests the produced bundle or server tree; <code>verify</code> refreshes
+the derived tables (<code>Cascade::Run</code>, <code>Keys::Collect</code>, <code>Boundary::Derive</code> and
+write) and runs <code>Store::Check::Run</code> over an existing store; <code>settle</code> names
+the settle digest and gate.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p><code>Store::Procedure</code> owns the plan and the pure transition, and
+<code>Export_Handlers</code> names
+the hooks the runner wires. The driver is the other half: <code>Handler_For</code>
+resolves each hook to its function, and <code>Run</code> folds the plan in order,
+recording one outcome per step and stopping on the first refusal so a
+failed hook never lets later steps claim to have run.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A hook outside the eight non-retire hooks: <code>Handler_For</code> returns <code>None</code>
+and <code>Run</code> refuses it by name.</li>
+<li>A <code>Build::CLI::Execute</code> failure: refused, naming the cause.</li>
+<li>An absent bundle or server tree on <code>package</code>: refused, naming the path.</li>
+<li>A non-zero <code>Rest server</code> exit or a <code>Rest/Tree</code> junction that is not closed
+after <code>compile</code>, <code>stage</code> or the web dispersion’s <code>build</code>: refused, naming
+the cause.</li>
+<li>A store with diagnostics on <code>verify</code>: refused, naming the count and the
+first diagnostic’s check and subject.</li>
+<li>A failed derived-table refresh on <code>verify</code>: refused, naming the step.</li>
+<li>An <code>Advance</code> fault: propagated with the steps folded so far.</li>
+</ul>
+<p>Schema index: <code>Export</code> declares the export runner’s handler table and fold.</p>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.Context.html" title="struct Maintain::Build::Export::Context">Context</a></dt><dd>The inputs one export handler reads: the profile, the knowledge store path,
+the two pure rows the first two hooks digest, the Land root, the Rest
+program, the profile environment, the loaded configuration and the build
+arguments.</dd><dt><a class="struct" href="struct.Outcome.html" title="struct Maintain::Build::Export::Outcome">Outcome</a></dt><dd>What one handler produces: the step’s digest, command, gate and receipt.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Handler_For.html" title="fn Maintain::Build::Export::Handler_For">Handler_<wbr>For</a></dt><dd>Resolve one export hook to its handler, or <code>None</code> when the hook is not one
+of the eight non-retire hooks the runner wires.</dd><dt><a class="fn" href="fn.Run.html" title="fn Maintain::Build::Export::Run">Run</a></dt><dd>Fold the export plan through <code>Store::Procedure::Advance</code>: one handler call
+per step in order, <code>Ran</code> on <code>Ok</code>, <code>Refused</code> plus a stop on <code>Err</code>. Returns
+the steps folded so far and the first refusal, or <code>Ok(())</code> when every step
+ran.</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.Handler.html" title="type Maintain::Build::Export::Handler">Handler</a></dt><dd>One export hook handler: a pure function of the run context.</dd></dl></section></div></main></body></html>

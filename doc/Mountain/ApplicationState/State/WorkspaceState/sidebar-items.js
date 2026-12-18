@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["WorkspaceDelta","WorkspaceState"]};
+window.SIDEBAR_ITEMS = {"mod":["WorkSpaceDelta","WorkspaceState"]};

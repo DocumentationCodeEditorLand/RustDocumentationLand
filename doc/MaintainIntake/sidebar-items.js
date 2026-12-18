@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["ARTIFACT_LIMIT","LIMIT","REQUIRE_LIMIT","SCHEMA","TRACKED"],"enum":["Reply","Request"],"fn":["GeneratorSource","Hash","Seal","WriteIfChanged"],"mod":["Feature"],"struct":["Client","ConsumerProjection","Context","Observation","Offer"],"type":["Result"]};
+window.SIDEBAR_ITEMS = {"constant":["ArtifactLimit","Limit","RequireLimit","Schema","Tracked"],"enum":["Reply","Request"],"fn":["GeneratorSource","Hash","Seal","WriteIfChanged"],"mod":["Feature"],"struct":["Client","ConsumerProjection","Context","Observation","Offer"],"type":["Result"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CacheStats","Clear","Entry","Invalidate","LoadOrInsert","Map","MimeFromExtension","Stats"]};
+window.SIDEBAR_ITEMS = {"mod":["CacheStat","Clear","Entry","Invalidate","LoadOrInsert","MIMEFromExtension","Map","Stat"]};

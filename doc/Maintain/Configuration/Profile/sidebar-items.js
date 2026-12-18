@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["All","Environment","Features","Get"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["All","Environment","Feature","Get"],"struct":["Struct"]};

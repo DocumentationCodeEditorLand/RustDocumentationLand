@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Service"]};
+window.SIDEBAR_ITEMS = {"trait":["Trait"]};

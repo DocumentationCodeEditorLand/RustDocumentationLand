@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Delimiter","Kind","Piece"],"fn":["From_Group","From_Stream","Group_Of","Is_Punct","Neutralize","Normalize","To_Stream","Trim"],"struct":["Group","Leaf"]};

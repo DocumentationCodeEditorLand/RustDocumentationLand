@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["WatchFile"]};
+window.SIDEBAR_ITEMS = {"enum":["FileChangeType","ProcessedChangeResult"],"fn":["EventKindToChangeType","GetDefaultIgnoredPatterns","HandleFileEvent","ShouldWatchPath","ValidateWatchPath"],"struct":["DebouncedEventHandler","ProcessedChange"]};

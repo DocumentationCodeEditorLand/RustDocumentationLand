@@ -1,126 +1,13 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Initializationdata module."><title>Mountain::ProcessManagement::InitializationData - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module InitializationData</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Initialization<wbr>Data</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#initializationdata-processmanagement" title="InitializationData (ProcessManagement)">InitializationData (ProcessManagement)</a><ul><li><a href="#responsibilities" title="RESPONSIBILITIES">RESPONSIBILITIES</a></li><li><a href="#architectural-role" title="ARCHITECTURAL ROLE">ARCHITECTURAL ROLE</a></li><li><a href="#payload-formats" title="PAYLOAD FORMATS">PAYLOAD FORMATS</a></li><li><a href="#error-handling" title="ERROR HANDLING">ERROR HANDLING</a></li><li><a href="#platform-detection" title="PLATFORM DETECTION">PLATFORM DETECTION</a></li><li><a href="#todo" title="TODO">TODO</a></li><li><a href="#module-contents" title="MODULE CONTENTS">MODULE CONTENTS</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Process<wbr>Management</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">ProcessManagement</a></div><h1>Module <span>Initialization<wbr>Data</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/ProcessManagement/InitializationData.rs.html#1-761">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Initializationdata module.</p>
-<h2 id="initializationdata-processmanagement"><a class="doc-anchor" href="#initializationdata-processmanagement">§</a>InitializationData (ProcessManagement)</h2>
-<p>Constructs the initial data payloads that are sent to the <code>Sky</code> frontend
-and the <code>Cocoon</code> sidecar to bootstrap their states during application
-startup.</p>
-<h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>RESPONSIBILITIES</h3><h4 id="1-frontend-sandbox-configuration"><a class="doc-anchor" href="#1-frontend-sandbox-configuration">§</a>1. Frontend Sandbox Configuration</h4>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Initializationdata module."><title>Mountain::ProcessManagement::InitializationData - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module InitializationData</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Initialization<wbr>Data</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#mountainprocessmanagementinitializationdata" title="Mountain::ProcessManagement::InitializationData">Mountain::ProcessManagement::InitializationData</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Process<wbr>Management</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">ProcessManagement</a></div><h1>Module <span>Initialization<wbr>Data</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/ProcessManagement/InitializationData.rs.html#1-727">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Initializationdata module.</p>
+<h2 id="mountainprocessmanagementinitializationdata"><a class="doc-anchor" href="#mountainprocessmanagementinitializationdata">§</a>Mountain::ProcessManagement::InitializationData</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Constructs the bootstrap payloads sent to Sky (<code>ISandboxConfiguration</code> via
+<code>ConstructSandboxConfiguration</code>) and Cocoon (<code>IExtensionHostInitData</code> via
+<code>ConstructExtensionHostInitializationData</code>): host paths, platform/arch
+mapping (<code>darwin</code>/<code>win32</code>/<code>linux</code>, <code>x64</code>/<code>arm64</code>/<code>ia32</code>), machine/session
+ids, user env, storage paths, extensions and workspace info.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li>Gather host environment data (paths, platform, versions)</li>
-<li>Construct <code>ISandboxConfiguration</code> payload for Sky</li>
-<li>Include machine ID, session ID, and user environment</li>
-<li>Provide appRoot, homeDir, tmpDir, and userDataDir URIs</li>
-</ul>
-<h4 id="2-extension-host-initialization"><a class="doc-anchor" href="#2-extension-host-initialization">§</a>2. Extension Host Initialization</h4>
-<ul>
-<li>Assemble data for extension host (Cocoon) startup</li>
-<li>Include discovered extensions list</li>
-<li>Provide workspace information (folders, configuration)</li>
-<li>Set up storage paths (globalStorage, workspaceStorage)</li>
-<li>Configure logging and telemetry settings</li>
-</ul>
-<h4 id="3-path-resolution"><a class="doc-anchor" href="#3-path-resolution">§</a>3. Path Resolution</h4>
-<ul>
-<li>Resolve application root from Tauri resources</li>
-<li>Resolve app data directory for persistence</li>
-<li>Resolve home directory and temp directory</li>
-<li>Handle path errors with descriptive <code>Error::Common::Enum</code> types</li>
-</ul>
-<h3 id="architectural-role"><a class="doc-anchor" href="#architectural-role">§</a>ARCHITECTURAL ROLE</h3>
-<p>InitializationData is the <strong>bootstrap orchestrator</strong> for Mountain’s
-startup sequence:</p>
-<div class="example-wrap"><pre class="language-text"><code>Binary::Main ──► InitializationData ──► Sky (Frontend)
-│
-└─► Cocoon (Extension Host)</code></pre></div><h4 id="position-in-mountain"><a class="doc-anchor" href="#position-in-mountain">§</a>Position in Mountain</h4>
-<ul>
-<li><code>ProcessManagement</code> module: Process lifecycle and initialization</li>
-<li>Called during <code>Binary::Main</code> startup and <code>CocoonManagement</code> initialization</li>
-<li>Provides complete environment snapshot for all processes</li>
-</ul>
-<h4 id="dependencies"><a class="doc-anchor" href="#dependencies">§</a>Dependencies</h4>
-<ul>
-<li><code>tauri::AppHandle</code>: Path resolution and package info</li>
-<li><code>CommonLibrary::Environment::Requires</code>: DI for services</li>
-<li><code>CommonLibrary::Error::Error::Common::Enum</code>: Error handling</li>
-<li><code>uuid::Uuid</code>: Generate machine/session IDs</li>
-<li><code>serde_json::json</code>: Payload construction</li>
-</ul>
-<h4 id="dependents"><a class="doc-anchor" href="#dependents">§</a>Dependents</h4>
-<ul>
-<li><code>Binary::Main::Fn</code>: Calls <code>ConstructSandboxConfiguration</code> for UI</li>
-<li><code>CocoonManagement::InitializeCocoon</code>: Calls
-<code>ConstructExtensionHostInitializationData</code></li>
-</ul>
-<h3 id="payload-formats"><a class="doc-anchor" href="#payload-formats">§</a>PAYLOAD FORMATS</h3><h4 id="isandboxconfiguration-for-sky"><a class="doc-anchor" href="#isandboxconfiguration-for-sky">§</a>ISandboxConfiguration (for Sky)</h4><div class="example-wrap"><pre class="language-json"><code>{
-  &quot;windowId&quot;: &quot;main&quot;,
-  &quot;machineId&quot;: &quot;uuid&quot;,
-  &quot;sessionId&quot;: &quot;uuid&quot;,
-  &quot;logLevel&quot;: 2,
-  &quot;userEnv&quot;: { ... },
-  &quot;appRoot&quot;: &quot;file:///...&quot;,
-  &quot;appName&quot;: &quot;Mountain&quot;,
-  &quot;platform&quot;: &quot;darwin|win32|linux&quot;,
-  &quot;arch&quot;: &quot;x64|arm64&quot;,
-  &quot;versions&quot;: { &quot;mountain&quot;: &quot;x.y.z&quot;, &quot;electron&quot;: &quot;0.0.0-tauri&quot;, ... },
-  &quot;homeDir&quot;: &quot;file:///...&quot;,
-  &quot;tmpDir&quot;: &quot;file:///...&quot;,
-  &quot;userDataDir&quot;: &quot;file:///...&quot;,
-  &quot;backupPath&quot;: &quot;file:///...&quot;,
-  &quot;productConfiguration&quot;: { ... }
-}</code></pre></div><h4 id="iextensionhostinitdata-for-cocoon"><a class="doc-anchor" href="#iextensionhostinitdata-for-cocoon">§</a>IExtensionHostInitData (for Cocoon)</h4><div class="example-wrap"><pre class="language-json"><code>{
-  &quot;commit&quot;: &quot;dev-commit-hash&quot;,
-  &quot;version&quot;: &quot;x.y.z&quot;,
-  &quot;parentPid&quot;: 12345,
-  &quot;environment&quot;: {
-    &quot;appName&quot;: &quot;Mountain&quot;,
-    &quot;appRoot&quot;: &quot;file:///...&quot;,
-    &quot;globalStorageHome&quot;: &quot;file:///...&quot;,
-    &quot;workspaceStorageHome&quot;: &quot;file:///...&quot;,
-    &quot;extensionLogLevel&quot;: [[&quot;info&quot;, &quot;Default&quot;]]
-  },
-  &quot;workspace&quot;: { &quot;id&quot;: &quot;...&quot;, &quot;name&quot;: &quot;...&quot;, ... },
-  &quot;logsLocation&quot;: &quot;file:///...&quot;,
-  &quot;telemetryInfo&quot;: { ... },
-  &quot;extensions&quot;: [ ... ],
-  &quot;autoStart&quot;: true,
-  &quot;uiKind&quot;: 1
-}</code></pre></div><h3 id="error-handling"><a class="doc-anchor" href="#error-handling">§</a>ERROR HANDLING</h3>
-<ul>
-<li>Path resolution failures return <code>Error::Common::Enum::ConfigurationLoad</code></li>
-<li>Workspace identifier errors propagate from
-<code>ApplicationState::GetWorkspaceIdentifier</code></li>
-<li>JSON serialization errors should not occur (using <code>json!</code> macro)</li>
-</ul>
-<h3 id="platform-detection"><a class="doc-anchor" href="#platform-detection">§</a>PLATFORM DETECTION</h3>
-<p>Platform strings match VS Code conventions:</p>
-<ul>
-<li><code>"win32"</code> for Windows</li>
-<li><code>"darwin"</code> for macOS</li>
-<li><code>"linux"</code> for Linux</li>
-</ul>
-<p>Architecture mapping:</p>
-<ul>
-<li><code>"x64"</code> for x86_64</li>
-<li><code>"arm64"</code> for aarch64</li>
-<li><code>"ia32"</code> for x86</li>
-</ul>
-<h3 id="todo"><a class="doc-anchor" href="#todo">§</a>TODO</h3>
-<ul>
-<li><input disabled="" type="checkbox"/>
-Persist machineID across sessions (currently generated new each
-launch)</li>
-<li><input disabled="" type="checkbox"/>
-Add environment variable overrides for development</li>
-<li><input disabled="" type="checkbox"/>
-Implement workspace cache for faster startup</li>
-<li><input disabled="" type="checkbox"/>
-Add telemetry for initialization performance</li>
-<li><input disabled="" type="checkbox"/>
-Support remote workspace URIs</li>
-</ul>
-<h3 id="module-contents"><a class="doc-anchor" href="#module-contents">§</a>MODULE CONTENTS</h3>
-<ul>
-<li><a href="fn.ConstructSandboxConfiguration.html" title="fn Mountain::ProcessManagement::InitializationData::ConstructSandboxConfiguration"><code>ConstructSandboxConfiguration</code></a>: Build ISandboxConfiguration for Sky</li>
-<li><a href="fn.ConstructExtensionHostInitializationData.html" title="fn Mountain::ProcessManagement::InitializationData::ConstructExtensionHostInitializationData"><code>ConstructExtensionHostInitializationData</code></a>: Build IExtensionHostInitData
-for Cocoon</li>
+<li>Path resolution failures: <code>ConfigurationLoad</code>; workspace identifier errors
+propagate.</li>
 </ul>
 </div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.ConstructExtensionHostInitializationData.html" title="fn Mountain::ProcessManagement::InitializationData::ConstructExtensionHostInitializationData">Construct<wbr>Extension<wbr>Host<wbr>Initialization<wbr>Data</a></dt><dd>Constructs the <code>IExtensionHostInitData</code> payload sent to <code>Cocoon</code>.</dd><dt><a class="fn" href="fn.ConstructSandboxConfiguration.html" title="fn Mountain::ProcessManagement::InitializationData::ConstructSandboxConfiguration">Construct<wbr>Sandbox<wbr>Configuration</a></dt><dd>Constructs the <code>ISandboxConfiguration</code> payload needed by the <code>Sky</code> frontend.</dd></dl></section></div></main></body></html>

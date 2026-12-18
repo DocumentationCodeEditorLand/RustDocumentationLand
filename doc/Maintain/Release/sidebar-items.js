@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Bump","Member","Notes","Plan"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Bump","Member","Note","Plan"],"struct":["Struct"]};

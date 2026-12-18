@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Pascal","Words"]};
+window.SIDEBAR_ITEMS = {"mod":["Pascal","Word"]};

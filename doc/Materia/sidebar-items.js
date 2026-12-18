@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Addresses","Providers_Qualified"],"mod":["Catalogue","Coordinate","Delta","Level","Native","Predicate","Seal"],"struct":["Assembly","Empty","Material","Provider","Qualification"],"trait":["Value_Provider"]};

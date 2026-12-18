@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Blank","Dispatch","Kind","LineEnding","Markdown","Outcome","Python","Report","Run","Rust","Shell","Show","Target","Tree","TypeScript"]};
+window.SIDEBAR_ITEMS = {"mod":["Blank","Dispatch","Generated","Kind","LineEnding","Markdown","Outcome","Python","Report","Run","Rust","Shell","Show","Target","Tree","TypeScript"]};

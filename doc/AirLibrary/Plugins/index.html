@@ -1,95 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Plugin Architecture"><title>AirLibrary::Plugins - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Plugins</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Plugins</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#plugin-architecture" title="Plugin Architecture">Plugin Architecture</a><ul><li><a href="#responsibilities" title="Responsibilities">Responsibilities</a></li><li><a href="#vscode-extension-architecture-patterns" title="VSCode Extension Architecture Patterns">VSCode Extension Architecture Patterns</a></li><li><a href="#integration-with-cocoon-extension-host" title="Integration with Cocoon Extension Host">Integration with Cocoon Extension Host</a></li><li><a href="#future-enhancements" title="FUTURE Enhancements">FUTURE Enhancements</a></li><li><a href="#security-and-isolation" title="Security and Isolation">Security and Isolation</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Plugins</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Plugins.rs.html#1-125">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="plugin-architecture"><a class="doc-anchor" href="#plugin-architecture">§</a>Plugin Architecture</h2><h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>Responsibilities</h3>
-<p>This module provides a comprehensive plugin system for the Air daemon,
-enabling extensibility through dynamically loaded plugins that can enhance
-daemon functionality. The plugin system is responsible for:</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Air::Plugins: the Air plugin system"><title>AirLibrary::Plugins - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Plugins</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Plugins</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#airplugins-the-air-plugin-system" title="Air::Plugins: the Air plugin system">Air::Plugins: the Air plugin system</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Plugins</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Plugins.rs.html#1-58">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="airplugins-the-air-plugin-system"><a class="doc-anchor" href="#airplugins-the-air-plugin-system">§</a>Air::Plugins: the Air plugin system</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Air’s plugin surface: discovery from configured directories, loading,
+validation of metadata/dependencies/compatibility, sandboxing, lifecycle
+hooks, API registration, inter-plugin messaging, fine-grained permissions
+and API version checks; it declares <code>Plugin</code>, <code>PluginHooks</code>,
+<code>PluginManager</code>, <code>PluginLoader</code>, <code>PluginRegistry</code>, <code>EventBus</code>, sandbox
+and permission children plus <code>Test</code>.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><strong>Plugin Discovery</strong>: Automatically discovering available plugins from
-configured directories</li>
-<li><strong>Plugin Loading</strong>: Dynamically loading plugins into the daemon runtime</li>
-<li><strong>Plugin Validation</strong>: Validating plugin metadata, dependencies, and
-compatibility</li>
-<li><strong>Sandboxing</strong>: Isolating plugins to prevent crashes and security issues</li>
-<li><strong>Lifecycle Management</strong>: Managing plugin states (load, start, stop,
-unload) with proper hooks</li>
-<li><strong>API Registration</strong>: Extending the daemon API through plugin-provided
-commands and handlers</li>
-<li><strong>Inter-Plugin Communication Enabling</strong>: plugins to communicate with each
-other via message passing</li>
-<li><strong>Permission Management</strong>: Enforcing fine-grained permissions and
-capabilities for plugins</li>
-<li><strong>Version Compatibility</strong>: Ensuring plugins are compatible with the daemon
-version</li>
-<li><strong>Dependency Resolution</strong>: Resolving and validating plugin dependencies</li>
+<li>Unsandboxed or incompatible plugins: permission checks, API version
+compatibility and resource limits refuse them, and hooks propagate their
+errors to the host.
+Schema index: this file declares its children and holds no definition of its
+own.</li>
 </ul>
-<h3 id="vscode-extension-architecture-patterns"><a class="doc-anchor" href="#vscode-extension-architecture-patterns">§</a>VSCode Extension Architecture Patterns</h3>
-<p>This implementation draws inspiration from VSCode’s extension architecture:</p>
-<ul>
-<li>Reference: vs/platform/extensions/common/ extensionHostStarter.ts</li>
-<li>Reference: vs/server/node/ extensionHostConnection.ts</li>
-<li>Reference: vs/platform/remote/common/ remoteAgentConnection.ts</li>
-</ul>
-<p>Patterns adopted from VSCode extensions:</p>
-<ul>
-<li>Separate extension host process for isolation and crash protection</li>
-<li>Activation events to trigger extension loading on-demand</li>
-<li>Contribution points for extending functionality</li>
-<li>Message-based communication between host and extensions</li>
-<li>State management and lifecycle hooks</li>
-<li>API versioning for backward compatibility</li>
-<li>Permission and capability descriptors</li>
-</ul>
-<h3 id="integration-with-cocoon-extension-host"><a class="doc-anchor" href="#integration-with-cocoon-extension-host">§</a>Integration with Cocoon Extension Host</h3>
-<p>The plugin system is designed to integrate with the Cocoon Extension Host
-(similar to VSCode’s extension host architecture). This provides:</p>
-<ul>
-<li>Isolated execution environments for plugins</li>
-<li>Crash recovery and resilience</li>
-<li>Resource management and limits</li>
-<li>Communication via IPC channels</li>
-<li>Hot reload capability without daemon restart</li>
-</ul>
-<h3 id="future-enhancements"><a class="doc-anchor" href="#future-enhancements">§</a>FUTURE Enhancements</h3>
-<ul>
-<li><strong>Plugin Marketplace</strong>: Implement a central plugin marketplace for
-discovery and installation (similar to VSCode’s extension marketplace)</li>
-<li><strong>Hot Reload Support</strong>: Implement live reloading of plugins without daemon
-restart</li>
-<li><strong>Advanced Sandboxing</strong>: Add more sophisticated sandboxing with resource
-quotas, network isolation, and filesystem access controls</li>
-<li><strong>Plugin Distribution</strong>: Implement plugin packaging, signing, and
-distribution mechanisms</li>
-<li><strong>Automatic Updates</strong>: Add automatic plugin update checking and
-installation</li>
-<li><strong>Telemetry Integration</strong>: Add plugin usage telemetry and reporting</li>
-<li><strong>Plugin Profiles</strong>: Support multiple plugin configurations for different
-environments</li>
-<li><strong>Security Audit</strong>: Implement comprehensive security audit and
-vulnerability scanning for plugins</li>
-<li><strong>Performance Monitoring</strong>: Add detailed performance monitoring and
-profiling for plugins</li>
-<li><strong>Plugin Debugging</strong>: Provide debugging tools and interfaces for plugin
-developers</li>
-</ul>
-<h3 id="security-and-isolation"><a class="doc-anchor" href="#security-and-isolation">§</a>Security and Isolation</h3>
-<ul>
-<li>Plugins run in isolated processes to prevent daemon crashes</li>
-<li>Fine-grained permission system controls plugin capabilities</li>
-<li>API version compatibility checks prevent breaking changes</li>
-<li>Resource limits prevent plugin exhaustion attacks</li>
-<li>Plugin authentication and signing to prevent malicious plugins</li>
-<li>Filesystem and network access restrictions</li>
-</ul>
-<p>Schema index: this file declares its children and holds no definition of its
-own.</p>
-</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="APIVersion/index.html" title="mod AirLibrary::Plugins::APIVersion">APIVersion</a></dt><dd>API version compatibility management for the plugin system.</dd><dt><a class="mod" href="EventBus/index.html" title="mod AirLibrary::Plugins::EventBus">Event<wbr>Bus</a></dt><dd>Plugin event bus: publish/subscribe channel for plugin lifecycle events.</dd><dt><a class="mod" href="Plugin/index.html" title="mod AirLibrary::Plugins::Plugin">Plugin</a></dt><dd>Trait interface trait: extends PluginHooks with metadata, sandbox,
-permissions, message handling, state, and capability checks.</dd><dt><a class="mod" href="PluginCapability/index.html" title="mod AirLibrary::Plugins::PluginCapability">Plugin<wbr>Capability</a></dt><dd>Plugin capability and permission descriptor.</dd><dt><a class="mod" href="PluginDependency/index.html" title="mod AirLibrary::Plugins::PluginDependency">Plugin<wbr>Dependency</a></dt><dd>Plugin dependency specification: required or optional dependency with
-version range.</dd><dt><a class="mod" href="PluginDiscoveryResult/index.html" title="mod AirLibrary::Plugins::PluginDiscoveryResult">Plugin<wbr>Discovery<wbr>Result</a></dt><dd>Plugin discovery result: plugin_id, manifest path, metadata, and enabled
-flag.</dd><dt><a class="mod" href="PluginHooks/index.html" title="mod AirLibrary::Plugins::PluginHooks">Plugin<wbr>Hooks</a></dt><dd>Plugin lifecycle hooks: on_load, on_start, on_stop, on_unload,
-on_config_changed.</dd><dt><a class="mod" href="PluginInfo/index.html" title="mod AirLibrary::Plugins::PluginInfo">Plugin<wbr>Info</a></dt><dd>Plugin information for listing: id, metadata, state, uptime, error.</dd><dt><a class="mod" href="PluginLoader/index.html" title="mod AirLibrary::Plugins::PluginLoader">Plugin<wbr>Loader</a></dt><dd>Plugin loader: discovers plugins from configured paths and loads them from
-discovery results.</dd><dt><a class="mod" href="PluginManager/index.html" title="mod AirLibrary::Plugins::PluginManager">Plugin<wbr>Manager</a></dt><dd>Main plugin manager: registration, validation, lifecycle management,
-messaging, dependency resolution, and load-order resolution.</dd><dt><a class="mod" href="PluginManifest/index.html" title="mod AirLibrary::Plugins::PluginManifest">Plugin<wbr>Manifest</a></dt><dd>Plugin manifest: plugin metadata, main entry point, and optional sandbox
-config.</dd><dt><a class="mod" href="PluginMessage/index.html" title="mod AirLibrary::Plugins::PluginMessage">Plugin<wbr>Message</a></dt><dd>Inter-plugin message: sender, receiver, action, data, and timestamp.</dd><dt><a class="mod" href="PluginMetadata/index.html" title="mod AirLibrary::Plugins::PluginMetadata">Plugin<wbr>Metadata</a></dt><dd>Plugin metadata: id, name, version, description, author, version
-compatibility, dependencies, and capabilities.</dd><dt><a class="mod" href="PluginPermission/index.html" title="mod AirLibrary::Plugins::PluginPermission">Plugin<wbr>Permission</a></dt><dd>Plugin permission variants: Filesystem, Network, System, InterPlugin, and
-Custom.</dd><dt><a class="mod" href="PluginRegistry/index.html" title="mod AirLibrary::Plugins::PluginRegistry">Plugin<wbr>Registry</a></dt><dd>Plugin registry entry: wraps a Plugin with state, timestamps, and sandbox
-config.</dd><dt><a class="mod" href="PluginSandboxConfig/index.html" title="mod AirLibrary::Plugins::PluginSandboxConfig">Plugin<wbr>Sandbox<wbr>Config</a></dt><dd>Plugin sandbox configuration: resource limits and access controls.</dd><dt><a class="mod" href="PluginSandboxManager/index.html" title="mod AirLibrary::Plugins::PluginSandboxManager">Plugin<wbr>Sandbox<wbr>Manager</a></dt><dd>Plugin sandbox manager: creates, retrieves, and removes sandboxes, and
-checks sandbox state.</dd><dt><a class="mod" href="PluginState/index.html" title="mod AirLibrary::Plugins::PluginState">Plugin<wbr>State</a></dt><dd>Plugin state tracking: Unloaded, Loaded, Starting, Running, Stopping, Error.</dd><dt><a class="mod" href="PluginValidationResult/index.html" title="mod AirLibrary::Plugins::PluginValidationResult">Plugin<wbr>Validation<wbr>Result</a></dt><dd>Plugin validation result: Valid, Invalid, or Warning.</dd><dt><a class="mod" href="Test/index.html" title="mod AirLibrary::Plugins::Test">Test</a></dt><dd>Unit tests for the Plugins module.</dd></dl></section></div></main></body></html>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="APIVersion/index.html" title="mod AirLibrary::Plugins::APIVersion">APIVersion</a></dt><dd>Air::Plugins::APIVersion: plugin API version compatibility</dd><dt><a class="mod" href="EventBus/index.html" title="mod AirLibrary::Plugins::EventBus">Event<wbr>Bus</a></dt><dd>Air::Plugins::EventBus: plugin lifecycle pub/sub</dd><dt><a class="mod" href="Plugin/index.html" title="mod AirLibrary::Plugins::Plugin">Plugin</a></dt><dd>Air::Plugins::Plugin: the plugin trait</dd><dt><a class="mod" href="PluginCapability/index.html" title="mod AirLibrary::Plugins::PluginCapability">Plugin<wbr>Capability</a></dt><dd>Air::Plugins::PluginCapability: a plugin’s declared capability</dd><dt><a class="mod" href="PluginDependency/index.html" title="mod AirLibrary::Plugins::PluginDependency">Plugin<wbr>Dependency</a></dt><dd>Air::Plugins::PluginDependency: a plugin dependency</dd><dt><a class="mod" href="PluginDiscoveryResult/index.html" title="mod AirLibrary::Plugins::PluginDiscoveryResult">Plugin<wbr>Discovery<wbr>Result</a></dt><dd>Air::Plugins::PluginDiscoveryResult: one discovered plugin</dd><dt><a class="mod" href="PluginHooks/index.html" title="mod AirLibrary::Plugins::PluginHooks">Plugin<wbr>Hooks</a></dt><dd>Air::Plugins::PluginHooks: plugin lifecycle hooks</dd><dt><a class="mod" href="PluginInfo/index.html" title="mod AirLibrary::Plugins::PluginInfo">Plugin<wbr>Info</a></dt><dd>Air::Plugins::PluginInfo: a listed plugin</dd><dt><a class="mod" href="PluginLoader/index.html" title="mod AirLibrary::Plugins::PluginLoader">Plugin<wbr>Loader</a></dt><dd>Air::Plugins::PluginLoader: plugin discovery and loading</dd><dt><a class="mod" href="PluginManager/index.html" title="mod AirLibrary::Plugins::PluginManager">Plugin<wbr>Manager</a></dt><dd>Air::Plugins::PluginManager: plugin lifecycle authority</dd><dt><a class="mod" href="PluginManifest/index.html" title="mod AirLibrary::Plugins::PluginManifest">Plugin<wbr>Manifest</a></dt><dd>Air::Plugins::PluginManifest: a plugin manifest</dd><dt><a class="mod" href="PluginMessage/index.html" title="mod AirLibrary::Plugins::PluginMessage">Plugin<wbr>Message</a></dt><dd>Air::Plugins::PluginMessage: an inter-plugin message</dd><dt><a class="mod" href="PluginMetadata/index.html" title="mod AirLibrary::Plugins::PluginMetadata">Plugin<wbr>Metadata</a></dt><dd>Air::Plugins::PluginMetadata: a plugin’s identity and requirements</dd><dt><a class="mod" href="PluginPermission/index.html" title="mod AirLibrary::Plugins::PluginPermission">Plugin<wbr>Permission</a></dt><dd>Air::Plugins::PluginPermission: plugin permission variants</dd><dt><a class="mod" href="PluginRegistry/index.html" title="mod AirLibrary::Plugins::PluginRegistry">Plugin<wbr>Registry</a></dt><dd>Air::Plugins::PluginRegistry: one registered plugin</dd><dt><a class="mod" href="PluginSandboxConfig/index.html" title="mod AirLibrary::Plugins::PluginSandboxConfig">Plugin<wbr>Sandbox<wbr>Config</a></dt><dd>Air::Plugins::PluginSandboxConfig: sandbox limits and access</dd><dt><a class="mod" href="PluginSandboxManager/index.html" title="mod AirLibrary::Plugins::PluginSandboxManager">Plugin<wbr>Sandbox<wbr>Manager</a></dt><dd>Air::Plugins::PluginSandboxManager: sandbox registry</dd><dt><a class="mod" href="PluginState/index.html" title="mod AirLibrary::Plugins::PluginState">Plugin<wbr>State</a></dt><dd>Air::Plugins::PluginState: plugin lifecycle state</dd><dt><a class="mod" href="PluginValidationResult/index.html" title="mod AirLibrary::Plugins::PluginValidationResult">Plugin<wbr>Validation<wbr>Result</a></dt><dd>Air::Plugins::PluginValidationResult: plugin validation outcome</dd><dt><a class="mod" href="Test/index.html" title="mod AirLibrary::Plugins::Test">Test</a></dt><dd>Air::Plugins::Test: plugin module unit tests</dd></dl></section></div></main></body></html>

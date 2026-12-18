@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Enum"],"mod":["Priority"]};
+window.SIDEBAR_ITEMS = {"enum":["Enum"],"mod":["Priority","Route"]};

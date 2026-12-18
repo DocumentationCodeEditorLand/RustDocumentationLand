@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Schema"],"enum":["Fault"],"fn":["Fn","Load"],"struct":["Candidate","Facts","Resolution","Service"]};

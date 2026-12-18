@@ -1,78 +1,14 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Structured Logging Module"><title>AirLibrary::Logging - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Logging</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Logging</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#structured-logging-module" title="Structured Logging Module">Structured Logging Module</a><ul><li><a href="#responsibilities" title="Responsibilities">Responsibilities</a></li><li><a href="#integration-with-mountain" title="Integration with Mountain">Integration with Mountain</a></li><li><a href="#vscode-debugging-references" title="VSCode Debugging References">VSCode Debugging References</a></li></ul></li><li><a href="#future-enhancements" title="FUTURE Enhancements">FUTURE Enhancements</a><ul><li><a href="#sensitive-data-handling-1" title="Sensitive Data Handling">Sensitive Data Handling</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Logging</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Logging.rs.html#1-88">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="structured-logging-module"><a class="doc-anchor" href="#structured-logging-module">§</a>Structured Logging Module</h2>
-<p>Provides comprehensive structured logging with JSON output, request ID
-propagation, context-aware logging, log rotation, sensitive data filtering,
-and validation.</p>
-<h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>Responsibilities</h3><h4 id="structured-logging"><a class="doc-anchor" href="#structured-logging">§</a>Structured Logging</h4>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Air::Logging: structured logging"><title>AirLibrary::Logging - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Logging</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Logging</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#airlogging-structured-logging" title="Air::Logging: structured logging">Air::Logging: structured logging</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Logging</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Logging.rs.html#1-30">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="airlogging-structured-logging"><a class="doc-anchor" href="#airlogging-structured-logging">§</a>Air::Logging: structured logging</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Air’s structured logging surface: JSON output, request/trace id
+propagation, thread-local context, size/time rotation with cleanup,
+sensitive-data redaction and log validation; it declares <code>ContextLogger</code>,
+<code>LogContext</code>, <code>LogManager</code>, <code>LogRotationConfig</code>, <code>SensitiveDataConfig</code>,
+<code>SensitiveDataFilter</code> and <code>StructuredLogEntry</code> children.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li>JSON output format for machine parsing and analysis</li>
-<li>Request ID and trace ID propagation across log entries</li>
-<li>Context-aware logging with operation tracking</li>
-<li>Log level filtering (TRACE, DEBUG, INFO, WARN, ERROR)</li>
+<li>Unsanitized output: passwords, tokens, secrets and API keys are redacted;
+malformed or oversized entries are rejected by validation.
+Schema index: this file declares its children and holds no definition of its
+own.</li>
 </ul>
-<h4 id="log-rotation"><a class="doc-anchor" href="#log-rotation">§</a>Log Rotation</h4>
-<ul>
-<li>Size-based log rotation to prevent disk exhaustion</li>
-<li>Time-based rotation (daily) for archival</li>
-<li>Automatic cleanup of old log files</li>
-<li>Compressed log file storage for space efficiency</li>
-</ul>
-<h4 id="context-management"><a class="doc-anchor" href="#context-management">§</a>Context Management</h4>
-<ul>
-<li>Thread-local context storage for async operations</li>
-<li>Automatic context propagation across await points</li>
-<li>Correlation ID linking distributed requests</li>
-<li>User and session tracking</li>
-</ul>
-<h4 id="sensitive-data-handling"><a class="doc-anchor" href="#sensitive-data-handling">§</a>Sensitive Data Handling</h4>
-<ul>
-<li>Automatic redaction of sensitive fields</li>
-<li>Configurable sensitive patterns</li>
-<li>Sanitization of error messages</li>
-<li>Audit logging for security events</li>
-</ul>
-<h4 id="log-validation"><a class="doc-anchor" href="#log-validation">§</a>Log Validation</h4>
-<ul>
-<li>Structured log data validation before output</li>
-<li>Schema enforcement for consistent format</li>
-<li>Size limits on log messages</li>
-<li>Malformed log rejection</li>
-</ul>
-<h3 id="integration-with-mountain"><a class="doc-anchor" href="#integration-with-mountain">§</a>Integration with Mountain</h3>
-<p>Logs flow to Mountain’s debugging infrastructure:</p>
-<ul>
-<li>Real-time log streaming to debug console</li>
-<li>Historical log search and filtering</li>
-<li>Error aggregation and alerting</li>
-<li>Performance profiling logs</li>
-</ul>
-<h3 id="vscode-debugging-references"><a class="doc-anchor" href="#vscode-debugging-references">§</a>VSCode Debugging References</h3>
-<p>Similar logging patterns used in VSCode for:</p>
-<ul>
-<li>Exception and error tracking</li>
-<li>Debug output for extension development</li>
-<li>Performance profiling traces</li>
-<li>Cross-process communication logging</li>
-</ul>
-<p>Reference:
-vs/base/common/errors</p>
-<h2 id="future-enhancements"><a class="doc-anchor" href="#future-enhancements">§</a>FUTURE Enhancements</h2>
-<ul>
-<li>[DISTRIBUTED TRACING] Tighter integration with Tracing module</li>
-<li><code>ELASTICSEARCH</code>: Direct log export to Elasticsearch/Logstash</li>
-<li>[LOG ANALYSIS] Automatic anomaly detection in logs</li>
-<li><code>KIBANA</code>: Pre-built Kibana dashboards</li>
-<li>[LOG PARSING] Support for custom log formats</li>
-</ul>
-<h3 id="sensitive-data-handling-1"><a class="doc-anchor" href="#sensitive-data-handling-1">§</a>Sensitive Data Handling</h3>
-<p>All logs are automatically sanitized:</p>
-<ul>
-<li>Passwords, tokens, and secrets are redacted</li>
-<li>User-identifiable information is masked</li>
-<li>API keys and secrets are removed</li>
-<li>Error messages are parsed for sensitive patterns</li>
-</ul>
-<p>Schema index: this file declares its children and holds no definition of its
-own.</p>
-</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="ContextLogger/index.html" title="mod AirLibrary::Logging::ContextLogger">Context<wbr>Logger</a></dt><dd>Context-aware logger for structured logging.</dd><dt><a class="mod" href="LogContext/index.html" title="mod AirLibrary::Logging::LogContext">LogContext</a></dt><dd>Structured logging context with request ID and trace propagation.</dd><dt><a class="mod" href="LogManager/index.html" title="mod AirLibrary::Logging::LogManager">LogManager</a></dt><dd>Log file manager for rotation and cleanup.</dd><dt><a class="mod" href="LogRotationConfig/index.html" title="mod AirLibrary::Logging::LogRotationConfig">LogRotation<wbr>Config</a></dt><dd>Log rotation configuration and strategies.
-Controls automatic log file rotation with size-based and time-based
-policies.</dd><dt><a class="mod" href="SensitiveDataConfig/index.html" title="mod AirLibrary::Logging::SensitiveDataConfig">Sensitive<wbr>Data<wbr>Config</a></dt><dd>Configuration for sensitive data redaction in log output.</dd><dt><a class="mod" href="SensitiveDataFilter/index.html" title="mod AirLibrary::Logging::SensitiveDataFilter">Sensitive<wbr>Data<wbr>Filter</a></dt><dd>Sensitive data filter for log sanitization.</dd><dt><a class="mod" href="StructuredLogEntry/index.html" title="mod AirLibrary::Logging::StructuredLogEntry">Structured<wbr>LogEntry</a></dt><dd>Structured log entry for validation.</dd></dl></section></div></main></body></html>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="ContextLogger/index.html" title="mod AirLibrary::Logging::ContextLogger">Context<wbr>Logger</a></dt><dd>Air::Logging::ContextLogger: context-aware structured logger</dd><dt><a class="mod" href="LogContext/index.html" title="mod AirLibrary::Logging::LogContext">LogContext</a></dt><dd>Air::Logging::LogContext: structured log context</dd><dt><a class="mod" href="LogManager/index.html" title="mod AirLibrary::Logging::LogManager">LogManager</a></dt><dd>Air::Logging::LogManager: log file rotation and cleanup</dd><dt><a class="mod" href="LogRotationConfig/index.html" title="mod AirLibrary::Logging::LogRotationConfig">LogRotation<wbr>Config</a></dt><dd>Air::Logging::LogRotationConfig: log rotation policy</dd><dt><a class="mod" href="SensitiveDataConfig/index.html" title="mod AirLibrary::Logging::SensitiveDataConfig">Sensitive<wbr>Data<wbr>Config</a></dt><dd>Air::Logging::SensitiveDataConfig: log redaction settings</dd><dt><a class="mod" href="SensitiveDataFilter/index.html" title="mod AirLibrary::Logging::SensitiveDataFilter">Sensitive<wbr>Data<wbr>Filter</a></dt><dd>Air::Logging::SensitiveDataFilter: log sanitization</dd><dt><a class="mod" href="StructuredLogEntry/index.html" title="mod AirLibrary::Logging::StructuredLogEntry">Structured<wbr>LogEntry</a></dt><dd>Air::Logging::StructuredLogEntry: a validated log record</dd></dl></section></div></main></body></html>

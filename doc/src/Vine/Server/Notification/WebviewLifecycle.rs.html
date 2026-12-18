@@ -1,42 +1,42 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Vine/Source/Server/Notification/WebviewLifecycle.rs`."><title>WebviewLifecycle.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Vine" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Vine/Server/Notification/</div>WebviewLifecycle.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Extension Host → `webview.setTitle` / `webview.setIconPath` /
-<a href=#2 id=2 data-nosnippet>2</a>//! `webview.setHtml` / `webview.postMessage` / `webview.updateView` /
-<a href=#3 id=3 data-nosnippet>3</a>//! `webview.viewState` / `webview.dispose` notifications.
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Vine/Configuration/Source/Server/Notification/WebviewLifecycle.rs`."><title>WebviewLifecycle.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Vine" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Vine/Server/Notification/</div>WebviewLifecycle.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Vine::Server::Notification::WebviewLifecycle: `webview.*` notifications
+<a href=#2 id=2 data-nosnippet>2</a>//!
+<a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
 <a href=#4 id=4 data-nosnippet>4</a>//!
-<a href=#5 id=5 data-nosnippet>5</a>//! Wire-shape canonicalisation: SkyBridge listeners read named keys
-<a href=#6 id=6 data-nosnippet>6</a>//! (`Payload.viewID`, `Payload.html`, `Payload.message`). Cocoon's legacy
-<a href=#7 id=7 data-nosnippet>7</a>//! positional `[Handle, Value]` arrays are projected to named aliases here so
-<a href=#8 id=8 data-nosnippet>8</a>//! every producer shape lands on the same Sky channel. Mirrors the reshape
-<a href=#9 id=9 data-nosnippet>9</a>//! `Track/Effect/CreateEffectForRequest/Webview.rs` applies on the request
-<a href=#10 id=10 data-nosnippet>10</a>//! path.
+<a href=#5 id=5 data-nosnippet>5</a>//! Handles `webview.setTitle` / `setIconPath` / `setHtml` / `postMessage` /
+<a href=#6 id=6 data-nosnippet>6</a>//! `updateView` / `viewState` / `dispose`, projecting legacy positional
+<a href=#7 id=7 data-nosnippet>7</a>//! `[Handle, Value]` payloads to named keys (`viewID`, `html`, `message`) and
+<a href=#8 id=8 data-nosnippet>8</a>//! mapping `setHtml` to the kebab `set-html` channel.
+<a href=#9 id=9 data-nosnippet>9</a>//!
+<a href=#10 id=10 data-nosnippet>10</a>//! ## What it refuses
 <a href=#11 id=11 data-nosnippet>11</a>//!
-<a href=#12 id=12 data-nosnippet>12</a>//! Suffix mapping: `setHtml` → `set-html` (kebab) to match the typed-RPC
-<a href=#13 id=13 data-nosnippet>13</a>//! channel; other suffixes pass through camelCase.
-<a href=#14 id=14 data-nosnippet>14</a>
-<a href=#15 id=15 data-nosnippet>15</a></span><span class="kw">use </span>serde_json::{Map, Value, json};
-<a href=#16 id=16 data-nosnippet>16</a>
-<a href=#17 id=17 data-nosnippet>17</a><span class="kw">use crate</span>::{Host::VineHost, dev_log};
-<a href=#18 id=18 data-nosnippet>18</a>
-<a href=#19 id=19 data-nosnippet>19</a><span class="doccomment">/// Handles : → `webview.setTitle` / `webview.setIconPath` / `webview.setHtml` /
-<a href=#20 id=20 data-nosnippet>20</a>/// `webview.postMessage` / `webview.updateView` / `webview.viewState` /
-<a href=#21 id=21 data-nosnippet>21</a>/// `webview.dispose` notifications.  Wire-shape canonicalisation: SkyBridge
-<a href=#22 id=22 data-nosnippet>22</a>/// listeners read named keys (`Payload.viewID`, `Payload.html`,
-<a href=#23 id=23 data-nosnippet>23</a>/// `Payload.message`). Cocoon's legacy positional `[Handle, Value]` arrays are
-<a href=#24 id=24 data-nosnippet>24</a>/// projected to named aliases here so every producer shape lands on the same
-<a href=#25 id=25 data-nosnippet>25</a>/// Sky channel. Mirrors the reshape
-<a href=#26 id=26 data-nosnippet>26</a>/// `Track/Effect/CreateEffectForRequest/Webview.rs` applies on the request
-<a href=#27 id=27 data-nosnippet>27</a>/// path.  Suffix mapping: `setHtml` → `set-html` (kebab) to match the typed-RPC
-<a href=#28 id=28 data-nosnippet>28</a>/// channel; other suffixes pass through camelCase..
-<a href=#29 id=29 data-nosnippet>29</a></span><span class="kw">pub async fn </span>Fn(Host:<span class="kw-2">&amp;</span><span class="kw">dyn </span>VineHost, MethodName:<span class="kw-2">&amp;</span>str, Parameter:<span class="kw-2">&amp;</span>Value) {
-<a href=#30 id=30 data-nosnippet>30</a>	<span class="kw">let </span><span class="prelude-val">Some</span>(RawSuffix) = MethodName.strip_prefix(<span class="string">"webview."</span>) <span class="kw">else </span>{
-<a href=#31 id=31 data-nosnippet>31</a>		<span class="macro">dev_log!</span>(
-<a href=#32 id=32 data-nosnippet>32</a>			<span class="string">"grpc"</span>,
-<a href=#33 id=33 data-nosnippet>33</a>			<span class="string">"warn: [WebviewLifecycle] refused a method without the webview. \
-<a href=#34 id=34 data-nosnippet>34</a>			 prefix: {}"</span>,
-<a href=#35 id=35 data-nosnippet>35</a>			MethodName
-<a href=#36 id=36 data-nosnippet>36</a>		);
+<a href=#12 id=12 data-nosnippet>12</a>//! - A method without the `webview.` prefix: logs a warning and refuses it.
+<a href=#13 id=13 data-nosnippet>13</a>
+<a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">use </span>serde_json::{Map, Value, json};
+<a href=#15 id=15 data-nosnippet>15</a>
+<a href=#16 id=16 data-nosnippet>16</a><span class="kw">use crate</span>::{Host::VineHost, dev_log};
+<a href=#17 id=17 data-nosnippet>17</a>
+<a href=#18 id=18 data-nosnippet>18</a><span class="doccomment">/// Handles : → `webview.setTitle` / `webview.setIconPath` / `webview.setHtml` /
+<a href=#19 id=19 data-nosnippet>19</a>/// `webview.postMessage` / `webview.updateView` / `webview.viewState` /
+<a href=#20 id=20 data-nosnippet>20</a>/// `webview.dispose` notifications.  Wire-shape canonicalisation: SkyBridge
+<a href=#21 id=21 data-nosnippet>21</a>/// listeners read named keys (`Payload.viewID`, `Payload.html`,
+<a href=#22 id=22 data-nosnippet>22</a>/// `Payload.message`). Cocoon's legacy positional `[Handle, Value]` arrays are
+<a href=#23 id=23 data-nosnippet>23</a>/// projected to named aliases here so every producer shape lands on the same
+<a href=#24 id=24 data-nosnippet>24</a>/// Sky channel. Mirrors the reshape
+<a href=#25 id=25 data-nosnippet>25</a>/// `Track/Effect/CreateEffectForRequest/Webview.rs` applies on the request
+<a href=#26 id=26 data-nosnippet>26</a>/// path.  Suffix mapping: `setHtml` → `set-html` (kebab) to match the typed-RPC
+<a href=#27 id=27 data-nosnippet>27</a>/// channel; other suffixes pass through camelCase..
+<a href=#28 id=28 data-nosnippet>28</a></span><span class="kw">pub async fn </span>Fn(Host:<span class="kw-2">&amp;</span><span class="kw">dyn </span>VineHost, MethodName:<span class="kw-2">&amp;</span>str, Parameter:<span class="kw-2">&amp;</span>Value) {
+<a href=#29 id=29 data-nosnippet>29</a>	<span class="kw">let </span>RawSuffix =
+<a href=#30 id=30 data-nosnippet>30</a>		<span class="macro">V!</span>(Let_Some(MethodName.strip_prefix(<span class="string">"webview."</span>), RawSuffix, {
+<a href=#31 id=31 data-nosnippet>31</a>			<span class="macro">dev_log!</span>(
+<a href=#32 id=32 data-nosnippet>32</a>				<span class="string">"grpc"</span>,
+<a href=#33 id=33 data-nosnippet>33</a>				<span class="string">"warn: [WebviewLifecycle] refused a method without the \
+<a href=#34 id=34 data-nosnippet>34</a>				 webview. prefix: {}"</span>,
+<a href=#35 id=35 data-nosnippet>35</a>				MethodName
+<a href=#36 id=36 data-nosnippet>36</a>			);
 <a href=#37 id=37 data-nosnippet>37</a>
-<a href=#38 id=38 data-nosnippet>38</a>		<span class="kw">return</span>;
-<a href=#39 id=39 data-nosnippet>39</a>	};
+<a href=#38 id=38 data-nosnippet>38</a>			<span class="kw">return</span>;
+<a href=#39 id=39 data-nosnippet>39</a>		}));
 <a href=#40 id=40 data-nosnippet>40</a>
 <a href=#41 id=41 data-nosnippet>41</a>	<span class="kw">if </span>RawSuffix.is_empty() {
 <a href=#42 id=42 data-nosnippet>42</a>		<span class="kw">return</span>;

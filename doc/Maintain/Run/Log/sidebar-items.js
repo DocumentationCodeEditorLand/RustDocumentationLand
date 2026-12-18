@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Complete","Environment","Failure","Header","HotReload","Start","Success","Warning","Watch"]};
+window.SIDEBAR_ITEMS = {"mod":["Complete","Failure","Header","HotReload","Start","Success","Warning","Watch"]};

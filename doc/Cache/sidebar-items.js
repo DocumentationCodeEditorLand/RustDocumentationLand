@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["AssetMemoryMap","PathCanon"]};
+window.SIDEBAR_ITEMS = {"mod":["Assembly","AssetMemoryMap","PathCanon","Template"]};

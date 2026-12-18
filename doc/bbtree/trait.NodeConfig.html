@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="How a map builds its nodes: constants the map reads at compile time, so that a map with a config runs as one without would at the same sizes."><title>NodeConfig in bbtree - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="bbtree" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">NodeConfig</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../bbtree/index.html">bbtree</a><span class="version">0.2.2</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Node<wbr>Config</a></h2><h3><a href="#provided-associated-consts">Provided Associated Constants</a></h3><ul class="block"><li><a href="#associatedconstant.HEAP_PAGE_SIZE" title="HEAP_PAGE_SIZE">HEAP_PAGE_SIZE</a></li><li><a href="#associatedconstant.INTERNAL_PAGE_SIZE" title="INTERNAL_PAGE_SIZE">INTERNAL_PAGE_SIZE</a></li><li><a href="#associatedconstant.LEAF_PAGE_SIZE" title="LEAF_PAGE_SIZE">LEAF_PAGE_SIZE</a></li><li><a href="#associatedconstant.PLAIN_INTERNAL_PAGE_SIZE" title="PLAIN_INTERNAL_PAGE_SIZE">PLAIN_INTERNAL_PAGE_SIZE</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate bbtree</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">bbtree</a></div><h1>Trait <span class="trait">Node<wbr>Config</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/bbtree/node_config.rs.html#62-81">Source</a> </span></div><pre class="rust item-decl"><code>pub trait NodeConfig {
+    const <a href="#associatedconstant.LEAF_PAGE_SIZE" class="constant">LEAF_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 1024;
+    const <a href="#associatedconstant.INTERNAL_PAGE_SIZE" class="constant">INTERNAL_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 512;
+    const <a href="#associatedconstant.PLAIN_INTERNAL_PAGE_SIZE" class="constant">PLAIN_INTERNAL_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 1024;
+    const <a href="#associatedconstant.HEAP_PAGE_SIZE" class="constant">HEAP_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = Self::LEAF_PAGE_SIZE;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>How a map builds its nodes: constants the map reads at compile time, so
+that a map with a config runs as one without would at the same sizes.</p>
+<p>Every constant has a default; an impl overrides the ones it names, and
+<a href="struct.Configured.html" title="struct bbtree::Configured"><code>Configured</code></a> gives a map the config:</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>bbtree::{Auto, BBTreeMap, Configured, NodeConfig};
+
+<span class="kw">struct </span>LargeLeaves;
+
+<span class="kw">impl </span>NodeConfig <span class="kw">for </span>LargeLeaves {
+    <span class="kw">const </span>LEAF_PAGE_SIZE: usize = <span class="number">4096</span>;
+}
+
+<span class="kw">let </span>map = BBTreeMap::&lt;u64, u64, Configured&lt;Auto, LargeLeaves&gt;&gt;::with_strategy(Configured::new());
+map.insert(<span class="number">1</span>, <span class="number">2</span>).unwrap();
+<span class="macro">assert_eq!</span>(map.get_copied(<span class="kw-2">&amp;</span><span class="number">1</span>), <span class="prelude-val">Some</span>(<span class="number">2</span>));</code></pre></div>
+<p>A page size is a power of two. A node is the smallest multiple of its
+kind’s page size that holds 12 keys, and is aligned to that page size,
+or more if its keys or values need it. A map whose config breaks a
+bound below fails to build:</p>
+
+<div class="example-wrap compile_fail"><a href="#" class="tooltip" title="This example deliberately fails to compile">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="kw">use </span>bbtree::{Auto, Configured, NodeConfig, unsync};
+
+<span class="kw">struct </span>SmallLeaves;
+
+<span class="kw">impl </span>NodeConfig <span class="kw">for </span>SmallLeaves {
+    <span class="kw">const </span>LEAF_PAGE_SIZE: usize = <span class="number">512</span>;
+}
+
+<span class="kw">let </span><span class="kw-2">mut </span>map = unsync::BBTreeMap::&lt;u64, u64, Configured&lt;Auto, SmallLeaves&gt;&gt;::with_strategy(Configured::new());
+map.insert(<span class="number">1</span>, <span class="number">2</span>);</code></pre></div>
+<p>Every page of one kind in a map has one layout: an allocator that pools
+pages by kind (<a href="trait.Allocator.html" title="trait bbtree::Allocator"><code>Allocator</code></a>) pools pages of one size.
+The root’s page is a page of the larger node kind, a leaf’s if they are
+as large: with leaves and internal nodes of one page size, every page a
+map takes is of that size. The larger kind must be at least as aligned
+as the other. Only internal pages larger than leaves’, with leaves larger
+still, break that, and a map with such a config panics at its first
+insert.</p>
+</div></details><h2 id="provided-associated-consts" class="section-header">Provided Associated Constants<a href="#provided-associated-consts" class="anchor">§</a></h2><div class="methods"><details class="toggle" open><summary><section id="associatedconstant.LEAF_PAGE_SIZE" class="method"><a class="src rightside" href="../src/bbtree/node_config.rs.html#65">Source</a><h4 class="code-header">const <a href="#associatedconstant.LEAF_PAGE_SIZE" class="constant">LEAF_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 1024</h4></section></summary><div class="docblock"><p>The page size of leaves: at least 1024. Larger leaves are fewer,
+but an insert or a remove shifts more of a leaf’s bytes.</p>
+</div></details><details class="toggle" open><summary><section id="associatedconstant.INTERNAL_PAGE_SIZE" class="method"><a class="src rightside" href="../src/bbtree/node_config.rs.html#69">Source</a><h4 class="code-header">const <a href="#associatedconstant.INTERNAL_PAGE_SIZE" class="constant">INTERNAL_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 512</h4></section></summary><div class="docblock"><p>The page size of internal nodes of keys with inline keys, which keep
+only the inline keys and their children: at least 64.</p>
+</div></details><details class="toggle" open><summary><section id="associatedconstant.PLAIN_INTERNAL_PAGE_SIZE" class="method"><a class="src rightside" href="../src/bbtree/node_config.rs.html#73">Source</a><h4 class="code-header">const <a href="#associatedconstant.PLAIN_INTERNAL_PAGE_SIZE" class="constant">PLAIN_INTERNAL_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = 1024</h4></section></summary><div class="docblock"><p>The page size of internal nodes of keys without inline keys, which
+keep their keys: at least 64.</p>
+</div></details><details class="toggle" open><summary><section id="associatedconstant.HEAP_PAGE_SIZE" class="method"><a class="src rightside" href="../src/bbtree/node_config.rs.html#80">Source</a><h4 class="code-header">const <a href="#associatedconstant.HEAP_PAGE_SIZE" class="constant">HEAP_PAGE_SIZE</a>: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.usize.html">usize</a> = Self::LEAF_PAGE_SIZE</h4></section></summary><div class="docblock"><p>The page size of heap pages, which hold the bytes a map’s leaves
+point to: a store’s records and its long values’ overflow pages
+(<code>design/16-bbtree-store.md</code>), and what a file map keeps after each
+leaf (<code>design/15-index-file.md</code>). The leaves’ by default, at least
+1024; a store’s a power of two. Maps don’t read it.</p>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/nightly/reference/items/traits.html#dyn-compatibility">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety".</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../trait.impl/bbtree/node_config/trait.NodeConfig.js" async></script></section></div></main></body></html>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["NavigationHistoryState"]};
+window.SIDEBAR_ITEMS = {"struct":["NavigationHistoryState"]};

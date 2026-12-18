@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CreateUntitledWorkspace","DeleteUntitledWorkspace","EnterWorkspace","WorkspacesRouter"]};
+window.SIDEBAR_ITEMS = {"mod":["CreateUntitledWorkSpace","DeleteUntitledWorkSpace","EnterWorkSpace","WorkSpacesRouter"]};

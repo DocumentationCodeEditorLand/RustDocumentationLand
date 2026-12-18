@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Node","Tree","Triple","Vendored","main"],"mod":["Template"]};

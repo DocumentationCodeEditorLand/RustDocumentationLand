@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Header","Render","Run","Scope","Tree","Verb","Verify"]};
+window.SIDEBAR_ITEMS = {"mod":["Header","Policy","Render","Run","Scope","Tree","Verb","Verify"]};

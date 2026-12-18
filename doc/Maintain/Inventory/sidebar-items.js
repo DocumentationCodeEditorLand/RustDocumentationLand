@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Fork","Manifests","Row"]};
+window.SIDEBAR_ITEMS = {"mod":["Fork","Manifest","Row"]};

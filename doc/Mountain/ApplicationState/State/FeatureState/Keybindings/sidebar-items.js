@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["KeybindingState"]};
+window.SIDEBAR_ITEMS = {"struct":["KeybindingEntry","KeybindingState"]};

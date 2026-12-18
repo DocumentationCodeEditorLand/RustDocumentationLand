@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Capture","Drained"],"struct":["Entry","Null","Ring","Span","Watch"],"trait":["Capture"]};

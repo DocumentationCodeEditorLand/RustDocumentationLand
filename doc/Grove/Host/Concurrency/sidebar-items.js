@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["MAX_CONCURRENT_ACTIVATIONS"]};
+window.SIDEBAR_ITEMS = {"constant":["MaxConcurrentActivations"]};

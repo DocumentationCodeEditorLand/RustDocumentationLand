@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Run"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

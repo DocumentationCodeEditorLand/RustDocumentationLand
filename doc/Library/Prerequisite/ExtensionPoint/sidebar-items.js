@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","Json"],"struct":["Found"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn","JSON"],"struct":["Found"]};

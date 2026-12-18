@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","arg_bool","arg_bool_true","arg_f64","arg_i64","arg_str","arg_string","arg_string_or","arg_u64","arg_u64_or","arg_val","req_str","req_string"]};
+window.SIDEBAR_ITEMS = {"fn":["ArgBool","ArgBoolTrue","ArgF64","ArgI64","ArgStr","ArgString","ArgStringOr","ArgU64","ArgU64Or","ArgVal","Fn","ReqStr","ReqString"]};

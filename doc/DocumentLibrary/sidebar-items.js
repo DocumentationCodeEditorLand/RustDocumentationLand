@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Binary"]};
+window.SIDEBAR_ITEMS = {"mod":["Assembly","Binary"]};

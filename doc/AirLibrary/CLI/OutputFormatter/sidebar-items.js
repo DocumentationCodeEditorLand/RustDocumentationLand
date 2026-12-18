@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["HELP_CONFIG","HELP_DEBUG","HELP_LOGS","HELP_MAIN","HELP_METRICS","HELP_RESTART","HELP_STATUS"],"struct":["OutputFormatter"]};
+window.SIDEBAR_ITEMS = {"constant":["HelpConfig","HelpDebug","HelpLogs","HelpMain","HelpMetrics","HelpRestart","HelpStatus"],"struct":["OutputFormatter"]};

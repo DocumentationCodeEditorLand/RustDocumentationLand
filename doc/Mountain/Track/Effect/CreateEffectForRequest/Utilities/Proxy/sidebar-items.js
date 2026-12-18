@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["proxy_cocoon"]};
+window.SIDEBAR_ITEMS = {"fn":["ProxyCocoon"]};

@@ -1,23 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/ApplicationState/DTO/RPCRangeDTO.rs`."><title>RPCRangeDTO.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/ApplicationState/DTO/</div>RPCRangeDTO.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # RPCRangeDTO
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Configuration/Source/ApplicationState/DTO/RPCRangeDTO.rs`."><title>RPCRangeDTO.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/ApplicationState/DTO/</div>RPCRangeDTO.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Mountain::ApplicationState::DTO::RPCRangeDTO
 <a href=#2 id=2 data-nosnippet>2</a>//!
-<a href=#3 id=3 data-nosnippet>3</a>//! # RESPONSIBILITY
-<a href=#4 id=4 data-nosnippet>4</a>//! - Data transfer object for line/column-based text ranges
-<a href=#5 id=5 data-nosnippet>5</a>//! - Serializable format for gRPC/IPC transmission
-<a href=#6 id=6 data-nosnippet>6</a>//! - Used by Mountain to represent document edit ranges
-<a href=#7 id=7 data-nosnippet>7</a>//!
-<a href=#8 id=8 data-nosnippet>8</a>//! # FIELDS
-<a href=#9 id=9 data-nosnippet>9</a>//! - StartLineNumber: Start line (0-based)
-<a href=#10 id=10 data-nosnippet>10</a>//! - StartColumn: Start column (0-based)
-<a href=#11 id=11 data-nosnippet>11</a>//! - EndLineNumber: End line (0-based)
-<a href=#12 id=12 data-nosnippet>12</a>//! - EndColumn: End column (0-based)
+<a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Line/column-based range DTO (camelCase: `StartLineNumber`, `StartColumn`,
+<a href=#6 id=6 data-nosnippet>6</a>//! `EndLineNumber`, `EndColumn`) with `New` validation, `IsEmpty`, `Position`
+<a href=#7 id=7 data-nosnippet>7</a>//! and `LineRange` constructors.
+<a href=#8 id=8 data-nosnippet>8</a>//!
+<a href=#9 id=9 data-nosnippet>9</a>//! ## What it refuses
+<a href=#10 id=10 data-nosnippet>10</a>//!
+<a href=#11 id=11 data-nosnippet>11</a>//! - Lines or columns over 1,000,000, start line after end line, or start
+<a href=#12 id=12 data-nosnippet>12</a>//!   column after end column on one line: error strings.
 <a href=#13 id=13 data-nosnippet>13</a>
 <a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">use </span>serde::Deserialize;
 <a href=#15 id=15 data-nosnippet>15</a>
 <a href=#16 id=16 data-nosnippet>16</a><span class="doccomment">/// Maximum line number to prevent invalid ranges
-<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">const </span>MAX_LINE_NUMBER:usize = <span class="number">1_000_000</span>;
+<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">const </span>MaxLineNumber:usize = <span class="number">1_000_000</span>;
 <a href=#18 id=18 data-nosnippet>18</a>
 <a href=#19 id=19 data-nosnippet>19</a><span class="doccomment">/// Maximum column number to prevent invalid ranges
-<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">const </span>MAX_COLUMN_NUMBER:usize = <span class="number">1_000_000</span>;
+<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">const </span>MaxColumnNumber:usize = <span class="number">1_000_000</span>;
 <a href=#21 id=21 data-nosnippet>21</a>
 <a href=#22 id=22 data-nosnippet>22</a><span class="doccomment">/// a line and column-based range in a text document.
 <a href=#23 id=23 data-nosnippet>23</a>/// Compatible with VS Code LSP position/range definitions.
@@ -56,70 +56,69 @@
 <a href=#56 id=56 data-nosnippet>56</a>		EndColumn:usize,
 <a href=#57 id=57 data-nosnippet>57</a>	) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
 <a href=#58 id=58 data-nosnippet>58</a>		<span class="comment">// Validate line numbers
-<a href=#59 id=59 data-nosnippet>59</a>		</span><span class="kw">if </span>StartLineNumber &gt; MAX_LINE_NUMBER || EndLineNumber &gt; MAX_LINE_NUMBER
-<a href=#60 id=60 data-nosnippet>60</a>		{
-<a href=#61 id=61 data-nosnippet>61</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
-<a href=#62 id=62 data-nosnippet>62</a>				<span class="string">"Line numbers exceed maximum of {}"</span>,
-<a href=#63 id=63 data-nosnippet>63</a>				MAX_LINE_NUMBER
-<a href=#64 id=64 data-nosnippet>64</a>			));
-<a href=#65 id=65 data-nosnippet>65</a>		}
-<a href=#66 id=66 data-nosnippet>66</a>
-<a href=#67 id=67 data-nosnippet>67</a>		<span class="comment">// Validate column numbers
-<a href=#68 id=68 data-nosnippet>68</a>		</span><span class="kw">if </span>StartColumn &gt; MAX_COLUMN_NUMBER || EndColumn &gt; MAX_COLUMN_NUMBER {
-<a href=#69 id=69 data-nosnippet>69</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
-<a href=#70 id=70 data-nosnippet>70</a>				<span class="string">"Column numbers exceed maximum of {}"</span>,
-<a href=#71 id=71 data-nosnippet>71</a>				MAX_COLUMN_NUMBER
-<a href=#72 id=72 data-nosnippet>72</a>			));
-<a href=#73 id=73 data-nosnippet>73</a>		}
-<a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a>		<span class="comment">// Validate position consistency
-<a href=#76 id=76 data-nosnippet>76</a>		</span><span class="kw">if </span>StartLineNumber &gt; EndLineNumber {
-<a href=#77 id=77 data-nosnippet>77</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"Start line number cannot be greater than end line \
-<a href=#78 id=78 data-nosnippet>78</a>			            number"
-<a href=#79 id=79 data-nosnippet>79</a>				</span>.to_string());
-<a href=#80 id=80 data-nosnippet>80</a>		}
-<a href=#81 id=81 data-nosnippet>81</a>
-<a href=#82 id=82 data-nosnippet>82</a>		<span class="comment">// Validate column consistency within same line
-<a href=#83 id=83 data-nosnippet>83</a>		</span><span class="kw">if </span>StartLineNumber == EndLineNumber &amp;&amp; StartColumn &gt; EndColumn {
-<a href=#84 id=84 data-nosnippet>84</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"Start column cannot be greater than end column on \
-<a href=#85 id=85 data-nosnippet>85</a>			            the same line"
-<a href=#86 id=86 data-nosnippet>86</a>				</span>.to_string());
-<a href=#87 id=87 data-nosnippet>87</a>		}
-<a href=#88 id=88 data-nosnippet>88</a>
-<a href=#89 id=89 data-nosnippet>89</a>		<span class="prelude-val">Ok</span>(<span class="self">Self </span>{ StartLineNumber, StartColumn, EndLineNumber, EndColumn })
-<a href=#90 id=90 data-nosnippet>90</a>	}
-<a href=#91 id=91 data-nosnippet>91</a>
-<a href=#92 id=92 data-nosnippet>92</a>	<span class="doccomment">/// Checks if this is an empty range (start equals end).
-<a href=#93 id=93 data-nosnippet>93</a>	</span><span class="kw">pub fn </span>IsEmpty(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
-<a href=#94 id=94 data-nosnippet>94</a>		<span class="self">self</span>.StartLineNumber == <span class="self">self</span>.EndLineNumber
-<a href=#95 id=95 data-nosnippet>95</a>			&amp;&amp; <span class="self">self</span>.StartColumn == <span class="self">self</span>.EndColumn
-<a href=#96 id=96 data-nosnippet>96</a>	}
-<a href=#97 id=97 data-nosnippet>97</a>
-<a href=#98 id=98 data-nosnippet>98</a>	<span class="doccomment">/// Creates a range for inserting/replacing text at a specific position.
-<a href=#99 id=99 data-nosnippet>99</a>	/// # Arguments
-<a href=#100 id=100 data-nosnippet>100</a>	/// * `LineNumber` - Line number (0-based)
-<a href=#101 id=101 data-nosnippet>101</a>	/// * `Column` - Column number (0-based)
-<a href=#102 id=102 data-nosnippet>102</a>	/// # Returns
-<a href=#103 id=103 data-nosnippet>103</a>	/// New RPCRangeDTO for position-based operations
-<a href=#104 id=104 data-nosnippet>104</a>	</span><span class="kw">pub fn </span>Position(LineNumber:usize, Column:usize) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
-<a href=#105 id=105 data-nosnippet>105</a>		<span class="self">Self</span>::New(LineNumber, Column, LineNumber, Column)
-<a href=#106 id=106 data-nosnippet>106</a>	}
-<a href=#107 id=107 data-nosnippet>107</a>
-<a href=#108 id=108 data-nosnippet>108</a>	<span class="doccomment">/// Creates a range for a single line.
-<a href=#109 id=109 data-nosnippet>109</a>	/// # Arguments
-<a href=#110 id=110 data-nosnippet>110</a>	/// * `LineNumber` - Line number (0-based)
-<a href=#111 id=111 data-nosnippet>111</a>	/// * `StartColumn` - Start column
-<a href=#112 id=112 data-nosnippet>112</a>	/// * `EndColumn` - End column
-<a href=#113 id=113 data-nosnippet>113</a>	/// # Returns
-<a href=#114 id=114 data-nosnippet>114</a>	/// New RPCRangeDTO for single-line range
-<a href=#115 id=115 data-nosnippet>115</a>	</span><span class="kw">pub fn </span>LineRange(
-<a href=#116 id=116 data-nosnippet>116</a>		LineNumber:usize,
-<a href=#117 id=117 data-nosnippet>117</a>
-<a href=#118 id=118 data-nosnippet>118</a>		StartColumn:usize,
-<a href=#119 id=119 data-nosnippet>119</a>
-<a href=#120 id=120 data-nosnippet>120</a>		EndColumn:usize,
-<a href=#121 id=121 data-nosnippet>121</a>	) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
-<a href=#122 id=122 data-nosnippet>122</a>		<span class="self">Self</span>::New(LineNumber, StartColumn, LineNumber, EndColumn)
-<a href=#123 id=123 data-nosnippet>123</a>	}
-<a href=#124 id=124 data-nosnippet>124</a>}
+<a href=#59 id=59 data-nosnippet>59</a>		</span><span class="kw">if </span>StartLineNumber &gt; MaxLineNumber || EndLineNumber &gt; MaxLineNumber {
+<a href=#60 id=60 data-nosnippet>60</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
+<a href=#61 id=61 data-nosnippet>61</a>				<span class="string">"Line numbers exceed maximum of {}"</span>,
+<a href=#62 id=62 data-nosnippet>62</a>				MaxLineNumber
+<a href=#63 id=63 data-nosnippet>63</a>			));
+<a href=#64 id=64 data-nosnippet>64</a>		}
+<a href=#65 id=65 data-nosnippet>65</a>
+<a href=#66 id=66 data-nosnippet>66</a>		<span class="comment">// Validate column numbers
+<a href=#67 id=67 data-nosnippet>67</a>		</span><span class="kw">if </span>StartColumn &gt; MaxColumnNumber || EndColumn &gt; MaxColumnNumber {
+<a href=#68 id=68 data-nosnippet>68</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
+<a href=#69 id=69 data-nosnippet>69</a>				<span class="string">"Column numbers exceed maximum of {}"</span>,
+<a href=#70 id=70 data-nosnippet>70</a>				MaxColumnNumber
+<a href=#71 id=71 data-nosnippet>71</a>			));
+<a href=#72 id=72 data-nosnippet>72</a>		}
+<a href=#73 id=73 data-nosnippet>73</a>
+<a href=#74 id=74 data-nosnippet>74</a>		<span class="comment">// Validate position consistency
+<a href=#75 id=75 data-nosnippet>75</a>		</span><span class="kw">if </span>StartLineNumber &gt; EndLineNumber {
+<a href=#76 id=76 data-nosnippet>76</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"Start line number cannot be greater than end line \
+<a href=#77 id=77 data-nosnippet>77</a>			            number"
+<a href=#78 id=78 data-nosnippet>78</a>				</span>.to_string());
+<a href=#79 id=79 data-nosnippet>79</a>		}
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a>		<span class="comment">// Validate column consistency within same line
+<a href=#82 id=82 data-nosnippet>82</a>		</span><span class="kw">if </span>StartLineNumber == EndLineNumber &amp;&amp; StartColumn &gt; EndColumn {
+<a href=#83 id=83 data-nosnippet>83</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="string">"Start column cannot be greater than end column on \
+<a href=#84 id=84 data-nosnippet>84</a>			            the same line"
+<a href=#85 id=85 data-nosnippet>85</a>				</span>.to_string());
+<a href=#86 id=86 data-nosnippet>86</a>		}
+<a href=#87 id=87 data-nosnippet>87</a>
+<a href=#88 id=88 data-nosnippet>88</a>		<span class="prelude-val">Ok</span>(<span class="self">Self </span>{ StartLineNumber, StartColumn, EndLineNumber, EndColumn })
+<a href=#89 id=89 data-nosnippet>89</a>	}
+<a href=#90 id=90 data-nosnippet>90</a>
+<a href=#91 id=91 data-nosnippet>91</a>	<span class="doccomment">/// Checks if this is an empty range (start equals end).
+<a href=#92 id=92 data-nosnippet>92</a>	</span><span class="kw">pub fn </span>IsEmpty(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#93 id=93 data-nosnippet>93</a>		<span class="self">self</span>.StartLineNumber == <span class="self">self</span>.EndLineNumber
+<a href=#94 id=94 data-nosnippet>94</a>			&amp;&amp; <span class="self">self</span>.StartColumn == <span class="self">self</span>.EndColumn
+<a href=#95 id=95 data-nosnippet>95</a>	}
+<a href=#96 id=96 data-nosnippet>96</a>
+<a href=#97 id=97 data-nosnippet>97</a>	<span class="doccomment">/// Creates a range for inserting/replacing text at a specific position.
+<a href=#98 id=98 data-nosnippet>98</a>	/// # Arguments
+<a href=#99 id=99 data-nosnippet>99</a>	/// * `LineNumber` - Line number (0-based)
+<a href=#100 id=100 data-nosnippet>100</a>	/// * `Column` - Column number (0-based)
+<a href=#101 id=101 data-nosnippet>101</a>	/// # Returns
+<a href=#102 id=102 data-nosnippet>102</a>	/// New RPCRangeDTO for position-based operations
+<a href=#103 id=103 data-nosnippet>103</a>	</span><span class="kw">pub fn </span>Position(LineNumber:usize, Column:usize) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
+<a href=#104 id=104 data-nosnippet>104</a>		<span class="self">Self</span>::New(LineNumber, Column, LineNumber, Column)
+<a href=#105 id=105 data-nosnippet>105</a>	}
+<a href=#106 id=106 data-nosnippet>106</a>
+<a href=#107 id=107 data-nosnippet>107</a>	<span class="doccomment">/// Creates a range for a single line.
+<a href=#108 id=108 data-nosnippet>108</a>	/// # Arguments
+<a href=#109 id=109 data-nosnippet>109</a>	/// * `LineNumber` - Line number (0-based)
+<a href=#110 id=110 data-nosnippet>110</a>	/// * `StartColumn` - Start column
+<a href=#111 id=111 data-nosnippet>111</a>	/// * `EndColumn` - End column
+<a href=#112 id=112 data-nosnippet>112</a>	/// # Returns
+<a href=#113 id=113 data-nosnippet>113</a>	/// New RPCRangeDTO for single-line range
+<a href=#114 id=114 data-nosnippet>114</a>	</span><span class="kw">pub fn </span>LineRange(
+<a href=#115 id=115 data-nosnippet>115</a>		LineNumber:usize,
+<a href=#116 id=116 data-nosnippet>116</a>
+<a href=#117 id=117 data-nosnippet>117</a>		StartColumn:usize,
+<a href=#118 id=118 data-nosnippet>118</a>
+<a href=#119 id=119 data-nosnippet>119</a>		EndColumn:usize,
+<a href=#120 id=120 data-nosnippet>120</a>	) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
+<a href=#121 id=121 data-nosnippet>121</a>		<span class="self">Self</span>::New(LineNumber, StartColumn, LineNumber, EndColumn)
+<a href=#122 id=122 data-nosnippet>122</a>	}
+<a href=#123 id=123 data-nosnippet>123</a>}
 </code></pre></div></section></main></body></html>

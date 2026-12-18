@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Word"],"fn":["Detail","Line","Nested","Refused","Text","Warn"],"mod":["Phase"]};
+window.SIDEBAR_ITEMS = {"fn":["Capture","Detail","Drained","Line","Warn"],"mod":["Phase"]};

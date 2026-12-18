@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CliHandler","CliParser","CommandTypes","DaemonClient","OutputFormat","OutputFormatter","ResponseTypes"]};
+window.SIDEBAR_ITEMS = {"mod":["CLIHandler","CLIParser","CommandTypes","DaemonClient","OutputFormat","OutputFormatter","ResponseTypes"]};

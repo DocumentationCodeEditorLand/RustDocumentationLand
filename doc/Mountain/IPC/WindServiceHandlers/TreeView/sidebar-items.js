@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["GetChildren"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

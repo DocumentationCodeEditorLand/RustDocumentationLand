@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Name","Question"],"type":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Name","Question"]};

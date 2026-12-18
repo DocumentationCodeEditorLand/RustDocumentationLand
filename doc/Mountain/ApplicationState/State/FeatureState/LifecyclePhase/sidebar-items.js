@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["LifecyclePhaseState"]};
+window.SIDEBAR_ITEMS = {"struct":["LifecyclePhaseState"],"type":["Phase"]};

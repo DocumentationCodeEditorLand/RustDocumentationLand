@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Fault"],"fn":["Fn"],"mod":["Rust","Summary","Template","TypeScript"]};

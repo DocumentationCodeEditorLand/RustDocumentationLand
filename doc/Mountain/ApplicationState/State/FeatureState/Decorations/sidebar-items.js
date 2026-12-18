@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["DecorationsState"]};
+window.SIDEBAR_ITEMS = {"struct":["DecorationData","DecorationsState"]};

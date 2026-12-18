@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["AllowedSchemes","MaxUriBytes"],"fn":["Fn","Policy"]};
+window.SIDEBAR_ITEMS = {"constant":["AllowedSchemes","MaxURIBytes"],"fn":["Fn","Policy"]};

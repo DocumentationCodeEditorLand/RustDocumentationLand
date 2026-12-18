@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["gRPCTransportError"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"enum":["GRPCTransportError"],"struct":["Struct"]};

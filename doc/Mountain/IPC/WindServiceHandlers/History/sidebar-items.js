@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["HistoryRouter"]};
+window.SIDEBAR_ITEMS = {};

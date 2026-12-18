@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Default","Features"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Default","Feature"],"struct":["Struct"]};

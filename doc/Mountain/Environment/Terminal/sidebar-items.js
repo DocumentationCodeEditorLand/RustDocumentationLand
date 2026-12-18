@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ShellIntegration"]};
+window.SIDEBAR_ITEMS = {"fn":["Compute"],"struct":["Injection"]};

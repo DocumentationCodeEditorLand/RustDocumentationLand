@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["RedirectTarget","SwallowAction"],"fn":["decide","redirect_target","should_passthrough","should_swallow"]};
+window.SIDEBAR_ITEMS = {"enum":["RedirectTarget","SwallowAction"],"fn":["GetRedirectTarget","ShouldPassthrough","ShouldSwallow","decide"]};

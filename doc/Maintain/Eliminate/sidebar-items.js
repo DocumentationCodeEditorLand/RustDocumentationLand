@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Error","Fallback","Log","Options","Process","Result","Run","Stats","Transform"]};
+window.SIDEBAR_ITEMS = {"mod":["Error","Fallback","Format","Options","Process","Result","Run","Stats","Transform"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["AirCompat"],"type":["Result","VineError"]};
+window.SIDEBAR_ITEMS = {"struct":["AirCompat"],"type":["Result"]};

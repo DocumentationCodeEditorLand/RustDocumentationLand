@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Binary","Build","CLI","Environment","Feature","Load","Output","Parse","Profile","Templates","Workbench"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"mod":["Binary","Build","CLI","Environment","Feature","Load","Output","Parse","Profile","Template","Workbench"],"struct":["Struct"]};

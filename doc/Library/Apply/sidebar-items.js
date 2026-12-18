@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Configured","Fn"],"struct":["Refusal","Report"]};
+window.SIDEBAR_ITEMS = {"fn":["Configured","Defines","Fn","Fold"],"struct":["Policy","Refusal","Report"]};

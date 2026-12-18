@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Has","Limit","Output","Run","Stream","Version"]};
+window.SIDEBAR_ITEMS = {"mod":["Has","Limit","Output","Pipe","Run","Stream","Version"]};

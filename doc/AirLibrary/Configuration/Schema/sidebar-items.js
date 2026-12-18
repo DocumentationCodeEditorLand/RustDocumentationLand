@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["generate_schema"]};
+window.SIDEBAR_ITEMS = {"fn":["GenerateSchema"]};

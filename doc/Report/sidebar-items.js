@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Word"],"fn":["Clean","Error_Line","Join","Nested","Refused","Single_Line","Text"],"mod":["Message"]};

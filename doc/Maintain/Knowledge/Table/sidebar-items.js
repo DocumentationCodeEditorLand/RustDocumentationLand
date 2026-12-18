@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Metadata","MetadataKey","Obligation","Operation","Receipt","Route","Source"]};

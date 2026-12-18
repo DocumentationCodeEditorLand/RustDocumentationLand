@@ -1,80 +1,14 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Metrics Collection and Export Module"><title>AirLibrary::Metrics - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Metrics</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Metrics</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#metrics-collection-and-export-module" title="Metrics Collection and Export Module">Metrics Collection and Export Module</a><ul><li><a href="#responsibilities" title="Responsibilities">Responsibilities</a></li><li><a href="#integration-with-mountain" title="Integration with Mountain">Integration with Mountain</a></li><li><a href="#vscode-telemetry-references" title="VSCode Telemetry References">VSCode Telemetry References</a></li><li><a href="#thread-safety" title="Thread Safety">Thread Safety</a></li></ul></li><li><a href="#future-enhancements" title="FUTURE Enhancements">FUTURE Enhancements</a><ul><li><a href="#sensitive-data-handling" title="Sensitive Data Handling">Sensitive Data Handling</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Metrics</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Metrics.rs.html#1-91">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="metrics-collection-and-export-module"><a class="doc-anchor" href="#metrics-collection-and-export-module">§</a>Metrics Collection and Export Module</h2>
-<p>Provides Prometheus-compatible metrics collection and export for the Air
-daemon. Includes request latency histograms, resource usage metrics, error
-rate tracking, thread-safe metric updates with overflow protection, and
-aggregation validation.</p>
-<h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>Responsibilities</h3><h4 id="request-metrics"><a class="doc-anchor" href="#request-metrics">§</a>Request Metrics</h4>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Air::Metrics: metrics collection and export"><title>AirLibrary::Metrics - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Metrics</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Metrics</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#airmetrics-metrics-collection-and-export" title="Air::Metrics: metrics collection and export">Air::Metrics: metrics collection and export</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Metrics</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Metrics.rs.html#1-28">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="airmetrics-metrics-collection-and-export"><a class="doc-anchor" href="#airmetrics-metrics-collection-and-export">§</a>Air::Metrics: metrics collection and export</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Prometheus-compatible metrics for the Air daemon: request counts and
+latency histograms, error rates, resource usage and service-specific
+counters, with thread-safe updates and aggregation validation; it declares
+<code>AggregationValidator</code>, <code>GetMetrics</code>, <code>MetricGuard</code>, <code>MetricsCollector</code>
+and <code>MetricsData</code>.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li>Total request count tracking with counter overflow protection</li>
-<li>Success/failure rate calculation</li>
-<li>Latency histogram with bucket aggregation</li>
-<li>Request throughput measurement</li>
+<li>Sensitive data in metrics: no request payloads, auth tokens, PII or
+individual IP addresses are exported.
+Schema index: this file declares its children and holds no definition of its
+own.</li>
 </ul>
-<h4 id="error-metrics"><a class="doc-anchor" href="#error-metrics">§</a>Error Metrics</h4>
-<ul>
-<li>Total error count with classification</li>
-<li>Error rate calculation by type</li>
-<li>Error aggregation and validation</li>
-<li>Error threshold alerting</li>
-</ul>
-<h4 id="resource-metrics"><a class="doc-anchor" href="#resource-metrics">§</a>Resource Metrics</h4>
-<ul>
-<li>Memory usage monitoring with allocation tracking</li>
-<li>CPU utilization percentage</li>
-<li>Active connection count</li>
-<li>Thread activity monitoring</li>
-<li>Resource pool utilization</li>
-</ul>
-<h4 id="service-specific-metrics"><a class="doc-anchor" href="#service-specific-metrics">§</a>Service-Specific Metrics</h4>
-<ul>
-<li>Authentication success/failure tracking</li>
-<li>Download completion rates</li>
-<li>Indexing operation metrics</li>
-<li>Update deployment statistics</li>
-</ul>
-<h3 id="integration-with-mountain"><a class="doc-anchor" href="#integration-with-mountain">§</a>Integration with Mountain</h3>
-<p>Metrics flow directly to Mountain’s telemetry UI:</p>
-<ul>
-<li>Prometheus exposition format endpoint</li>
-<li>Real-time metric streaming</li>
-<li>Historical data retention</li>
-<li>Custom dashboards and alerting</li>
-</ul>
-<h3 id="vscode-telemetry-references"><a class="doc-anchor" href="#vscode-telemetry-references">§</a>VSCode Telemetry References</h3>
-<p>Similar telemetry patterns used in VSCode for:</p>
-<ul>
-<li>Performance monitoring and profiling</li>
-<li>Usage statistics and feature adoption</li>
-<li>Error tracking and crash reporting</li>
-<li>Extension marketplace analytics</li>
-</ul>
-<p>Reference:
-vs/workbench/services/telemetry</p>
-<h3 id="thread-safety"><a class="doc-anchor" href="#thread-safety">§</a>Thread Safety</h3>
-<p>All metric updates are thread-safe using:</p>
-<ul>
-<li>Arc for shared ownership across threads</li>
-<li>Atomic operations where possible</li>
-<li>Mutex locks for complex aggregations</li>
-<li>Lock-free counters for high-frequency updates</li>
-</ul>
-<h2 id="future-enhancements"><a class="doc-anchor" href="#future-enhancements">§</a>FUTURE Enhancements</h2>
-<ul>
-<li>[DISTRIBUTED TRACING] Integrate with OpenTelemetry for distributed tracing
-metrics</li>
-<li>[CUSTOM METRICS] Add custom metric types for business KPIs</li>
-<li><code>ALERTING</code>: Implement metric-based alerting thresholds</li>
-<li><code>AGGREGATION</code>: Add time-windowed aggregations (1m, 5m, 15m)</li>
-<li><code>EXPORT</code>: Add support for external monitoring systems (Datadog, New Relic)</li>
-</ul>
-<h3 id="sensitive-data-handling"><a class="doc-anchor" href="#sensitive-data-handling">§</a>Sensitive Data Handling</h3>
-<p>Metrics aggregation ensures sensitive data is excluded:</p>
-<ul>
-<li>No request payloads in metrics</li>
-<li>No authentication tokens in labels</li>
-<li>No user-identifiable information in error classifications</li>
-<li>IP addresses and PII are aggregated, not logged individually</li>
-</ul>
-<p>Schema index: this file declares its children and holds no definition of its
-own.</p>
 </div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="AggregationValidator/index.html" title="mod AirLibrary::Metrics::AggregationValidator">Aggregation<wbr>Validator</a></dt><dd>Metrics::AggregationValidator: whether a sample may be aggregated</dd><dt><a class="mod" href="GetMetrics/index.html" title="mod AirLibrary::Metrics::GetMetrics">GetMetrics</a></dt><dd>Metrics::GetMetrics: the global collector handle</dd><dt><a class="mod" href="MetricGuard/index.html" title="mod AirLibrary::Metrics::MetricGuard">Metric<wbr>Guard</a></dt><dd>Metrics::MetricGuard: a counter that cannot overflow</dd><dt><a class="mod" href="MetricsCollector/index.html" title="mod AirLibrary::Metrics::MetricsCollector">Metrics<wbr>Collector</a></dt><dd>Metrics::MetricsCollector: the process’s counters</dd><dt><a class="mod" href="MetricsData/index.html" title="mod AirLibrary::Metrics::MetricsData">Metrics<wbr>Data</a></dt><dd>Metrics::MetricsData: one structured metrics snapshot</dd><dt><a class="mod" href="MinMaxUpdate/index.html" title="mod AirLibrary::Metrics::MinMaxUpdate">MinMax<wbr>Update</a></dt><dd>Metrics::MinMaxUpdate: update a min/max pair</dd></dl></section></div></main></body></html>

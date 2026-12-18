@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["LabelRouter"]};
+window.SIDEBAR_ITEMS = {};

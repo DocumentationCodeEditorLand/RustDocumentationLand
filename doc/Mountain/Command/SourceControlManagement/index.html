@@ -1,74 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Sourcecontrolmanagement module."><title>Mountain::Command::SourceControlManagement - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module SourceControlManagement</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Source<wbr>Control<wbr>Management</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#sourcecontrolmanagement-tauri-command-surface" title="SourceControlManagement (Tauri command surface)">SourceControlManagement (Tauri command surface)</a><ul><li><a href="#planned-work" title="Planned Work">Planned Work</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Command</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Command</a></div><h1>Module <span>Source<wbr>Control<wbr>Management</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/Command/SourceControlManagement.rs.html#1-64">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Sourcecontrolmanagement module.</p>
-<h2 id="sourcecontrolmanagement-tauri-command-surface"><a class="doc-anchor" href="#sourcecontrolmanagement-tauri-command-surface">§</a>SourceControlManagement (Tauri command surface)</h2>
-<p>Bridges SCM-viewlet UI requests from Sky to the
-<code>SourceControlManagementProvider</code> registry. Seven wire-bound
-commands, each in its own file (file name = Tauri command
-identifier per the Naming-Convention exception):</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Sourcecontrolmanagement module."><title>Mountain::Command::SourceControlManagement - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module SourceControlManagement</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Source<wbr>Control<wbr>Management</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#mountaincommandsourcecontrolmanagement-tauri-scm-commands" title="Mountain::Command::SourceControlManagement: Tauri SCM commands">Mountain::Command::SourceControlManagement: Tauri SCM commands</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Command</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Command</a></div><h1>Module <span>Source<wbr>Control<wbr>Management</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/Command/SourceControlManagement.rs.html#1-41">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Sourcecontrolmanagement module.</p>
+<h2 id="mountaincommandsourcecontrolmanagement-tauri-scm-commands"><a class="doc-anchor" href="#mountaincommandsourcecontrolmanagement-tauri-scm-commands">§</a>Mountain::Command::SourceControlManagement: Tauri SCM commands</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Bridges SCM-viewlet requests from Sky to the SCM provider registry via eight
+wire-bound commands: <code>CheckoutSCMBranch</code>, <code>ExecuteSCMCommand</code>,
+<code>GetAllSourceControlManagementState</code>, <code>GetSCMBranches</code>,
+<code>GetSCMCommitHistory</code>, <code>GetSCMResourceChanges</code>, <code>RepositoryCwd</code> and
+<code>StageSCMResource</code>; subprocess commands resolve their working directory
+through <code>RepositoryCwd</code> and surface git’s stderr verbatim on non-zero exit.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><code>GetAllSourceControlManagementState</code> - full snapshot of every provider,
-group, and resource.</li>
-<li><code>GetSCMResourceChanges</code> - per-provider resource list.</li>
-<li><code>ExecuteSCMCommand</code> - commit / push / pull / fetch via <code>git</code> subprocess
-(shared <code>Git::Shared::RunGit</code> runner).</li>
-<li><code>GetSCMBranches</code> - branch picker data from <code>git branch -a</code>.</li>
-<li><code>CheckoutSCMBranch</code> - working-tree switch via <code>git checkout</code>.</li>
-<li><code>GetSCMCommitHistory</code> - Timeline-panel commit log via <code>git log</code>.</li>
-<li><code>StageSCMResource</code> - <code>git add</code> / <code>git restore --staged</code>.</li>
+<li>Nothing at this level: it is a declaration file; the children own each
+command.
+Schema index: this file declares its children and holds no definition of its
+own.</li>
 </ul>
-<p>All subprocess commands resolve their working directory through
-<code>RepositoryCwd</code> (first workspace folder) and surface git’s stderr
-verbatim on non-zero exit.</p>
-<p>Errors propagate as <code>Result&lt;Value, String&gt;</code> for direct frontend
-display.</p>
-<p>VS Code reference:
-<code>vs/workbench/contrib/scm/common/scm.ts</code>,
-<code>vs/workbench/contrib/scm/browser/scmView.ts</code>,
-<code>vs/workbench/services/scm/common/scmService.ts</code>.</p>
-<h3 id="planned-work"><a class="doc-anchor" href="#planned-work">§</a>Planned Work</h3>
-<ul>
-<li>Multi-root: pick the repository from the provider’s rootUri instead of the
-first workspace folder</li>
-<li>Progress reporting and cancellation for long push/pull operations</li>
-<li>Stash / merge / rebase operations</li>
-<li>Diff viewing and resource decoration</li>
-<li>SCM input-box interactions</li>
-</ul>
-<p>Schema index: this file declares its children and holds no definition of its
-own.</p>
-</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="CheckoutSCMBranch/index.html" title="mod Mountain::Command::SourceControlManagement::CheckoutSCMBranch">CheckoutSCM<wbr>Branch</a></dt><dd>Checkoutscmbranch module.
-Tauri command - switch the working tree to a different branch via
-<code>git checkout</code>. Git itself guards uncommitted changes (refuses the
-switch and reports which files conflict); that stderr is surfaced
-verbatim so the UI can show it. Stash-and-switch prompts and
-create-if-missing (<code>-b</code>) remain future work in the module doc.</dd><dt><a class="mod" href="ExecuteSCMCommand/index.html" title="mod Mountain::Command::SourceControlManagement::ExecuteSCMCommand">ExecuteSCM<wbr>Command</a></dt><dd>Executescmcommand module.
-Tauri command - dispatch SCM operations (commit / push / pull /
-fetch) as real <code>git</code> subprocess invocations against the first
-workspace folder, via the shared <code>Git::Shared::RunGit</code> runner (PID
-registry + 30s timeout). A non-zero exit surfaces stderr as the
-error so the SCM viewlet shows git’s own message instead of a
-mocked success.</dd><dt><a class="mod" href="GetAllSourceControlManagementState/index.html" title="mod Mountain::Command::SourceControlManagement::GetAllSourceControlManagementState">GetAll<wbr>Source<wbr>Control<wbr>Management<wbr>State</a></dt><dd>Getallsourcecontrolmanagementstate module.
-Tauri command - full snapshot of every registered SCM provider,
-its resource groups, and the resources within those groups.
-Drives the SCM viewlet’s first paint.</dd><dt><a class="mod" href="GetSCMBranches/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMBranches">GetSCM<wbr>Branches</a></dt><dd>Getscmbranches module.
-Tauri command - list branches for the open repository. Drives the
-branch picker UI. Runs <code>git branch -a</code> with a tab-separated
-<code>--format</code> so local and remote branches come back with their
-current-branch marker and upstream tracking ref in one invocation.</dd><dt><a class="mod" href="GetSCMCommitHistory/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMCommitHistory">GetSCM<wbr>Commit<wbr>History</a></dt><dd>Getscmcommithistory module.
-Tauri command - paginated commit log for the SCM viewlet’s Timeline
-panel. <code>git log</code> with a tab-separated pretty format yields hash,
-author, ISO date, parent hashes, and subject in one pass; subjects
-containing tabs are preserved because the subject is the final field
-and the splitter caps at five pieces.</dd><dt><a class="mod" href="GetSCMResourceChanges/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMResourceChanges">GetSCM<wbr>Resource<wbr>Changes</a></dt><dd>Getscmresourcechanges module.
-Tauri command - list resources for a given SCM provider. The
-resources map is keyed by <code>(group_id, …)</code>; we flatten across
-groups and filter by <code>ProviderHandle == ProviderIdentifier</code>.</dd><dt><a class="mod" href="RepositoryCwd/index.html" title="mod Mountain::Command::SourceControlManagement::RepositoryCwd">Repository<wbr>Cwd</a></dt><dd>Repositorycwd module.
-Resolves the working directory for SCM <code>git</code> subprocess commands:
-the first workspace folder’s file-system path. SCM viewlet commands
-operate on “the open repository”; multi-root selection by provider
-rootUri is future work tracked in the parent module doc.</dd><dt><a class="mod" href="StageSCMResource/index.html" title="mod Mountain::Command::SourceControlManagement::StageSCMResource">StageSCM<wbr>Resource</a></dt><dd>Stagescmresource module.
-Tauri command - stage / unstage a single resource. <code>Staged:true</code>
-runs <code>git add -- &lt;path&gt;</code>; <code>Staged:false</code> runs
-<code>git restore --staged -- &lt;path&gt;</code>. The resource may arrive as a
-<code>file://</code> URI (the SCM viewlet’s serialised vscode.URI) or a raw
-file-system path; both resolve to the same argv. The <code>--</code> separator
-keeps a path that looks like a flag from being parsed as one.</dd></dl></section></div></main></body></html>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="CheckoutSCMBranch/index.html" title="mod Mountain::Command::SourceControlManagement::CheckoutSCMBranch">CheckoutSCM<wbr>Branch</a></dt><dd>Checkoutscmbranch module.</dd><dt><a class="mod" href="ExecuteSCMCommand/index.html" title="mod Mountain::Command::SourceControlManagement::ExecuteSCMCommand">ExecuteSCM<wbr>Command</a></dt><dd>Executescmcommand module.</dd><dt><a class="mod" href="GetAllSourceControlManagementState/index.html" title="mod Mountain::Command::SourceControlManagement::GetAllSourceControlManagementState">GetAll<wbr>Source<wbr>Control<wbr>Management<wbr>State</a></dt><dd>Getallsourcecontrolmanagementstate module.</dd><dt><a class="mod" href="GetSCMBranches/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMBranches">GetSCM<wbr>Branches</a></dt><dd>Getscmbranches module.</dd><dt><a class="mod" href="GetSCMCommitHistory/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMCommitHistory">GetSCM<wbr>Commit<wbr>History</a></dt><dd>Getscmcommithistory module.</dd><dt><a class="mod" href="GetSCMResourceChanges/index.html" title="mod Mountain::Command::SourceControlManagement::GetSCMResourceChanges">GetSCM<wbr>Resource<wbr>Changes</a></dt><dd>Getscmresourcechanges module.</dd><dt><a class="mod" href="RepositoryCwd/index.html" title="mod Mountain::Command::SourceControlManagement::RepositoryCwd">Repository<wbr>Cwd</a></dt><dd>Repositorycwd module.</dd><dt><a class="mod" href="StageSCMResource/index.html" title="mod Mountain::Command::SourceControlManagement::StageSCMResource">StageSCM<wbr>Resource</a></dt><dd>Stagescmresource module.</dd></dl></section></div></main></body></html>

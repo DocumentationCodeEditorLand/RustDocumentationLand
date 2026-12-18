@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["POLICY"],"fn":["Fn","Text"]};
+window.SIDEBAR_ITEMS = {"constant":["Embedded"],"fn":["Fn","Text"]};

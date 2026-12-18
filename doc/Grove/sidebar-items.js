@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["init"],"macro":[["dev_log",1],["otel_span",1]],"mod":["API","Binary","Common","DevLog","Host","Protocol","Services","Transport","WASM"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"fn":["init"],"macro":[["dev_log",1],["otel_span",1]],"mod":["API","Assembly","Binary","Common","DevLog","Host","Protocol","Services","Template","Transport","WASM"],"struct":["Struct"]};

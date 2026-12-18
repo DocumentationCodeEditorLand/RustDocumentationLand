@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"]};
+window.SIDEBAR_ITEMS = {"fn":["Block_Shadows","Closure_Shadows","Fn"]};

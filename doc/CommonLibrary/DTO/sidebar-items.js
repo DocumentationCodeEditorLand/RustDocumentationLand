@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["WorkspaceEdit"]};
+window.SIDEBAR_ITEMS = {"struct":["Struct"]};

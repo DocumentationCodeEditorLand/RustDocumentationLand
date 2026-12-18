@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["HasWorkSpaceArgument","Parse","ParseWorkSpaceFolders"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["TaskExecutionState"]};
+window.SIDEBAR_ITEMS = {"struct":["TaskExecutionState"]};

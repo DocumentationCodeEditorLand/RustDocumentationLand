@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Generate"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"struct":["Struct"]};

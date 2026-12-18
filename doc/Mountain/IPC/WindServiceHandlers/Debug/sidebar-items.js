@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Router"]};
+window.SIDEBAR_ITEMS = {};

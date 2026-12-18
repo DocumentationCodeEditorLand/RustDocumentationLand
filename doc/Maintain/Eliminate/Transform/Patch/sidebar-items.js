@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Apply","Range","Span"],"struct":["Struct"]};

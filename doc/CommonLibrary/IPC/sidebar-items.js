@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Channel","DTO","EstablishHostConnection","Notify","Provider","Proxy","Request","SkyEvent"]};
+window.SIDEBAR_ITEMS = {"mod":["Channel","ChannelStub","DTO","EstablishHostConnection","Notify","Provider","Proxy","Request","SkyEvent"]};

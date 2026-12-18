@@ -1,28 +1,28 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Source/ApplicationState/DTO/OutputChannelStateDTO.rs`."><title>OutputChannelStateDTO.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/ApplicationState/DTO/</div>OutputChannelStateDTO.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # OutputChannelStateDTO
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Mountain/Configuration/Source/ApplicationState/DTO/OutputChannelStateDTO.rs`."><title>OutputChannelStateDTO.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Mountain/ApplicationState/DTO/</div>OutputChannelStateDTO.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # Mountain::ApplicationState::DTO::OutputChannelStateDTO
 <a href=#2 id=2 data-nosnippet>2</a>//!
-<a href=#3 id=3 data-nosnippet>3</a>//! # RESPONSIBILITY
-<a href=#4 id=4 data-nosnippet>4</a>//! - Data transfer object for output channel state
-<a href=#5 id=5 data-nosnippet>5</a>//! - Serializable format for gRPC/IPC transmission
-<a href=#6 id=6 data-nosnippet>6</a>//! - Used by Mountain to track output channel lifecycle and content
-<a href=#7 id=7 data-nosnippet>7</a>//!
-<a href=#8 id=8 data-nosnippet>8</a>//! # FIELDS
-<a href=#9 id=9 data-nosnippet>9</a>//! - Name: Channel display name
-<a href=#10 id=10 data-nosnippet>10</a>//! - LanguageIdentifier: Language for syntax highlighting
-<a href=#11 id=11 data-nosnippet>11</a>//! - Buffer: Buffered output content
-<a href=#12 id=12 data-nosnippet>12</a>//! - IsVisible: Channel visibility status
+<a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
+<a href=#4 id=4 data-nosnippet>4</a>//!
+<a href=#5 id=5 data-nosnippet>5</a>//! Output channel state (camelCase: `Name`, `LanguageIdentifier`, `Buffer`,
+<a href=#6 id=6 data-nosnippet>6</a>//! `IsVisible`) with `Create` (name and language id ≤128 bytes), `Append` under
+<a href=#7 id=7 data-nosnippet>7</a>//! a 10 MB buffer cap, `Clear`, `GetBufferSize`, `GetFormattedBufferSize`,
+<a href=#8 id=8 data-nosnippet>8</a>//! `SetVisibility` and `FormatBytes`.
+<a href=#9 id=9 data-nosnippet>9</a>//!
+<a href=#10 id=10 data-nosnippet>10</a>//! ## What it refuses
+<a href=#11 id=11 data-nosnippet>11</a>//!
+<a href=#12 id=12 data-nosnippet>12</a>//! - Overlong name/language id or an append past 10 MB: error strings.
 <a href=#13 id=13 data-nosnippet>13</a>
 <a href=#14 id=14 data-nosnippet>14</a></span><span class="kw">use </span>serde::{Deserialize, Serialize};
 <a href=#15 id=15 data-nosnippet>15</a>
 <a href=#16 id=16 data-nosnippet>16</a><span class="doccomment">/// Maximum channel name length
-<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">const </span>MAX_CHANNEL_NAME_LENGTH:usize = <span class="number">128</span>;
+<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">const </span>MaxChannelNameLength:usize = <span class="number">128</span>;
 <a href=#18 id=18 data-nosnippet>18</a>
 <a href=#19 id=19 data-nosnippet>19</a><span class="doccomment">/// Maximum language identifier length
-<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">const </span>MAX_LANGUAGE_ID_LENGTH:usize = <span class="number">128</span>;
+<a href=#20 id=20 data-nosnippet>20</a></span><span class="kw">const </span>MaxLanguageIDLength:usize = <span class="number">128</span>;
 <a href=#21 id=21 data-nosnippet>21</a>
 <a href=#22 id=22 data-nosnippet>22</a><span class="doccomment">/// Maximum buffer size per channel (prevents memory exhaustion)
 <a href=#23 id=23 data-nosnippet>23</a>/// Set to 10MB to prevent unbounded memory growth from excessive output
 <a href=#24 id=24 data-nosnippet>24</a>/// accumulation.
-<a href=#25 id=25 data-nosnippet>25</a></span><span class="kw">const </span>MAX_BUFFER_SIZE:usize = <span class="number">10_000_000</span>;
+<a href=#25 id=25 data-nosnippet>25</a></span><span class="kw">const </span>MaxBufferSize:usize = <span class="number">10_000_000</span>;
 <a href=#26 id=26 data-nosnippet>26</a>
 <a href=#27 id=27 data-nosnippet>27</a><span class="doccomment">/// the complete state of a single output channel, including its
 <a href=#28 id=28 data-nosnippet>28</a>/// buffered content and visibility status.
@@ -58,21 +58,21 @@
 <a href=#58 id=58 data-nosnippet>58</a>		LanguageIdentifier:<span class="prelude-ty">Option</span>&lt;String&gt;,
 <a href=#59 id=59 data-nosnippet>59</a>	) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="self">Self</span>, String&gt; {
 <a href=#60 id=60 data-nosnippet>60</a>		<span class="comment">// Validate name length
-<a href=#61 id=61 data-nosnippet>61</a>		</span><span class="kw">if </span>Name.len() &gt; MAX_CHANNEL_NAME_LENGTH {
+<a href=#61 id=61 data-nosnippet>61</a>		</span><span class="kw">if </span>Name.len() &gt; MaxChannelNameLength {
 <a href=#62 id=62 data-nosnippet>62</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
 <a href=#63 id=63 data-nosnippet>63</a>				<span class="string">"Channel name exceeds maximum length of {} bytes"</span>,
-<a href=#64 id=64 data-nosnippet>64</a>				MAX_CHANNEL_NAME_LENGTH
+<a href=#64 id=64 data-nosnippet>64</a>				MaxChannelNameLength
 <a href=#65 id=65 data-nosnippet>65</a>			));
 <a href=#66 id=66 data-nosnippet>66</a>		}
 <a href=#67 id=67 data-nosnippet>67</a>
 <a href=#68 id=68 data-nosnippet>68</a>		<span class="comment">// Validate language identifier length
 <a href=#69 id=69 data-nosnippet>69</a>		</span><span class="kw">match </span><span class="kw-2">&amp;</span>LanguageIdentifier {
 <a href=#70 id=70 data-nosnippet>70</a>			<span class="prelude-val">Some</span>(LangID) =&gt; {
-<a href=#71 id=71 data-nosnippet>71</a>				<span class="kw">if </span>LangID.len() &gt; MAX_LANGUAGE_ID_LENGTH {
+<a href=#71 id=71 data-nosnippet>71</a>				<span class="kw">if </span>LangID.len() &gt; MaxLanguageIDLength {
 <a href=#72 id=72 data-nosnippet>72</a>					<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
 <a href=#73 id=73 data-nosnippet>73</a>						<span class="string">"Language identifier exceeds maximum length of {} \
 <a href=#74 id=74 data-nosnippet>74</a>						 bytes"</span>,
-<a href=#75 id=75 data-nosnippet>75</a>						MAX_LANGUAGE_ID_LENGTH
+<a href=#75 id=75 data-nosnippet>75</a>						MaxLanguageIDLength
 <a href=#76 id=76 data-nosnippet>76</a>					));
 <a href=#77 id=77 data-nosnippet>77</a>				}
 <a href=#78 id=78 data-nosnippet>78</a>			},
@@ -96,10 +96,10 @@
 <a href=#96 id=96 data-nosnippet>96</a>	</span><span class="kw">pub fn </span>Append(<span class="kw-2">&amp;mut </span><span class="self">self</span>, Content:<span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;(), String&gt; {
 <a href=#97 id=97 data-nosnippet>97</a>		<span class="kw">let </span>NewSize = <span class="self">self</span>.Buffer.len() + Content.len();
 <a href=#98 id=98 data-nosnippet>98</a>
-<a href=#99 id=99 data-nosnippet>99</a>		<span class="kw">if </span>NewSize &gt; MAX_BUFFER_SIZE {
+<a href=#99 id=99 data-nosnippet>99</a>		<span class="kw">if </span>NewSize &gt; MaxBufferSize {
 <a href=#100 id=100 data-nosnippet>100</a>			<span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
 <a href=#101 id=101 data-nosnippet>101</a>				<span class="string">"Buffer would exceed maximum size of {} bytes"</span>,
-<a href=#102 id=102 data-nosnippet>102</a>				MAX_BUFFER_SIZE
+<a href=#102 id=102 data-nosnippet>102</a>				MaxBufferSize
 <a href=#103 id=103 data-nosnippet>103</a>			));
 <a href=#104 id=104 data-nosnippet>104</a>		}
 <a href=#105 id=105 data-nosnippet>105</a>
@@ -129,7 +129,7 @@
 <a href=#129 id=129 data-nosnippet>129</a>
 <a href=#130 id=130 data-nosnippet>130</a><span class="doccomment">/// Formats a byte count into a human-readable string.
 <a href=#131 id=131 data-nosnippet>131</a></span><span class="kw">fn </span>FormatBytes(Bytes:usize) -&gt; String {
-<a href=#132 id=132 data-nosnippet>132</a>	<span class="kw">const </span>UNITS:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] = <span class="kw-2">&amp;</span>[<span class="string">"B"</span>, <span class="string">"KB"</span>, <span class="string">"MB"</span>, <span class="string">"GB"</span>];
+<a href=#132 id=132 data-nosnippet>132</a>	<span class="kw">const </span>Units:<span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>str] = <span class="kw-2">&amp;</span>[<span class="string">"B"</span>, <span class="string">"KB"</span>, <span class="string">"MB"</span>, <span class="string">"GB"</span>];
 <a href=#133 id=133 data-nosnippet>133</a>
 <a href=#134 id=134 data-nosnippet>134</a>	<span class="kw">if </span>Bytes == <span class="number">0 </span>{
 <a href=#135 id=135 data-nosnippet>135</a>		<span class="kw">return </span><span class="string">"0 B"</span>.to_string();
@@ -139,12 +139,12 @@
 <a href=#139 id=139 data-nosnippet>139</a>
 <a href=#140 id=140 data-nosnippet>140</a>	<span class="kw">let </span><span class="kw-2">mut </span>MutIndex = <span class="number">0usize</span>;
 <a href=#141 id=141 data-nosnippet>141</a>
-<a href=#142 id=142 data-nosnippet>142</a>	<span class="kw">while </span>Size &gt;= <span class="number">1024.0 </span>&amp;&amp; MutIndex &lt; UNITS.len() - <span class="number">1 </span>{
+<a href=#142 id=142 data-nosnippet>142</a>	<span class="kw">while </span>Size &gt;= <span class="number">1024.0 </span>&amp;&amp; MutIndex &lt; Units.len() - <span class="number">1 </span>{
 <a href=#143 id=143 data-nosnippet>143</a>		Size /= <span class="number">1024.0</span>;
 <a href=#144 id=144 data-nosnippet>144</a>
 <a href=#145 id=145 data-nosnippet>145</a>		MutIndex += <span class="number">1</span>;
 <a href=#146 id=146 data-nosnippet>146</a>	}
 <a href=#147 id=147 data-nosnippet>147</a>
-<a href=#148 id=148 data-nosnippet>148</a>	<span class="macro">format!</span>(<span class="string">"{:.2} {}"</span>, Size, UNITS[MutIndex])
+<a href=#148 id=148 data-nosnippet>148</a>	<span class="macro">format!</span>(<span class="string">"{:.2} {}"</span>, Size, Units[MutIndex])
 <a href=#149 id=149 data-nosnippet>149</a>}
 </code></pre></div></section></main></body></html>

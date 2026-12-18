@@ -1,86 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Configuration Hot-Reload System"><title>AirLibrary::Configuration::HotReload - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module HotReload</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module HotReload</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#configuration-hot-reload-system" title="Configuration Hot-Reload System">Configuration Hot-Reload System</a><ul><li><a href="#features" title="Features">Features</a></li><li><a href="#integration-with-configuration-system" title="Integration with Configuration System">Integration with Configuration System</a></li><li><a href="#connection-to-mountain-and-wind-services" title="Connection to Mountain and Wind Services">Connection to Mountain and Wind Services</a></li><li><a href="#signal-handling" title="Signal Handling">Signal Handling</a></li><li><a href="#notification-flow" title="Notification Flow">Notification Flow</a></li><li><a href="#error-recovery" title="Error Recovery">Error Recovery</a></li><li><a href="#performance-considerations" title="Performance Considerations">Performance Considerations</a></li><li><a href="#future-enhancements" title="Future Enhancements">Future Enhancements</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#traits" title="Traits">Traits</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In AirLibrary::<wbr>Configuration</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">AirLibrary</a>::<wbr><a href="../index.html">Configuration</a></div><h1>Module <span>HotReload</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/AirLibrary/Configuration/HotReload.rs.html#1-1710">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="configuration-hot-reload-system"><a class="doc-anchor" href="#configuration-hot-reload-system">§</a>Configuration Hot-Reload System</h2>
-<p>This module provides live configuration reloading capabilities with
-comprehensive error handling, validation, atomic updates, and rollback
-support for the Air daemon.</p>
-<h3 id="features"><a class="doc-anchor" href="#features">§</a>Features</h3>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Air::Configuration::HotReload: live configuration reload"><title>AirLibrary::Configuration::HotReload - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module HotReload</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module HotReload</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#airconfigurationhotreload-live-configuration-reload" title="Air::Configuration::HotReload: live configuration reload">Air::Configuration::HotReload: live configuration reload</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#structs">Module Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#traits" title="Traits">Traits</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In AirLibrary::<wbr>Configuration</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">AirLibrary</a>::<wbr><a href="../index.html">Configuration</a></div><h1>Module <span>HotReload</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/AirLibrary/Configuration/HotReload.rs.html#1-1617">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="airconfigurationhotreload-live-configuration-reload"><a class="doc-anchor" href="#airconfigurationhotreload-live-configuration-reload">§</a>Air::Configuration::HotReload: live configuration reload</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Watches the configuration file and handles <code>SIGHUP</code>/<code>SIGUSR1</code>/<code>SIGUSR2</code>
+to reload configuration with validation, atomic swap, automatic rollback
+on validation failure, change history, retry with backoff and subscriber
+notifications.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><strong>File System Monitoring</strong>: Real-time detection of configuration file
-changes</li>
-<li><strong>Signal Handling</strong>: SIGHUP support for manual configuration reload
-triggers</li>
-<li><strong>Atomic Swaps</strong>: Thread-safe configuration updates without service
-interruption</li>
-<li><strong>Automatic Rollback</strong>: Revert to previous configuration on validation
-failure</li>
-<li><strong>Change Tracking</strong>: Detailed audit trail of all configuration changes</li>
-<li><strong>Validation Pipeline</strong>: Multi-stage validation with custom validators</li>
-<li><strong>Retry Logic</strong>: Automatic retry with exponential backoff on transient
-failures</li>
-<li><strong>Notification System</strong>: Callback system for configuration change events</li>
-<li><strong>Graceful Degradation</strong>: System continues operating even if hot-reload
-fails</li>
+<li>Invalid configuration: rolled back to the last valid state; parse errors
+keep the current configuration; failed reloads degrade gracefully rather
+than stopping the daemon.</li>
 </ul>
-<h3 id="integration-with-configuration-system"><a class="doc-anchor" href="#integration-with-configuration-system">§</a>Integration with Configuration System</h3>
-<p>The hot-reload system works in tandem with the main configuration module:</p>
-<ul>
-<li>Uses same validation logic from Configuration module</li>
-<li>Shares configuration schema and structure</li>
-<li>Provides runtime updates without requiring service restart</li>
-<li>Scales horizontally across multiple Air instances</li>
-</ul>
-<h3 id="connection-to-mountain-and-wind-services"><a class="doc-anchor" href="#connection-to-mountain-and-wind-services">§</a>Connection to Mountain and Wind Services</h3>
-<p>Configuration changes detected by hot-reload are propagated to:</p>
-<ul>
-<li>Mountain: User settings synchronized in real-time</li>
-<li>Wind: All background services notified of configuration updates</li>
-<li>VSCode: Frontend receives configuration change events</li>
-</ul>
-<h3 id="signal-handling"><a class="doc-anchor" href="#signal-handling">§</a>Signal Handling</h3>
-<p>Supports the following Unix signals for manual control:</p>
-<ul>
-<li><code>SIGHUP</code>: Force configuration reload from disk</li>
-<li><code>SIGUSR1</code>: Hot-reload status information</li>
-<li><code>SIGUSR2</code>: Disable/enable hot-reload monitoring</li>
-</ul>
-<h3 id="notification-flow"><a class="doc-anchor" href="#notification-flow">§</a>Notification Flow</h3><div class="example-wrap"><pre class="language-text"><code>Config file changed → File watcher detected → Load &amp; Validate
-↓ ↓
-Atomic swap ←- Validation passed ←-- Migration applied
-↓
-Notify subscribers → Wind services update → Mountain sync
-↓
-Change history logged → Rollback state updated</code></pre></div><h3 id="error-recovery"><a class="doc-anchor" href="#error-recovery">§</a>Error Recovery</h3>
-<p>The system implements a robust error recovery strategy:</p>
-<ul>
-<li>Validation failures: Automatic rollback to previous valid configuration</li>
-<li>Parse errors: Keep existing configuration, log error, continue monitoring</li>
-<li>File system errors: Temporary pause in monitoring, retry with backoff</li>
-<li>Concurrent modifications: Use atomic file operations, retry on conflict</li>
-</ul>
-<h3 id="performance-considerations"><a class="doc-anchor" href="#performance-considerations">§</a>Performance Considerations</h3>
-<ul>
-<li>Debouncing: Multiple rapid changes trigger single reload after cooldown</li>
-<li>Async operations: Non-blocking file I/O and validation</li>
-<li>Lock-free reads: Configuration reads don’t block other operations</li>
-<li>Efficient diffing: Only process changed configuration sections</li>
-</ul>
-<h3 id="future-enhancements"><a class="doc-anchor" href="#future-enhancements">§</a>Future Enhancements</h3>
-<p>The following features are planned for production deployments:</p>
-<ul>
-<li>
-<p><strong>Distributed synchronization</strong>: Configuration changes propagated across
-multiple Air instances via a consensus algorithm (Raft/Paxos) or
-centralized configuration store</p>
-</li>
-<li>
-<p><strong>Change broadcasting</strong>: Real-time notification to connected Wind
-(Mountain) services via gRPC streaming or WebSocket push subscriptions</p>
-</li>
-<li>
-<p><strong>Conflict resolution</strong>: Multi-master scenarios with automatic merge
-strategies and version vectors to detect and resolve concurrent
-modifications</p>
-</li>
-</ul>
-<p>These features require additional infrastructure and are not required for
-basic hot reload functionality.</p>
 </div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><dl class="item-table"><dt><a class="struct" href="struct.AuthConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::AuthConfigValidator">Auth<wbr>Config<wbr>Validator</a></dt><dd>Validator for authentication configuration</dd><dt><a class="struct" href="struct.ConfigChange.html" title="struct AirLibrary::Configuration::HotReload::ConfigChange">Config<wbr>Change</a></dt><dd>Individual configuration change</dd><dt><a class="struct" href="struct.ConfigChangeEvent.html" title="struct AirLibrary::Configuration::HotReload::ConfigChangeEvent">Config<wbr>Change<wbr>Event</a></dt><dd>Configuration change event for subscribers</dd><dt><a class="struct" href="struct.ConfigChangeRecord.html" title="struct AirLibrary::Configuration::HotReload::ConfigChangeRecord">Config<wbr>Change<wbr>Record</a></dt><dd>Configuration change record</dd><dt><a class="struct" href="struct.ConfigHotReload.html" title="struct AirLibrary::Configuration::HotReload::ConfigHotReload">Config<wbr>HotReload</a></dt><dd>Configuration hot-reload manager with file watching and validation</dd><dt><a class="struct" href="struct.DownloadConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::DownloadConfigValidator">Download<wbr>Config<wbr>Validator</a></dt><dd>Validator for downloader configuration</dd><dt><a class="struct" href="struct.IndexingConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::IndexingConfigValidator">Indexing<wbr>Config<wbr>Validator</a></dt><dd>Validator for indexing configuration</dd><dt><a class="struct" href="struct.LoggingConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::LoggingConfigValidator">Logging<wbr>Config<wbr>Validator</a></dt><dd>Validator for logging configuration</dd><dt><a class="struct" href="struct.PerformanceConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::PerformanceConfigValidator">Performance<wbr>Config<wbr>Validator</a></dt><dd>Validator for performance configuration</dd><dt><a class="struct" href="struct.ReloadStats.html" title="struct AirLibrary::Configuration::HotReload::ReloadStats">Reload<wbr>Stats</a></dt><dd>Reload statistics for monitoring</dd><dt><a class="struct" href="struct.UpdateConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::UpdateConfigValidator">Update<wbr>Config<wbr>Validator</a></dt><dd>Validator for update configuration</dd><dt><a class="struct" href="struct.gRPCConfigValidator.html" title="struct AirLibrary::Configuration::HotReload::gRPCConfigValidator">gRPC<wbr>Config<wbr>Validator</a></dt><dd>Validator for gRPC configuration</dd></dl><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><dl class="item-table"><dt><a class="enum" href="enum.ReloadRequest.html" title="enum AirLibrary::Configuration::HotReload::ReloadRequest">Reload<wbr>Request</a></dt><dd>Reload request from external sources</dd></dl><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><dl class="item-table"><dt><a class="trait" href="trait.ConfigValidator.html" title="trait AirLibrary::Configuration::HotReload::ConfigValidator">Config<wbr>Validator</a></dt><dd>Configuration validation trait</dd></dl></section></div></main></body></html>

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","percent_decode"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn","PercentDecode"]};

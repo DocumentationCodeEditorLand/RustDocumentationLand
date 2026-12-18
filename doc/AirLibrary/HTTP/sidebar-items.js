@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Client"]};
+window.SIDEBAR_ITEMS = {"fn":["SecuredClient","SecuredClientBuilder","SecuredClientWithTimeout"]};

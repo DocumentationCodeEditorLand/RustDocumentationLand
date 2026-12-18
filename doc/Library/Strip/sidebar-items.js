@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Css","CssInline","SourceMap"]};
+window.SIDEBAR_ITEMS = {"fn":["CSS","CSSInline","SourceMap"]};

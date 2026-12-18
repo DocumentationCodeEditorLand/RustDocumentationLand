@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Cache/Source/AssetMemoryMap/LoadOrInsert.rs`."><title>LoadOrInsert.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Cache" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Cache/AssetMemoryMap/</div>LoadOrInsert.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # AssetMemoryMap::LoadOrInsert: fetch an asset, mapping it on a miss
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `Element/Cache/Configuration/Source/AssetMemoryMap/LoadOrInsert.rs`."><title>LoadOrInsert.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Cache" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">Cache/AssetMemoryMap/</div>LoadOrInsert.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! # AssetMemoryMap::LoadOrInsert: fetch an asset, mapping it on a miss
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! ## What this is
 <a href=#4 id=4 data-nosnippet>4</a>//!
@@ -17,7 +17,7 @@
 <a href=#17 id=17 data-nosnippet>17</a>
 <a href=#18 id=18 data-nosnippet>18</a><span class="kw">use </span>memmap2::Mmap;
 <a href=#19 id=19 data-nosnippet>19</a>
-<a href=#20 id=20 data-nosnippet>20</a><span class="kw">use </span><span class="kw">crate</span>::AssetMemoryMap::{Entry, Map, MimeFromExtension};
+<a href=#20 id=20 data-nosnippet>20</a><span class="kw">use </span><span class="kw">crate</span>::AssetMemoryMap::{Entry, MIMEFromExtension, Map};
 <a href=#21 id=21 data-nosnippet>21</a>
 <a href=#22 id=22 data-nosnippet>22</a><span class="doccomment">/// Loads the file at `Path` into the asset cache, or returns the
 <a href=#23 id=23 data-nosnippet>23</a>/// existing cached entry.
@@ -59,9 +59,9 @@
 <a href=#59 id=59 data-nosnippet>59</a>/// let entry = LoadOrInsert::Fn(Path::new("/path/to/asset.js")).unwrap();
 <a href=#60 id=60 data-nosnippet>60</a>/// ```
 <a href=#61 id=61 data-nosnippet>61</a></span><span class="kw">pub fn </span>Fn(Path:<span class="kw-2">&amp;</span>Path) -&gt; std::io::Result&lt;Arc&lt;Entry::Struct&gt;&gt; {
-<a href=#62 id=62 data-nosnippet>62</a>	<span class="kw">match </span>Map::Fn().get(Path) {
+<a href=#62 id=62 data-nosnippet>62</a>	<span class="kw">match </span>Map::Fn().read(Path, |<span class="kw">_</span>, Existing| Existing.clone()) {
 <a href=#63 id=63 data-nosnippet>63</a>		<span class="prelude-val">Some</span>(Existing) =&gt; {
-<a href=#64 id=64 data-nosnippet>64</a>			<span class="kw">return </span><span class="prelude-val">Ok</span>(Existing.clone());
+<a href=#64 id=64 data-nosnippet>64</a>			<span class="kw">return </span><span class="prelude-val">Ok</span>(Existing);
 <a href=#65 id=65 data-nosnippet>65</a>		},
 <a href=#66 id=66 data-nosnippet>66</a>
 <a href=#67 id=67 data-nosnippet>67</a>		<span class="prelude-val">None </span>=&gt; {},
@@ -100,7 +100,7 @@
 <a href=#100 id=100 data-nosnippet>100</a>		.ok()
 <a href=#101 id=101 data-nosnippet>101</a>		.and_then(|F| <span class="kw">unsafe </span>{ Mmap::map(<span class="kw-2">&amp;</span>F).ok() });
 <a href=#102 id=102 data-nosnippet>102</a>
-<a href=#103 id=103 data-nosnippet>103</a>	<span class="kw">let </span>Mime = MimeFromExtension::Fn(Path);
+<a href=#103 id=103 data-nosnippet>103</a>	<span class="kw">let </span>Mime = MIMEFromExtension::Fn(Path);
 <a href=#104 id=104 data-nosnippet>104</a>
 <a href=#105 id=105 data-nosnippet>105</a>	<span class="kw">let </span>MarkerEntry =
 <a href=#106 id=106 data-nosnippet>106</a>		Arc::new(Entry::Struct { Mapping, Mime, Length, Brotli, ETag });
@@ -117,7 +117,7 @@
 <a href=#117 id=117 data-nosnippet>117</a>		MarkerEntry.Brotli.is_some()
 <a href=#118 id=118 data-nosnippet>118</a>	);
 <a href=#119 id=119 data-nosnippet>119</a>
-<a href=#120 id=120 data-nosnippet>120</a>	Map::Fn().insert(Path.to_path_buf(), MarkerEntry.clone());
+<a href=#120 id=120 data-nosnippet>120</a>	<span class="kw">let _ </span>= Map::Fn().insert(Path.to_path_buf(), MarkerEntry.clone());
 <a href=#121 id=121 data-nosnippet>121</a>
 <a href=#122 id=122 data-nosnippet>122</a>	<span class="prelude-val">Ok</span>(MarkerEntry)
 <a href=#123 id=123 data-nosnippet>123</a>}

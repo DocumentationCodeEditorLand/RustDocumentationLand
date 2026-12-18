@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Format::Generated: the files that declare themselves generated"><title>Maintain::Format::Generated - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Maintain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Generated</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Maintain/index.html">Maintain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Generated</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#formatgenerated-the-files-that-declare-themselves-generated" title="Format::Generated: the files that declare themselves generated">Format::Generated: the files that declare themselves generated</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#why-it-exists" title="Why it exists">Why it exists</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Maintain::<wbr>Format</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Maintain</a>::<wbr><a href="../index.html">Format</a></div><h1>Module <span>Generated</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Maintain/Format/Generated.rs.html#1-102">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="formatgenerated-the-files-that-declare-themselves-generated"><a class="doc-anchor" href="#formatgenerated-the-files-that-declare-themselves-generated">§</a>Format::Generated: the files that declare themselves generated</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>The one fence that keeps a generated file out of the run: the head of a
+file, read once, and the two things it says when it is a projection
+rather than source.</p>
+<h3 id="why-it-exists"><a class="doc-anchor" href="#why-it-exists">§</a>Why it exists</h3>
+<p>A generated file is digest-pinned. Its bytes are the digest a <code>*_current</code>
+gate compares, so a formatter that rewrites it fails the gate the run was
+meant to serve. Which files those are cannot be answered by a path:
+<code>Model/Changes.md</code>, <code>Element/Maintain/Model/Features.md</code> and every
+projection an ingestion run adds later are one kind of file in different
+places, and a rule written against the places is wrong the first time a
+generator writes somewhere new - a new directory, or a <code>.rs</code> module
+instead of a table. So the file is asked, not the path. A generator
+stamps its output with the words that say so, this module reads that
+stamp, and a new projection is excluded the moment it is written with no
+list to update.</p>
+<p>The stamp is a line in the head that says <code>generated</code> and says
+<code>do not edit</code> (or <code>do not modify</code>), in any comment syntax. The two
+generators in this tree write
+<code>&lt;!-- generated by Model from Knowledge.redb; do not edit --&gt;</code> and
+<code>// Generated by Maintain::Codegen::RouteManifest - do not edit.</code>, and a
+Markdown projection and a Rust module are the same fact in two comment
+styles, so the test is on the words and never on the punctuation around
+them. <code>Store::Model::Mark</code> is the spelling of the first, which is why a
+change there that dropped either word would put every projection back in
+front of the formatter.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
+<ul>
+<li>A path rule: <code>Model/</code> and <code>.md</code> are where the projections happen to live
+today, and the rule that names them stops covering the tree as soon as
+generation does.</li>
+<li>A whole-file read: the stamp is in the head by construction, so the read
+is bounded and an 88 KB projection is not loaded to be skipped.</li>
+<li>An abort on one unreadable file: a head that cannot be read is not claimed
+as generated, so the run reports the file where it reports every other
+unreadable file instead of losing it here.</li>
+<li>A binary as source: a head that is not UTF-8 is not text, so it carries no
+stamp and is left to the pass that decides what a text file is.</li>
+</ul>
+<p>Implementation detail: <code>Head</code>, <code>Refusals</code> and <code>Says</code> are the three steps
+of one read, used only by <code>Fn</code>.</p>
+</div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.Fn.html" title="fn Maintain::Format::Generated::Fn">Fn</a></dt><dd>Whether <code>At</code> declares itself generated, in its own head.</dd></dl></section></div></main></body></html>

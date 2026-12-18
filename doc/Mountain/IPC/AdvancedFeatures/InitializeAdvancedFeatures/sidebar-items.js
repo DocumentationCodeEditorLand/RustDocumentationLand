@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["initialize_advanced_features"]};
+window.SIDEBAR_ITEMS = {"fn":["InitializeAdvancedFeatures"]};

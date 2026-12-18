@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["SCHEMA"],"mod":["Receipt","Service"]};
+window.SIDEBAR_ITEMS = {"constant":["Schema"],"mod":["Receipt","Service"]};

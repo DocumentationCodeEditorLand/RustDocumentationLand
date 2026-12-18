@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Scanner","VsixInstaller"]};
+window.SIDEBAR_ITEMS = {"mod":["Enablement","Scanner","VsixInstaller"]};

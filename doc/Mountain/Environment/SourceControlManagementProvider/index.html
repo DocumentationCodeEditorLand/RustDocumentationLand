@@ -1,50 +1,15 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`SourceControlManagementProvider`: exposes SCM repository state and actions."><title>Mountain::Environment::SourceControlManagementProvider - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module SourceControlManagementProvider</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Source<wbr>Control<wbr>Management<wbr>Provider</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#sourcecontrolmanagementprovider-environment" title="SourceControlManagementProvider (Environment)">SourceControlManagementProvider (Environment)</a><ul><li><a href="#scm-provider-architecture" title="SCM provider architecture">SCM provider architecture</a></li><li><a href="#resource-groups" title="Resource groups">Resource groups</a></li><li><a href="#scm-lifecycle" title="SCM lifecycle">SCM lifecycle</a></li><li><a href="#git-integration-patterns" title="Git integration patterns">Git integration patterns</a></li><li><a href="#vs-code-reference" title="VS Code reference">VS Code reference</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Environment</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Environment</a></div><h1>Module <span>Source<wbr>Control<wbr>Management<wbr>Provider</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/Environment/SourceControlManagementProvider.rs.html#1-404">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><code>SourceControlManagementProvider</code>: exposes SCM repository state and actions.</p>
-<h2 id="sourcecontrolmanagementprovider-environment"><a class="doc-anchor" href="#sourcecontrolmanagementprovider-environment">§</a>SourceControlManagementProvider (Environment)</h2>
-<p>Implements the <code>SourceControlManagementProvider</code> trait for the
-<code>MountainEnvironment</code>.</p>
-<h3 id="scm-provider-architecture"><a class="doc-anchor" href="#scm-provider-architecture">§</a>SCM provider architecture</h3>
-<p>Each SCM provider maintains:</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="`SourceControlManagementProvider`: exposes SCM repository state and actions."><title>Mountain::Environment::SourceControlManagementProvider - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module SourceControlManagementProvider</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Source<wbr>Control<wbr>Management<wbr>Provider</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#mountainenvironmentsourcecontrolmanagementprovider" title="Mountain::Environment::SourceControlManagementProvider">Mountain::Environment::SourceControlManagementProvider</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Environment</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../index.html">Mountain</a>::<wbr><a href="../index.html">Environment</a></div><h1>Module <span>Source<wbr>Control<wbr>Management<wbr>Provider</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../src/Mountain/Environment/SourceControlManagementProvider.rs.html#1-366">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p><code>SourceControlManagementProvider</code>: exposes SCM repository state and actions.</p>
+<h2 id="mountainenvironmentsourcecontrolmanagementprovider"><a class="doc-anchor" href="#mountainenvironmentsourcecontrolmanagementprovider">§</a>Mountain::Environment::SourceControlManagementProvider</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p><code>SourceControlManagement::Provider::Trait</code> for <code>MountainEnvironment</code>:
+<code>CreateSourceControl</code> honours a caller-supplied handle (else allocates one),
+stores the provider and an empty group map and emits <code>SCMProviderAdded</code>;
+<code>UpdateSourceControl</code> patches count/input box/template/command and emits
+<code>SCMProviderChanged</code>; <code>UpdateSourceControlGroup</code> upserts and emits
+<code>SCMGroupChanged</code>; <code>RegisterInputBox</code> attaches and emits;
+<code>DisposeSourceControl</code> removes and emits <code>SCMProviderRemoved</code>.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><strong>Handle</strong> - unique <code>u32</code> identifier; callers may supply their own so the
-same handle key used in <code>ScmNamespace.ts</code> maps correctly on both sides of
-the IPC boundary.</li>
-<li><strong>Label</strong> - user-friendly name (e.g., “Git”)</li>
-<li><strong>Root URI</strong> - URI of the repository root</li>
-<li><strong>Groups</strong> - resource groups organizing changed resources</li>
-<li><strong>Input box</strong> - user input widget (e.g., commit messages)</li>
-<li><strong>Count</strong> - badge count for changed items</li>
-</ul>
-<h3 id="resource-groups"><a class="doc-anchor" href="#resource-groups">§</a>Resource groups</h3>
-<p>Groups organize resources by their state:</p>
-<ul>
-<li><strong>Changes</strong> - modified files ready to commit</li>
-<li><strong>Untracked</strong> - new files not yet tracked</li>
-<li><strong>Staged</strong> - files staged for commit</li>
-<li><strong>Merge changes</strong> - files with merge conflicts</li>
-<li><strong>Conflict unresolved</strong> - unresolved conflict markers</li>
-</ul>
-<h3 id="scm-lifecycle"><a class="doc-anchor" href="#scm-lifecycle">§</a>SCM lifecycle</h3>
-<ol>
-<li><strong>CreateSourceControl</strong> - register provider, emit <code>SCMProviderAdded</code></li>
-<li><strong>UpdateSourceControl</strong> - update badge/input-box, emit
-<code>SCMProviderChanged</code></li>
-<li><strong>UpdateSourceControlGroup</strong> - upsert group entry, emit <code>SCMGroupChanged</code></li>
-<li><strong>RegisterInputBox</strong> - attach input-box DTO to provider</li>
-<li><strong>DisposeSourceControl</strong> - remove provider + groups, emit
-<code>SCMProviderRemoved</code></li>
-</ol>
-<h3 id="git-integration-patterns"><a class="doc-anchor" href="#git-integration-patterns">§</a>Git integration patterns</h3>
-<p>Typical Git provider workflow:</p>
-<ul>
-<li>Detect <code>.git</code> directory, run <code>git status</code> to populate groups</li>
-<li>Run <code>git diff</code> for file diffs; use input box for commit messages</li>
-<li>Show badge count for changed files</li>
-<li>Provide commands: Stage, Unstage, Commit, Push, Pull, Discard</li>
-</ul>
-<h3 id="vs-code-reference"><a class="doc-anchor" href="#vs-code-reference">§</a>VS Code reference</h3>
-<ul>
-<li><code>vs/workbench/services/scm/common/scmService.ts</code></li>
-<li><code>vs/platform/scm/common/scm.ts</code></li>
-<li><code>vs/sourcecontrol/git/common/git.ts</code></li>
+<li>Unparseable DTOs propagate; unknown provider handles warn and no-op; emit
+failures: <code>UserInterfaceInteraction</code>.</li>
 </ul>
 </div></details></section></div></main></body></html>

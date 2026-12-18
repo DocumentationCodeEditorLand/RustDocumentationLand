@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["initialize_status_reporter"]};
+window.SIDEBAR_ITEMS = {"fn":["InitializeStatusReporter"]};

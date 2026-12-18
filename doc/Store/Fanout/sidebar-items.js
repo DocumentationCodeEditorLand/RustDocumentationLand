@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["Changes_Of","Last","Last_Written","Plan","Tables_Of"],"struct":["Change","Type"]};

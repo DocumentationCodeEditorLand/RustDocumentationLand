@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["StartWatcher"]};
+window.SIDEBAR_ITEMS = {"fn":["GetWatcherStatus","StartAll","StartBackgroundTasks","StartDebounceProcessor","StartFileWatcher","StopAll","StopBackgroundTasks","StopFileWatcher"],"struct":["BackgroundIndexerContext","WatcherStatus"]};

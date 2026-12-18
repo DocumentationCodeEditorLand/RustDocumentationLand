@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Specs"],"fn":["Emit","Records"],"mod":["Binary","Emit","Registry","Template"],"struct":["Spec"]};

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["VALUE"]};
+window.SIDEBAR_ITEMS = {"constant":["Value"]};

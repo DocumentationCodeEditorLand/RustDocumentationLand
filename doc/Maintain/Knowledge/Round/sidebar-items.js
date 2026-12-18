@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["Cap"],"fn":["Fn","State"],"struct":["Outcome"]};

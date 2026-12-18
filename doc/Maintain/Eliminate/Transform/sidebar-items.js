@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Candidate","Collect","CollectBlockPatches","CollectInnerBlockPatches","Count","Inline","Live","Patch","PreservePass","Run","RunPreserve","Safe","StmtNestedBlock","StmtToText","StmtTokensMatch","TryBlockPreserve","TryItemPreserve","TryPatchSource"]};
+window.SIDEBAR_ITEMS = {"mod":["Candidate","Collect","Count","Edit","Eligible","Find","Live","Paren","Preserve","PreservePass","Rewrite","Run","Safe","Site","Span"]};

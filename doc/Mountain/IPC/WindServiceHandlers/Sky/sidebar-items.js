@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["ReplayEvents"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"]};

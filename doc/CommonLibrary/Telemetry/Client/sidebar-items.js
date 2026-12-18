@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Tier"],"static":["Static"]};
+window.SIDEBAR_ITEMS = {"static":["Static","TierStatic"]};

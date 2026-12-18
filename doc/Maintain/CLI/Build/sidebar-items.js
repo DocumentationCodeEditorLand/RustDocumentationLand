@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["Verb"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"enum":["Enum"],"struct":["Struct"]};

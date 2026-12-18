@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["DownloadManager","RateLimit","Types"]};
+window.SIDEBAR_ITEMS = {"mod":["DownloadManager","RateLimit","Type"]};

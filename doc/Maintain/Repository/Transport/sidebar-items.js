@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Promisors"]};
+window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Promisor"]};

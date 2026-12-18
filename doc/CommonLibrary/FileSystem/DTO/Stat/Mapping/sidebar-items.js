@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["FIELDS","OBLIGATIONS"],"enum":["Loss"],"struct":["Field"]};
+window.SIDEBAR_ITEMS = {"constant":["Fields","Obligations"],"enum":["Loss"],"struct":["Field"]};

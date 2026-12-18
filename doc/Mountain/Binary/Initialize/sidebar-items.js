@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["CliParse","LogLevel","PortSelector","StateBuild"]};
+window.SIDEBAR_ITEMS = {"mod":["CLIParse","LogLevel","PortSelector","StateBuild"]};

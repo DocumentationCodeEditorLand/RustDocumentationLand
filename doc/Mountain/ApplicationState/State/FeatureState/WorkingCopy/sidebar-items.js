@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["WorkingCopyState"]};
+window.SIDEBAR_ITEMS = {"struct":["WorkingCopyState"]};

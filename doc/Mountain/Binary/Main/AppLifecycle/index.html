@@ -1,58 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Application lifecycle management."><title>Mountain::Binary::Main::AppLifecycle - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module AppLifecycle</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module AppLifecycle</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#applifecycle-binarymain" title="AppLifecycle (Binary/Main)">AppLifecycle (Binary/Main)</a><ul><li><a href="#responsibilities" title="RESPONSIBILITIES">RESPONSIBILITIES</a></li><li><a href="#architectural-role" title="ARCHITECTURAL ROLE">ARCHITECTURAL ROLE</a></li><li><a href="#key-components" title="KEY COMPONENTS">KEY COMPONENTS</a></li><li><a href="#error-handling" title="ERROR HANDLING">ERROR HANDLING</a></li><li><a href="#logging" title="LOGGING">LOGGING</a></li><li><a href="#performance-considerations" title="PERFORMANCE CONSIDERATIONS">PERFORMANCE CONSIDERATIONS</a></li><li><a href="#planned-work" title="Planned Work">Planned Work</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Binary::<wbr>Main</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">Mountain</a>::<wbr><a href="../../index.html">Binary</a>::<wbr><a href="../index.html">Main</a></div><h1>Module <span>AppLifecycle</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/Mountain/Binary/Main/AppLifecycle.rs.html#1-952">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Application lifecycle management.</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Application lifecycle management."><title>Mountain::Binary::Main::AppLifecycle - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="Mountain" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module AppLifecycle</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../../../Mountain/index.html">Mountain</a><span class="version">0.0.1</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module AppLifecycle</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#mountainbinarymainapplifecycle" title="Mountain::Binary::Main::AppLifecycle">Mountain::Binary::Main::AppLifecycle</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#functions">Module Items</a></h3><ul class="block"><li><a href="#functions" title="Functions">Functions</a></li></ul></section><div id="rustdoc-modnav"><h2><a href="../index.html">In Mountain::<wbr>Binary::<wbr>Main</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../../../index.html">Mountain</a>::<wbr><a href="../../index.html">Binary</a>::<wbr><a href="../index.html">Main</a></div><h1>Module <span>AppLifecycle</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../../../src/Mountain/Binary/Main/AppLifecycle.rs.html#1-926">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Application lifecycle management.</p>
 <p>Exports <code>AppLifecycleSetup()</code> which runs inside the Tauri setup hook:
 tray initialization, command registration, IPC server setup, window
 creation, environment configuration, and async service startup.</p>
-<h2 id="applifecycle-binarymain"><a class="doc-anchor" href="#applifecycle-binarymain">§</a>AppLifecycle (Binary/Main)</h2><h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>RESPONSIBILITIES</h3>
-<p>Application lifecycle management for the Tauri application setup and
-initialization. This module handles the complete setup process during the
-Tauri setup hook, including tray initialization, command registration, IPC
-server setup, window creation, environment configuration, and async service
-initialization.</p>
-<h3 id="architectural-role"><a class="doc-anchor" href="#architectural-role">§</a>ARCHITECTURAL ROLE</h3>
-<p>The AppLifecycle module is the <strong>initialization layer</strong> in Mountain’s
-architecture:</p>
-<div class="example-wrap"><pre class="language-text"><code>Tauri Builder Setup ──► AppLifecycle::AppLifecycleSetup()
-                             │
-                             ├─► Tray Initialization
-                             ├─► Command Registration
-                             ├─► IPC Server Setup
-                             ├─► Window Building
-                             ├─► Environment Setup
-                             ├─► Runtime Setup
-                             └─► Async Service Initialization</code></pre></div><h3 id="key-components"><a class="doc-anchor" href="#key-components">§</a>KEY COMPONENTS</h3>
+<h2 id="mountainbinarymainapplifecycle"><a class="doc-anchor" href="#mountainbinarymainapplifecycle">§</a>Mountain::Binary::Main::AppLifecycle</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Tauri setup hook orchestration: tray initialisation (Dark/Light),
+command registration, IPC server setup, main window build,
+<code>MountainEnvironment</code>/<code>ApplicationRunTime</code> creation, status reporter,
+advanced features, Wind sync and post-setup async service initialisation;
+also hosts the <code>Disable=true</code> master gate and dev-only DebugServer launch.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><strong>AppLifecycleSetup()</strong>: Main setup function orchestrating all
-initialization</li>
-<li><strong>Tray Initialization</strong>: System tray icon with Dark/Light mode support</li>
-<li><strong>Command Registration</strong>: Native command registration with application
-state</li>
-<li><strong>IPC Server</strong>: Mountain IPC server for frontend-backend communication</li>
-<li><strong>Window Building</strong>: Main application window configuration</li>
-<li><strong>MountainEnvironment</strong>: Environment context for application services</li>
-<li><strong>ApplicationRunTime</strong>: Runtime context with scheduler and environment</li>
-<li><strong>Status Reporter</strong>: IPC status reporting initialization</li>
-<li><strong>Advanced Features</strong>: Advanced IPC features initialization</li>
-<li><strong>Wind Sync</strong>: Wind advanced sync initialization</li>
-<li><strong>Async Initialization</strong>: Post-setup async service initialization</li>
-</ul>
-<h3 id="error-handling"><a class="doc-anchor" href="#error-handling">§</a>ERROR HANDLING</h3>
-<p>Returns <code>Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt;</code> for setup errors.
-Non-critical failures are logged but don’t prevent application startup.
-Critical failures are propagated to prevent incomplete startup.</p>
-<h3 id="logging"><a class="doc-anchor" href="#logging">§</a>LOGGING</h3>
-<p>Comprehensive logging at INFO level for major setup steps,
-DEBUG level for detailed processing, and ERROR for failures.
-All logs are prefixed with <code>[Lifecycle] [ComponentName]</code>.</p>
-<h3 id="performance-considerations"><a class="doc-anchor" href="#performance-considerations">§</a>PERFORMANCE CONSIDERATIONS</h3>
-<ul>
-<li>Async initialization spawned after main setup to avoid blocking</li>
-<li>Services initialized only when needed</li>
-<li>Clone operations minimized for Arc-wrapped shared state</li>
-</ul>
-<h3 id="planned-work"><a class="doc-anchor" href="#planned-work">§</a>Planned Work</h3>
-<ul>
-<li>Setup progress tracking</li>
-<li>Setup timeout handling</li>
-<li>Setup rollback mechanism on failure</li>
+<li>Setup errors return <code>Result&lt;(), Box&lt;dyn Error&gt;&gt;</code>; non-critical failures
+are logged and startup continues.</li>
 </ul>
 </div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.AppLifecycleSetup.html" title="fn Mountain::Binary::Main::AppLifecycle::AppLifecycleSetup">AppLifecycle<wbr>Setup</a></dt><dd>Sets up the application lifecycle during Tauri initialization.</dd></dl></section></div></main></body></html>

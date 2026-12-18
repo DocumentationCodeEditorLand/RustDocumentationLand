@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["DIRECTORY","FILE","KNOWN","SYMBOLIC_LINK","UNKNOWN"],"struct":["Struct"]};
+window.SIDEBAR_ITEMS = {"constant":["Directory","File","Known","SymbolicLink","Unknown"],"struct":["Struct"]};

@@ -1,86 +1,14 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Configuration Management"><title>AirLibrary::Configuration - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (e25a27c33 2026-12-10)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Configuration</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Configuration</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#configuration-management" title="Configuration Management">Configuration Management</a><ul><li><a href="#responsibilities" title="Responsibilities">Responsibilities</a></li><li><a href="#vscode-configuration-system-references" title="VSCode Configuration System References">VSCode Configuration System References</a></li><li><a href="#connection-to-mountains-configuration-needs" title="Connection to Mountain’s Configuration Needs">Connection to Mountain’s Configuration Needs</a></li><li><a href="#configuration-flow" title="Configuration Flow">Configuration Flow</a></li><li><a href="#future-schema-validation" title="FUTURE: Schema Validation">FUTURE: Schema Validation</a></li><li><a href="#future-configuration-migration" title="FUTURE: Configuration Migration">FUTURE: Configuration Migration</a></li><li><a href="#future-configuration-inheritance" title="FUTURE: Configuration Inheritance">FUTURE: Configuration Inheritance</a></li><li><a href="#profiles-and-environments" title="Profiles and Environments">Profiles and Environments</a></li><li><a href="#security-considerations" title="Security Considerations">Security Considerations</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Configuration</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Configuration.rs.html#1-101">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="configuration-management"><a class="doc-anchor" href="#configuration-management">§</a>Configuration Management</h2>
-<p>This module provides comprehensive configuration management for the Air
-daemon, serving as the central configuration layer for the entire Land
-ecosystem.</p>
-<h3 id="responsibilities"><a class="doc-anchor" href="#responsibilities">§</a>Responsibilities</h3>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Air::Configuration: central Air daemon configuration"><title>AirLibrary::Configuration - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="AirLibrary" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (2c3183f9c 2026-12-15)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc mod"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Module Configuration</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../AirLibrary/index.html">AirLibrary</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">Module Configuration</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#airconfiguration-central-air-daemon-configuration" title="Air::Configuration: central Air daemon configuration">Air::Configuration: central Air daemon configuration</a><ul><li><a href="#what-this-is" title="What this is">What this is</a></li><li><a href="#what-it-refuses" title="What it refuses">What it refuses</a></li></ul></li></ul><h3><a href="#modules">Module Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="../index.html">In crate Air<wbr>Library</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">AirLibrary</a></div><h1>Module <span>Configuration</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/AirLibrary/Configuration.rs.html#1-27">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="airconfiguration-central-air-daemon-configuration"><a class="doc-anchor" href="#airconfiguration-central-air-daemon-configuration">§</a>Air::Configuration: central Air daemon configuration</h2><h3 id="what-this-is"><a class="doc-anchor" href="#what-this-is">§</a>What this is</h3>
+<p>Air’s configuration layer: TOML loading with defaults, schema validation
+and value constraints, environment overrides, dev/staging/prod profiles,
+hot reload, change tracking with rollback and migration; it declares
+<code>AirConfiguration</code>, <code>ConfigurationManager</code>, <code>HotReload</code> and <code>Schema</code>.</p>
+<h3 id="what-it-refuses"><a class="doc-anchor" href="#what-it-refuses">§</a>What it refuses</h3>
 <ul>
-<li><strong>Configuration Loading</strong>: Load and parse configuration from TOML files
-with fallback to defaults</li>
-<li><strong>Schema Validation</strong>: Validate all configuration values against defined
-schemas with detailed error messages</li>
-<li><strong>Type Safety</strong>: Strong typing with compile-time guarantees and runtime
-validation</li>
-<li><strong>Value Constraints</strong>: Range validation, path validation, and security
-checks</li>
-<li><strong>Environment Integration</strong>: Support environment variable overrides and
-profile-based configuration</li>
-<li><strong>Hot Reload</strong>: Live configuration updates without service restart (via
-HotReload module)</li>
-<li><strong>Change Tracking</strong>: Audit trail for all configuration changes with
-rollback support</li>
-<li><strong>Migration Support</strong>: Automated configuration schema versioning and
-migration</li>
+<li>Invalid or unsafe values: schema and range checks reject them, path
+validation blocks directory traversal, and atomic updates prevent partial
+or corrupted state.
+Schema index: this file declares its children and holds no definition of its
+own.</li>
 </ul>
-<h3 id="vscode-configuration-system-references"><a class="doc-anchor" href="#vscode-configuration-system-references">§</a>VSCode Configuration System References</h3>
-<p>This configuration system is designed to be compatible with VSCode’s
-configuration architecture:</p>
-<ul>
-<li>VSCode config reference:
-<code>Dependency/Microsoft/Editor/src/vs/platform/configuration/</code></li>
-<li>Format compatibility with <code>settings.json</code> schema structure</li>
-<li>Support for workspace-specific overrides similar to VSCode’s multi-layer
-config</li>
-<li>Configuration inheritance and overriding patterns aligned with VSCode</li>
-</ul>
-<h3 id="connection-to-mountains-configuration-needs"><a class="doc-anchor" href="#connection-to-mountains-configuration-needs">§</a>Connection to Mountain’s Configuration Needs</h3>
-<p>Mountain (the VSCode application layer) consumes Air’s configuration:</p>
-<ul>
-<li>User settings in Mountain flow through to Air’s daemon configuration</li>
-<li>Wind services read centralized configuration for consistency</li>
-<li>Configuration changes propagate through the hot-reload system to all
-services</li>
-<li>Profile switching (dev/staging/prod) affects entire Land ecosystem</li>
-</ul>
-<h3 id="configuration-flow"><a class="doc-anchor" href="#configuration-flow">§</a>Configuration Flow</h3><div class="example-wrap"><pre class="language-text"><code>Mountain (User Settings) → Air config file → Wind services
-↓ ↓ ↓
-settings.json ~/.Air/config.toml Service-specific overrides
-↓ ↓ ↓
-Workspace settings Environment variables Hot-reload notifications</code></pre></div><h3 id="future-schema-validation"><a class="doc-anchor" href="#future-schema-validation">§</a>FUTURE: Schema Validation</h3>
-<ul>
-<li>Implement JSON Schema generation for validation</li>
-<li>Add schema versioning and migration support</li>
-<li>Provide schema validation errors with detailed field-level information</li>
-<li>Support schema evolution with backward compatibility</li>
-</ul>
-<h3 id="future-configuration-migration"><a class="doc-anchor" href="#future-configuration-migration">§</a>FUTURE: Configuration Migration</h3>
-<ul>
-<li>Add version field to configuration structure</li>
-<li>Implement automatic migration between schema versions</li>
-<li>Provide migration tools for manual upgrades</li>
-<li>Document migration paths and breaking changes</li>
-</ul>
-<h3 id="future-configuration-inheritance"><a class="doc-anchor" href="#future-configuration-inheritance">§</a>FUTURE: Configuration Inheritance</h3>
-<ul>
-<li>Implement base profile templates</li>
-<li>Support profile inheritance and overrides</li>
-<li>Add configuration layer merging logic</li>
-<li>Document precedence rules (defaults → file → env → runtime)</li>
-</ul>
-<h3 id="profiles-and-environments"><a class="doc-anchor" href="#profiles-and-environments">§</a>Profiles and Environments</h3>
-<p>Configuration supports multiple profiles for different deployment scenarios:</p>
-<ul>
-<li><strong>dev</strong>: Development environment with debug logging</li>
-<li><strong>staging</strong>: Pre-production with production-like settings</li>
-<li><strong>prod</strong>: Production optimized settings</li>
-<li><strong>custom</strong>: User-defined profiles</li>
-</ul>
-<h3 id="security-considerations"><a class="doc-anchor" href="#security-considerations">§</a>Security Considerations</h3>
-<ul>
-<li>Path validation prevents directory traversal attacks</li>
-<li>Sensitive values support environment variable injection</li>
-<li>Configuration files enforce proper permissions</li>
-<li>Atomic updates prevent partial/corrupted state</li>
-</ul>
-<p>Schema index: this file declares its children and holds no definition of its
-own.</p>
-</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="AirConfiguration/index.html" title="mod AirLibrary::Configuration::AirConfiguration">AirConfiguration</a></dt><dd>Configuration::AirConfiguration: the configuration schema</dd><dt><a class="mod" href="ConfigurationManager/index.html" title="mod AirLibrary::Configuration::ConfigurationManager">Configuration<wbr>Manager</a></dt><dd>Configuration::ConfigurationManager: Air’s configuration lifecycle</dd><dt><a class="mod" href="HotReload/index.html" title="mod AirLibrary::Configuration::HotReload">HotReload</a></dt><dd>Configuration Hot-Reload System</dd><dt><a class="mod" href="Schema/index.html" title="mod AirLibrary::Configuration::Schema">Schema</a></dt><dd>JSON Schema generation for Air configuration validation.</dd></dl></section></div></main></body></html>
+</div></details><h2 id="modules" class="section-header">Modules<a href="#modules" class="anchor">§</a></h2><dl class="item-table"><dt><a class="mod" href="AirConfiguration/index.html" title="mod AirLibrary::Configuration::AirConfiguration">AirConfiguration</a></dt><dd>Configuration::AirConfiguration: the configuration schema</dd><dt><a class="mod" href="ConfigurationManager/index.html" title="mod AirLibrary::Configuration::ConfigurationManager">Configuration<wbr>Manager</a></dt><dd>Configuration::ConfigurationManager: Air’s configuration lifecycle</dd><dt><a class="mod" href="HotReload/index.html" title="mod AirLibrary::Configuration::HotReload">HotReload</a></dt><dd>Air::Configuration::HotReload: live configuration reload</dd><dt><a class="mod" href="Schema/index.html" title="mod AirLibrary::Configuration::Schema">Schema</a></dt><dd>Air::Configuration::Schema: JSON Schema generation</dd></dl></section></div></main></body></html>

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MaxSearchResultsDefault"],"enum":["SearchMode"],"fn":["MatchesFilters","QueryIndexSearch","SanitizeSearchQuery"],"struct":["PaginatedSearchResults","SearchMatch","SearchQuery","SearchResult"]};

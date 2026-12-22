@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Collector","IPC","Marker","Mechanism","Plane","Provider","Status"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ActivationContext","ActivationEngine","ActivationError","ActivationEvent","ActivationRecord","ActivationReport","Result"]};

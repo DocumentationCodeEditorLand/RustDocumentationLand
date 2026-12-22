@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ConfigResponse","ConnectionInfo","DaemonState","HealthCheckResponse","LogEntry","MetricsResponse","ServiceHealth","ServiceHealthDetail","ServiceMetrics","ServiceStatus","StatusResponse"]};

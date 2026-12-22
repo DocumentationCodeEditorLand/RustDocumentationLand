@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["compare","equals","is_before","is_before_or_equal","lift"],"struct":["Position"]};

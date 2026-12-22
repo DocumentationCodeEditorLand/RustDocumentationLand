@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Declared","Derived","Excluded","Hole","Observed","Pending"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CommandNamespace","CompletionItemProvider","DiagnosticCollection","Disposable","DocumentFilter","DocumentSelector","Environment","Extension","ExtensionNamespace","LanguageNamespace","OutputChannel","ProviderStore","VSCodeAPI","Window","Workspace","WorkspaceConfiguration"]};

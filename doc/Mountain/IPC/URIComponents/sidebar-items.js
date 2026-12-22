@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["FromFilePath","FromURL","MID_URI","Normalize","StampMidURI"]};

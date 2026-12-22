@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DefaultBufferSize","DefaultConnectionTimeoutMilliseconds","DefaultHeartbeatIntervalSeconds","DefaultMaxConcurrent","DefaultMaxRetries","DefaultTimeoutMilliseconds"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["ApplyOutcome"],"struct":["DocumentStateDTO"]};

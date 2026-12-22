@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["MutatorType"],"fn":["Append","ApplyToEnvironment","Clear","Delete","ParsePayload","Prepend","Replace","SetDescription","SetPersistent"],"struct":["ExtensionCollection","Mutator"]};

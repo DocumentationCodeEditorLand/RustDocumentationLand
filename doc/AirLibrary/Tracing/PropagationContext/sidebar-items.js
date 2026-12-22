@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["CreatePropagationContext","CreateTraceContextHeader","GetPropagationContext","SetPropagationContext"],"struct":["PropagationContext"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Fetch","Head","Push","URL"]};

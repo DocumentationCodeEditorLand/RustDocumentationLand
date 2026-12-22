@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DISPATCHER","DOMAIN_ROOT","REGISTRATION"],"mod":["Arms","Declines","Derive","Domain","Emit","Enumeration","Evaluate","Evaluation","Exact","Extraction","Find","Finding","Forms","Function","Generate","Matches","Observation","Order","Patterns","Predicate","Provider","Reachability","Read","Record","Step","Table"]};

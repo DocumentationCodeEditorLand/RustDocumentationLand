@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Scope"],"fn":["Fn","Show"]};

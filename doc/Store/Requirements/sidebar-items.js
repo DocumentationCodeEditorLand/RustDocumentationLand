@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Specs"],"fn":["Emit","Records"],"struct":["Spec"]};

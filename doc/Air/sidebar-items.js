@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["AttemptDaemonConnection","AttemptDaemonConnectionWithRetry","HandleCommand","HandleMetricsRequest","InitializeLogging","Main","ParseArguments","ValidateCommand","ValidateConfiguration","ValidateEnvironment","WaitForShutdownSignal","main"],"macro":[["Trace",1]]};

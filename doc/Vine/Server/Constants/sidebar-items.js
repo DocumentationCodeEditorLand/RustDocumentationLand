@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["ConnectionTimeout","DefaultAirPort","DefaultCocoonPort","DefaultMountainPort","MaxConnections","MaxMessageSize"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CaptureError","CaptureEvent","CaptureHandler","CaptureIPC","HydrateRuntimeEnvironment","Initialize"]};

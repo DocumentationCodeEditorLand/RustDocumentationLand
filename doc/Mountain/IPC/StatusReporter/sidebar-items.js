@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Command","ComprehensiveStatusReport","ConnectionStatus","HealthIssue","HealthIssueType","HealthMonitor","IPCStatusReport","InitializeStatusReporter","MessageStats","PerformanceMetrics","Reporter","ServiceInfo","ServiceMetrics","ServiceRegistry","ServiceStatus","SeverityLevel"]};

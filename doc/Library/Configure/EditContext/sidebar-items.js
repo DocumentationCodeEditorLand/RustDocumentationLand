@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Marker","Property"],"fn":["Flip","Fn"]};

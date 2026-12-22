@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Current","Database","For_Lifecycle","Random","Random_At","With"],"struct":["Type"]};

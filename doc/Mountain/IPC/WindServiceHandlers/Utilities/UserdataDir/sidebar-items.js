@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Base","Ensure","Get","Initialized","Set"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["ByteToUtf16","Utf16ToByte"],"struct":["SourceByteOffset","Utf16Offset"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["AcceptTerminalClosed","AcceptTerminalOpened","AcceptTerminalProcessData","AcceptTerminalProcessID","CloseTerminal","OpenTerminal","ResizeTerminal","TerminalInput"]};

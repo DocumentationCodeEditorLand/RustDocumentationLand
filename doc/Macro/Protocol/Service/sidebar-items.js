@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["SOURCE","TRAIT"],"fn":["Fn"]};

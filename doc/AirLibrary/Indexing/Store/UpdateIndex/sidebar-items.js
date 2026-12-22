@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["CleanupRemovedFiles","ProcessWatcherEvent","RebuildIndex","UpdateFileContent","UpdateFilesBatch","UpdateSingleFile","ValidateAndRepairIndex"],"struct":["RepairResult","UpdateBatchResult","WatcherEventResult"]};

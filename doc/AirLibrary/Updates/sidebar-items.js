@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ChecksumUtil","DownloadSession","InstallationStatus","PackageFormat","PlatformConfig","PlatformDetect","PlatformMetadata","RollbackHistory","RollbackState","Type","UpdateChannel","UpdateInfo","UpdateManager","UpdateStatus","UpdateTelemetry","VersionCompare"]};

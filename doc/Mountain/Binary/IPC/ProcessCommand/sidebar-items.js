@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Architecture","Environment","Memory","Path","Platform","Process"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Allowed","Capture","Client","Configuration","DistinctID","EmitOTLPSpan","Initialize","Tier","Traceparent"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Selected","Witness"],"mod":["EditContext","Terminal"],"struct":["Selection"]};

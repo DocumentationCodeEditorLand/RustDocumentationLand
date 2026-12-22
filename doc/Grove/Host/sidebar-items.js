@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["APIBridge","Activation","Concurrency","Config","ExtensionHost","ExtensionManager","Lifecycle"]};

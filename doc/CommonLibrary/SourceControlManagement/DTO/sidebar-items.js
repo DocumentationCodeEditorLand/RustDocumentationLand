@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Create","Group","GroupUpdate","InputBox","Provider","Resource","Update"]};

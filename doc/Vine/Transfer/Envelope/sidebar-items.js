@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MaxMethodBytes"],"enum":["PayloadKind"],"fn":["KindOf","Validate","ValidateMethod","ValidateWholeMessage"]};

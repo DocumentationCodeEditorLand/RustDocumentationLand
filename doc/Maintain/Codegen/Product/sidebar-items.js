@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Environment","Merge","Production","Read"],"struct":["Struct"]};

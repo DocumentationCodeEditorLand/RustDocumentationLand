@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Builder","Concurrency","Worker"],"struct":["Struct"]};

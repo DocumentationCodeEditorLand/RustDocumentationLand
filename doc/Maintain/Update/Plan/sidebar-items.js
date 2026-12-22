@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Action","Build","Intent","Note","Outcome","Refusal"],"struct":["Struct"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CreateStatusBarItem","CreateWebviewPanel","DisposeWebviewPanel","OnDidReceiveMessage","OpenExternal","PostWebviewMessage","ReportProgress","SetStatusBarText","SetWebviewHTML","ShowErrorMessage","ShowInformationMessage","ShowInputBox","ShowProgress","ShowQuickPick","ShowTextDocument","ShowWarningMessage"]};

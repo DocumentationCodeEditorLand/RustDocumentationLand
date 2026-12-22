@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Kind"],"fn":["Content","Path"],"mod":["Family","Pattern"],"struct":["Exclusion"]};

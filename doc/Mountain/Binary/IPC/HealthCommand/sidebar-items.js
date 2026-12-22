@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Debug","ExtensionHost","Process","Search"]};

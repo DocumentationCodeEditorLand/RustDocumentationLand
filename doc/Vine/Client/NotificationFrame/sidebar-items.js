@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Direction"],"fn":["NextSequence"],"struct":["Struct"]};

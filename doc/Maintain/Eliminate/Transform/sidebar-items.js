@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Candidate","Collect","Count","Edit","Eligible","Find","Live","Paren","Preserve","PreservePass","Rewrite","Run","Safe","Site","Span"]};

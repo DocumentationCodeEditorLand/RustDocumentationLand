@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["BridgeError","ParamType","ReturnType"],"fn":["DeserializeFromBytes","MarshalArgs","SerializeToBytes","UnmarshalReturn"],"struct":["AsyncCallback","FunctionSignature","HostBridgeImpl","HostFunction","HostMessage","HostResponse","WASMMessage"],"type":["AsyncHostFunctionCallback","BridgeResult","HostFunctionCallback"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Part_Levels","SCHEMA"],"fn":["Cell_Of_Hash","Cell_Of_Path","Child","Consistent","Contains","Defaults","Descriptor","Digest_For","Eval","Face","Hash","JSON_Rows","Key","Key_Of","Key_Of_Path","Level","Parent","Parse_Key","Range","Range_Of","Read","Token","Validate","Write"],"struct":["Type"]};

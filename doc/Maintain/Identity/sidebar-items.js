@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Canonical","Capture","Configuration","Coverage","Dependency","Digest","Domain","Error","Evidence","Fingerprint","Hex","Inventory","Profile","Render","Schema","Seal","Snapshot"],"struct":["Struct"]};

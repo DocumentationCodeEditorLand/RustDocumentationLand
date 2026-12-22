@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["SCHEMA"],"fn":["Expand","Plan"],"mod":["Protocol","Template","Track"]};

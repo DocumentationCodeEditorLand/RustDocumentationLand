@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DefaultConnectionTimeoutMilliseconds","DefaultHeartbeatIntervalSeconds","DefaultMessageBufferSize","DefaultMountainEndpoint","SpineProtocolVersion"],"enum":["MessageType","ProtocolError"],"mod":["SpineConnection"],"struct":["ProtocolConfig"]};

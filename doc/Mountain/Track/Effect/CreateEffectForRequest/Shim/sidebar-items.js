@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DECLINING"],"fn":["CreateEffect","Matches"]};

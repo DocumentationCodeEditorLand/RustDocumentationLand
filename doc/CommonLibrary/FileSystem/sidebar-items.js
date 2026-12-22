@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Copy","CreateDirectory","CreateFile","DTO","Delete","ReadDirectory","ReadFile","Reader","Rename","StatFile","Watcher","WriteFileBytes","WriteFileString","Writer"]};

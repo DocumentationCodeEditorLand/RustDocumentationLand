@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Domains","Root_Files"],"fn":["Binary_Name","Declared_Features","Emit_PostHog","Emit_Profile","Emit_Tier_Defaults","Emit_Tier_Features","Emit_Tiers","Is_Production","Land_Root","Manifest_Version","Package_Boilerplate","Prewarm","Prewarm_Rows","Prewarm_Text","Resolve","Resolve_Map"]};

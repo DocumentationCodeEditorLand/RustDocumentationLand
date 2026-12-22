@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Cap"],"fn":["Collect","Fn"],"struct":["Divergence","Report"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Cache","CachedMessage","CollaborationPermissions","CollaborationSession","Create","Features","InitializeAdvancedFeatures","MessageCache","Performance","PerformanceStats","Sessions"]};

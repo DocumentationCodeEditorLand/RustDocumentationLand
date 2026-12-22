@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["AbstractUpdateService","BrowserExtensionScannerService","BrowserSearchService","ElectronIPCMainProcessService","ExtensionGalleryService","ExtensionScannerService","ForService","Registry","SearchService","SharedProcessService","TelemetryService","UpdateService","Witness"]};

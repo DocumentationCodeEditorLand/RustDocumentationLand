@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Schema"],"mod":["Cancellation","Operation","Outcome","Parameter"]};

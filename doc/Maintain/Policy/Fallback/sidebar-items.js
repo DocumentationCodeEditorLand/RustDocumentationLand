@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Concurrency","DepGroup","Exclude","ExpandVersion","IgnoreRustVersion","Incompatible","Lookup","Manager","Mode","PinStyle","ProtoOrdinate","Provider","Root","Target","VerifyCommand","VerifyTimeout","Version"]};

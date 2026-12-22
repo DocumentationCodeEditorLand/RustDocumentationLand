@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Class","Directive","Environment"],"struct":["Struct"]};

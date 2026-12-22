@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ExtensionGetManifest","ExtensionInstall","ExtensionUninstall","NotifyCocoonDeltaExtensions","UserExtensionDirectory","VsixPathFromArgs"]};

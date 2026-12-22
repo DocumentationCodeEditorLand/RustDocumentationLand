@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Background","FileIndexer","IndexResult","Language","Process","Scan","State","Store","Watch"]};

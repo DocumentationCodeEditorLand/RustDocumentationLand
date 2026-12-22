@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["By_Crate","Fn"],"struct":["Report"]};

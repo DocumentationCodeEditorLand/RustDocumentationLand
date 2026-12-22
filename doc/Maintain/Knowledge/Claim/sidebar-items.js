@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["All","Declare","Declare_Notices","Ready"]};

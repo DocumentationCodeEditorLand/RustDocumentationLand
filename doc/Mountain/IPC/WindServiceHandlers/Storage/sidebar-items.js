@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Router","StorageDelete","StorageGet","StorageGetItems","StorageKeys","StorageSet","StorageUpdateItems"]};

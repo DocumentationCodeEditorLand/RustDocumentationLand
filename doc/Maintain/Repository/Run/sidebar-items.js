@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Block","Label","Line","Show","State"]};

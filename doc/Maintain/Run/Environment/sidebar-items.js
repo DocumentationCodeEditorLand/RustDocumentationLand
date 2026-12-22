@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Debug","Filter","Format","HotReload","Resolve","Validate","Watch","Workbench"]};

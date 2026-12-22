@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["Empty_Environment","Fixed_Clock"],"trait":["Clock","Environment","Storage"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Cells_In","Cells_In_Path","Flows_In","Invocations_In","Sequences_In","Shapes_In","Shapes_In_Path"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Reason"],"fn":["Collect","Estimate","OwnerKey"],"struct":["Policy"]};

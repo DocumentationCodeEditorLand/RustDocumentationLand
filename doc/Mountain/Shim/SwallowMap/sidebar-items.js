@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["RedirectTarget","SwallowAction"],"fn":["GetRedirectTarget","ShouldPassthrough","ShouldSwallow","decide"]};

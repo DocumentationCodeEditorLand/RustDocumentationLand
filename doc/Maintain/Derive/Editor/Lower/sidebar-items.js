@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Block","One","Value_"],"struct":["Refusal","Scope"]};

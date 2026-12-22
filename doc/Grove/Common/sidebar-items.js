@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Version"],"mod":["Error","Traits","config","utils"],"type":["Result"]};

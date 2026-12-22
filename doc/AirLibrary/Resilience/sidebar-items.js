@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["BulkheadConfig","BulkheadExecutor","BulkheadStatistics","CircuitBreaker","CircuitBreakerConfig","CircuitEvent","CircuitState","CircuitStatistics","ResilienceOrchestrator","Retry","Timeout"]};

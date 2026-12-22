@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["NodeModulesMarker","Packages"],"enum":["Outcome"],"fn":["Fn","NodeModules","Rules","Witness"],"struct":["PackageRoot","Rule"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn","With"],"mod":["Collect","File","Merge","Partial"],"struct":["Outcome"]};

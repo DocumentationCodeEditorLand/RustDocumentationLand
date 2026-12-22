@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["ALL"],"fn":["Get","LogResolvedTiers","Resolve","Tiers"]};

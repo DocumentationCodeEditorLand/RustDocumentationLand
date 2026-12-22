@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Limit","SCHEMA"],"fn":["Attached","Consistent","Defaults","Descriptor","Dispatch","Eval","JSON_Rows","Read","Validate","Write"],"struct":["Type"]};

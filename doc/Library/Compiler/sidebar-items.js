@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Emit","Generate","Metric","Parse","Run","Transform","Watch","Write"],"struct":["Struct"]};

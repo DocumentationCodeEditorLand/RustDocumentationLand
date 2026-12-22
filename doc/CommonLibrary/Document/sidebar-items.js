@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Apply","Open","Provider","Save","SaveAll","SaveAs"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MaxFileSizeBytes"],"enum":["SymbolKind"],"fn":["CalculateIndexChecksum","CreateFileMetadata","CreateNewIndex","CreateSymbolInfo","CreateSymbolLocation","GenerateIndexVersion","GetPermissionsString","ValidateFileSize","ValidateIndexSize"],"struct":["FileIndex","FileMetadata","SymbolInfo","SymbolLocation"]};

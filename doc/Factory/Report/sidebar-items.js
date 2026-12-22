@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Word"],"fn":["Digest_Of"],"struct":["Manifest","Record"]};

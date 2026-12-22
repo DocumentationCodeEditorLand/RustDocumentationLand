@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["PackageFormat"],"fn":["DetectPlatform"],"struct":["PlatformInfo"]};

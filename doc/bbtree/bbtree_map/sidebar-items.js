@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["BBTreeMap","InsertError","IntoIter","IterMut","RangeCloned"]};

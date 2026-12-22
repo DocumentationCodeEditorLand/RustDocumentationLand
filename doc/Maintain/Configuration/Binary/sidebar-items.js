@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Notarize","Sign","Updater"],"struct":["Struct"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DisabledKey"],"fn":["Disabled","IsDisabled","Parse","Remember","SetDisabled","Sync"]};

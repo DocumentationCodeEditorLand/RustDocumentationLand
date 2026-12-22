@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Schema"],"enum":["Fault"],"fn":["Observe","Show","Write"],"struct":["Observed","Type"]};

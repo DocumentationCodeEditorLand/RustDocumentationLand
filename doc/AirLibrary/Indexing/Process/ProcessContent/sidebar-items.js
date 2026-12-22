@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["ContentToString","DetectEncoding","DetectLanguage","DetectMIMEType","GetCharCount","GetLineCount","IsBinaryContent","SanitizeContent","TokenizeContent","TruncateContent"]};

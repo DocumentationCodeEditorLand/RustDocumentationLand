@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Dependency_Names","Fn","Shared","Write"],"struct":["Outcome"]};

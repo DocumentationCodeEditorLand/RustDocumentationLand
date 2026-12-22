@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["SURFACE"],"fn":["Fn","Parameter"],"struct":["Struct"]};

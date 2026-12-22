@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CompletionContext","CompletionItem","CompletionList","HoverResult","Location","MarkdownString","Position","ProviderType","Range","TextEdit"]};

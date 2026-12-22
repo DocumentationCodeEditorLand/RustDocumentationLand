@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["CRC32Hex","MD5Hex","SHA256File","SHA256Hex","SHA512Hex","verify"]};

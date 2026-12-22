@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Entry"],"struct":["BBTreeMap","ExtractIf","IntoIter","IntoKeys","IntoValues","Iter","IterMut","Keys","OccupiedEntry","Range","RangeMut","VacantEntry","Values","ValuesMut"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DefaultConnectionTimeoutMilliseconds","DefaultRequestTimeoutMilliseconds"],"fn":["CreateDefaultTransport","CreateGRPCTransport","CreateIPCTransport","CreateWASMTransport"],"mod":["GRPCTransport","IPCTransport","Strategy","WASMTransport"],"struct":["TransportConfig"]};

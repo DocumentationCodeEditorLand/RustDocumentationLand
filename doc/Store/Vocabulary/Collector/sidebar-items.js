@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Channels","Commands","Extension_Points","Keybindings","Menus","Pending","Proxies","Services"]};

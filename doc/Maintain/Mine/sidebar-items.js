@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Eval","Ignore","Ledger_Path","Promote","Propose","Rank","Round","Split","Triage","Unclaimed"]};

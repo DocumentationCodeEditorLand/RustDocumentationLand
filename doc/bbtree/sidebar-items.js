@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["InlineWidth"],"mod":["bbtree_map","unsync"],"struct":["AllocError","AnnexedLeaf","Auto","BBTreeMap","Configured","Global","WithInlineKey","WithLeafAnnex"],"trait":["Allocator","InlineKey","InlineKeyStrategy","LeafAnnex","NodeConfig"],"type":["InlineWord"]};

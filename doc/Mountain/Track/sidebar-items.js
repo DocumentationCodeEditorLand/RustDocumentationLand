@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Effect","Evaluate","Evaluation","FrontendCommand","Predicate","Projection","SideCarRequest","UIRequest","Webview"]};

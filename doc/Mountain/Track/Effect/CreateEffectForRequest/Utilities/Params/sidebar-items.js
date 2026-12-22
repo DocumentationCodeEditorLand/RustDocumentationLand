@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["ArrayUnwrap","BoolAt","BoolAtTrue","EnsureArray","I64At","I64AtOr","ObjBool","ObjF64","ObjStr","ObjVal","StrAt","StrObjOrPos","StringAt","StringAtOr","StripFileURI","U64At","U64AtOr","URIFromParams","ValAt"]};

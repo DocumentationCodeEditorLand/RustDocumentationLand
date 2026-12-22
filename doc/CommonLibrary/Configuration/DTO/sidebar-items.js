@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Initialization","InspectResult","Overrides","Scope","Target"]};

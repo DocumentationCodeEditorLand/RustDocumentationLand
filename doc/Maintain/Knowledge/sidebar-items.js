@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Ask","Claim","Database","Duplicate","Export","Identity","Ingest","Pages","Placement","Publish","ReadOnly","Reader","Reconcile","Record","Round","Scope","Workaround"]};

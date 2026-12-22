@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Health","History","Performance","Registry","Service","Start"]};

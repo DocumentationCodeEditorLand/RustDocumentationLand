@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["bbtree_map","bbtree_set"],"struct":["BBTreeMap","BBTreeSet"]};

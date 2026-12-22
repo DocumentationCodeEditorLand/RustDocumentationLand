@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Authorize","Client","Connection","Credential","Error","Fallback","Handler","Pending","Registry","Secret","Serve","Timeout"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Apply","Ecosystem","Plan","Refuse","Require","Run","Show","Tool","Verb","Verify","Workspace"]};

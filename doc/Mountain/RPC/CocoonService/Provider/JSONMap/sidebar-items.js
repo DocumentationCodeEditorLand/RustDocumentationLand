@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Item","Position","Range","URI"],"struct":["Item"]};

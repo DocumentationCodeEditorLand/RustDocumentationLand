@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Fn"],"mod":["Authentication","Clipboard","Commands","Configuration","Debug","Diagnostics","Documents","FileSystem","FileWatcher","Git","Keybinding","LanguageFeatures","Languages","NativeHost","SCM","Search","Secrets","Shim","StatusBar","Storage","Task","Terminal","TreeView","UserInterface","Utilities","Webview","WindowUI","Workspace"]};

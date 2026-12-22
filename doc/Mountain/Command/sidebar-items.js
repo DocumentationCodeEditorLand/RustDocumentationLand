@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Bootstrap","Composition","Keybinding","LanguageFeature","Registry","Relay","SourceControlManagement","TreeView"]};

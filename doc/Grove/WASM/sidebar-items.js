@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DefaultMaxExecutionTimeMilliseconds","DefaultMemoryLimitMB","DefaultTableSize"],"fn":["InitWasmRuntime"],"mod":["FunctionExport","HostBridge","MemoryManager","ModuleLoader","Runtime"],"struct":["WASMStats"]};

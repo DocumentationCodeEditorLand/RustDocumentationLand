@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Index","Model","Registry","Render","Run"]};

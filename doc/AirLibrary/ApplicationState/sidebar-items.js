@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ApplicationState","ConnectionHealthReport","ConnectionInfo","ConnectionType","PerformanceMetrics","RequestState","RequestStatus","ResourceUsage","ServiceStatus"]};

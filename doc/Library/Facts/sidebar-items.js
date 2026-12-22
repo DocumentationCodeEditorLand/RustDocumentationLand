@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["ChannelCall","Channels","Commands","Conditions","Contribution","Enums","Events","IpcRendererUse","Kinds","Match","Mine","Proxies","Scan","Schemas","Services","StateFamilies","TauriCommand","VscodeApi"]};

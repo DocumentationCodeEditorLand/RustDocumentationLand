@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["AppMenu","CertificateManager","DNSCommands","LocalhostPlugin","LoggingPlugin","PostHogPlugin","Scheme","ServiceRegistry","TauriBuild","WindowBuild"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["main"],"macro":[["TraceStep",1],["dev_log",1],["effect",1],["impl_provider",1],["otel_span",1]],"mod":["ApplicationState","Assembly","Binary","Command","Editor","Environment","ExtensionManagement","FileSystem","IPC","LandFixTier","Notice","ProcessManagement","RPC","RunTime","Shim","Surface","Template","Track","Vine","Workspace"]};

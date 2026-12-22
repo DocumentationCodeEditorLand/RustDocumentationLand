@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Command","ConfigCommand","DebugCommand","DiagnosticLevel","PermissionLevel","ValidationResult"]};

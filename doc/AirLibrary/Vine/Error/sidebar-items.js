@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["AirCompat"],"type":["Result"]};

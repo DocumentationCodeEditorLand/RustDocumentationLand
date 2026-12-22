@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Resolution"],"fn":["Fn","Verify"],"struct":["Gap","Surface"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["All","Any","Contains","Equals","Not","Prefix","Suffix"],"trait":["Predicate"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MaxVSCodeAPIVersion","MinVSCodeAPIVersion","VSCodeAPIVersion"],"fn":["IsAPIVersionSupported"],"mod":["Types","VSCode","utils"]};

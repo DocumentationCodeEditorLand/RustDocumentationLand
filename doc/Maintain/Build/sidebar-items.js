@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Argument","CLI","Edit","Environment","Error","Export","Fallback","Guard","Infer","Manifest","Process","Run","Substitute","Target","Text"]};

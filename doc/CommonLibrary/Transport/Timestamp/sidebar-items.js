@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Generator","System"],"type":["Type"]};

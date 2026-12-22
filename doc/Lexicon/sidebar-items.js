@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Block","Compile","Cursor","Expand","Folder","Index","Piece","Render","Table"]};

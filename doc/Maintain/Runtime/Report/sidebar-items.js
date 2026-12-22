@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Capture","Detail","Drained","Line","Warn"],"mod":["Phase"]};

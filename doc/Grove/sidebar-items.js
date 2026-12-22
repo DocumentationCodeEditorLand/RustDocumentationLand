@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["init"],"macro":[["dev_log",1],["otel_span",1]],"mod":["API","Assembly","Binary","Common","DevLog","Host","Protocol","Services","Template","Transport","WASM"],"struct":["Struct"]};

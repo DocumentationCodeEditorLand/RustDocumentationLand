@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["ExportToJSON","GetProfileDefaults","ImportFromJSON","New","load"],"struct":["Struct"]};

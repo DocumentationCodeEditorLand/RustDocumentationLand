@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Boot","Boot_Import_Done","Boot_Import_Module","Boot_Main_Done","Boot_Main_Error","Boot_Phase","Boot_Resolve_Config","Boot_Setup_NLS","Checkpoint","Enablement","Error_Global","Error_Rejection","Icon_Stylesheet","Icon_Theme","Loader","Output_Folder_Catch","Program_Anchor","Sequential_Loader","Worker"]};

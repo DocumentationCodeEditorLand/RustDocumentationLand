@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Bare","Cargo","CargoEntry","CargoFile","Kind","Lock","NPM","NPMEntry","NPMFile"],"struct":["Struct"]};

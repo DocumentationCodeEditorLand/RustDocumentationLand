@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DISPATCH","SOURCE"],"fn":["Declared","Missing","Scanned","Shared"]};

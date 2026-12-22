@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Discover","Show"],"struct":["Struct"]};

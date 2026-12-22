@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["DegradationLevel","HealthCheckConfig","HealthCheckLevel","HealthCheckManager","HealthCheckRecord","HealthCheckResponse","HealthStatistics","HealthStatus","PerformanceIndicators","RecoveryAction","RecoveryActionType","RecoveryTrigger","ResourceWarning","ResourceWarningType","ServiceHealth","WarningSeverity"]};

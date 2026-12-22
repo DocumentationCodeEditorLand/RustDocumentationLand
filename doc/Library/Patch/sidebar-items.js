@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Refusal"],"fn":["Fn"],"struct":["Edit"]};

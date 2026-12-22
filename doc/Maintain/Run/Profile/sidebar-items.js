@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Alias","Config","Default","Entry","Environment","Load","Merge","Settings","Validate"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Class"],"fn":["IsTransportFailure","Of"]};

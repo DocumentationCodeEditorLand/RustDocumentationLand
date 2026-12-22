@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["InstallError"],"fn":["HealExecutableBits","InstallVsix","ReadFullManifest","UninstallExtension"],"struct":["InstallOutcome"]};

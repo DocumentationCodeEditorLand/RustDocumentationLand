@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CheckSideCarHealth","ConnectToSideCar","DisconnectFromSideCar","Endpoint","IsClientConnected","IsShuttingDown","MarkShutdown","NotificationFrame","SendNotification","SendRequest","Shared","SubscribeNotifications","SubscriberCount","TryConnectSingle","WaitForClientConnection"]};

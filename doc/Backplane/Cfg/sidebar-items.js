@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["Capability_Feature","Capability_Flag","Capability_Name","Feature_From_Flag"],"struct":["Cfg"]};

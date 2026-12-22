@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["CALL"],"fn":["Fn"],"struct":["Struct"]};

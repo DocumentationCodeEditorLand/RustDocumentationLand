@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["CacheStat","Canonicalize","CanonicalizeUncached","Clear","Invalidate","SpawnDiagnosticLogger","Stat"]};

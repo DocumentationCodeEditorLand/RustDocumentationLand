@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"struct":["AuthConfig","DownloadConfig","IndexingConfig","LoggingConfig","PerformanceConfig","Struct","UpdateConfig","gRPCConfig"]};

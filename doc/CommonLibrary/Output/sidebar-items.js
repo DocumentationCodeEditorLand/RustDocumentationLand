@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["Append","Clear","Close","Dispose","Manager","Register","Replace","Reveal"]};

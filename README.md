@@ -14,7 +14,7 @@ Maintain Documentation Render --Only aggregate
 
 `doc/_headers` is the Cloudflare Pages policy that lets `editor.land` embed this
 tree. It is written from
-`Element/Maintain/Configuration/Source/Documentation/_headers`, which is the
+`Element/Maintain/DocumentationCore/Source/_headers`, which is the
 file to edit.
 
 ---
